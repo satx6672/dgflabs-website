@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DGF Labs — Patent-pending 4-layer enterprise runtime security platform. Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection.">
   <meta property="og:site_name" content="DGF Labs" />
-  <meta property="og:title" content="DGF Labs | Unified 4-Layer Enterprise Runtime Security Platform" />
-  <meta property="og:description" content="Enterprise runtime security without centralized surveillance. Deployed on standard Chrome via existing OS MDM with zero cloud-proxy bottlenecks and zero PII collection." />
+  <meta property="og:title" content="DGF Labs | Enterprise Runtime Security Without Centralized Surveillance" />
+  <meta property="og:description" content="Built ahead of the 2027 mandate. Local-first Chrome MV3 enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dgflabs.com/" />
   <script type="application/ld+json">
@@ -21,37 +21,37 @@
   <title>DGF Labs | Enterprise Runtime Security Without Centralized Surveillance</title>
   <style>
     :root {
-      /* Home Uniform — Light Mode Architectural System (Inverted from DGF Slate/Cobalt/Emerald) */
-      --bg-canvas: #f8fafc;        /* Cool off-white */
-      --bg-surface: #ffffff;       /* Pure card surface */
-      --bg-subtle: #f1f5f9;        /* Slate 100 */
+      /* Home Uniform — Editorial Light Mode System */
+      --bg-page: #ffffff;
+      --bg-canvas: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --hero-blue: #e8f1ff;
+      --hero-blue-border: rgba(37, 99, 235, 0.16);
 
-      --navy-900: #0f172a;         /* Primary ink & dark terminal bg */
-      --navy-800: #1e293b;         /* Dark terminal surface */
-      --slate-700: #334155;        /* Strong body text */
-      --slate-600: #475569;        /* Muted body text */
-      --slate-500: #64748b;        /* Secondary labels */
-      --slate-400: #94a3b8;        /* Dark-mode muted text */
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
 
-      --border-light: #e2e8f0;     /* Crisp architectural hairline */
-      --border-strong: #cbd5e1;    /* Interactive border */
-      --border-dark: #334155;      /* Dark terminal border */
+      --hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-dark: #334155;
 
-      --cobalt-600: #2563eb;       /* Primary interactive blue */
-      --cobalt-700: #1d4ed8;       /* Hover blue */
-      --cobalt-50: #eff6ff;        /* Soft blue tint */
+      --cobalt-600: #2563eb;
+      --cobalt-700: #1d4ed8;
+      --cobalt-50: #eff6ff;
 
-      --emerald-600: #059669;      /* Light-mode verified green */
-      --emerald-500: #10b981;      /* Dark-mode terminal green */
-      --emerald-50: #ecfdf5;       /* Soft emerald tint */
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-50: #ecfdf5;
+
+      --rose-600: #e11d48;
+      --amber-600: #d97706;
 
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --shadow-dark: 0 20px 44px rgba(15, 23, 42, 0.16);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -66,57 +66,55 @@
     body {
       margin: 0;
       font-family: var(--font-sans);
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-page);
       color: var(--navy-900);
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     code {
       font-family: var(--font-mono);
-      font-size: 0.88em;
+      font-size: 0.87em;
       background-color: var(--bg-subtle);
       color: var(--navy-900);
       padding: 2px 6px;
       border-radius: 4px;
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--hairline);
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    /* ==================== MOTION UTILITIES ==================== */
+    /* ==================== KEYFRAMES & MOTION ==================== */
     @keyframes pulseRing {
-      0% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
-      }
-      70% {
-        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-      }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
-    @keyframes heroFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
+      transform: translateY(18px);
+      transition: opacity 0.52s var(--ease-out), transform 0.52s var(--ease-out);
       will-change: opacity, transform;
     }
 
@@ -134,14 +132,14 @@
       top: 0;
       z-index: 100;
       background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--bg-subtle);
     }
 
     .header-inner {
-      max-width: 1120px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 15px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -168,7 +166,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.2s var(--ease-out);
+      transition: transform 0.24s var(--ease-out);
     }
 
     .logo:hover .logo-mark {
@@ -193,34 +191,34 @@
       color: var(--navy-900);
     }
 
-    .nav-links .nav-cta {
-      color: var(--cobalt-600);
+    .nav-cta {
+      color: var(--navy-900) !important;
       border: 1px solid var(--border-strong);
-      background-color: var(--bg-surface);
-      padding: 8px 14px;
-      border-radius: 6px;
-      transition: border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      background-color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
     }
 
-    .nav-links .nav-cta:hover {
-      border-color: var(--cobalt-600);
-      color: var(--cobalt-700);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    .nav-cta:hover {
+      border-color: var(--navy-900);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
-    /* ==================== BUTTONS ==================== */
+    /* ==================== PILL BUTTONS ==================== */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
+      justify-content: center;
     }
 
-    .btn-primary {
+    .btn-pill-primary {
       background-color: var(--navy-900);
       color: #ffffff;
-      padding: 14px 26px;
-      border-radius: 6px;
+      padding: 14px 28px;
+      border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
       font-size: 15px;
@@ -230,18 +228,18 @@
       transition: background-color 0.18s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
     }
 
-    .btn-primary:hover {
+    .btn-pill-primary:hover {
       background-color: var(--cobalt-700);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.22);
     }
 
-    .btn-secondary {
-      background-color: var(--bg-surface);
+    .btn-pill-white {
+      background-color: #ffffff;
       color: var(--navy-900);
-      border: 1px solid var(--border-strong);
-      padding: 14px 26px;
-      border-radius: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      padding: 14px 28px;
+      border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
       font-size: 15px;
@@ -251,29 +249,29 @@
       transition: border-color 0.18s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
     }
 
-    .btn-secondary:hover {
+    .btn-pill-white:hover {
       border-color: var(--navy-900);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
     }
 
-    /* ==================== SECTION 1: HERO ==================== */
+    /* ==================== BEAT 1: CENTERED HERO CARD ==================== */
     .hero-shell {
-      background-color: #ffffff;
-      padding: 16px 24px 56px;
-      border-bottom: 1px solid var(--border-light);
+      padding: 14px 24px 64px;
+      background-color: var(--bg-page);
     }
 
     .hero-card {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 76px 0 56px;
-      border-radius: 20px;
-      background-color: #e8f1ff;
-      background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+      padding: 96px 32px 92px;
+      border-radius: 22px;
+      background-color: var(--hero-blue);
+      background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
       background-size: 16px 16px;
-      border: 1px solid rgba(37, 99, 235, 0.16);
-      animation: heroFadeUp 0.55s var(--ease-out) both;
+      border: 1px solid var(--hero-blue-border);
+      text-align: center;
+      animation: heroEnter 0.58s var(--ease-out) both;
     }
 
     .eyebrow {
@@ -288,10 +286,10 @@
       color: var(--cobalt-600);
       background-color: #ffffff;
       border: 1px solid rgba(37, 99, 235, 0.22);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      padding: 6px 13px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .eyebrow-dot {
@@ -303,165 +301,535 @@
     }
 
     .hero-card h1 {
-      font-size: clamp(36px, 5vw, 54px);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      margin: 0 0 22px 0;
-      max-width: 860px;
+      font-size: clamp(38px, 5.4vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 auto 22px;
+      max-width: 880px;
       color: var(--navy-900);
     }
 
     .hero-sub {
-      font-size: 19px;
-      line-height: 1.6;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.55;
       color: var(--slate-700);
-      max-width: 760px;
-      margin: 0 0 36px 0;
+      max-width: 680px;
+      margin: 0 auto 38px;
     }
 
-    .trust-strip {
-      margin-top: 48px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(37, 99, 235, 0.18);
+    /* ==================== EDITORIAL BAND SYSTEM ==================== */
+    .band {
+      padding: 96px 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .band-tinted {
+      background-color: var(--bg-canvas);
+    }
+
+    .band-header {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .band-header.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cobalt-600);
+      margin-bottom: 12px;
+    }
+
+    .band-title {
+      font-size: clamp(30px, 3.8vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px 0;
+      color: var(--navy-900);
+    }
+
+    .band-lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--slate-600);
+      margin: 0;
+    }
+
+    /* ==================== BEAT 2: ROTATING ADVISORY QUOTE SHOWCASE ==================== */
+    .quote-frame {
+      background-color: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .quote-progress-track {
+      height: 3px;
+      width: 100%;
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .quote-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cobalt-600) 0%, var(--emerald-500) 100%);
+      will-change: width;
+    }
+
+    .quote-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg-canvas);
     }
 
-    .trust-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background-color: rgba(255, 255, 255, 0.52);
-      border: 1px solid rgba(37, 99, 235, 0.12);
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+    .quote-tab {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--hairline);
+      background: transparent;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: background-color 0.18s ease;
     }
 
-    .trust-item:hover {
-      background-color: rgba(255, 255, 255, 0.88);
-      border-color: rgba(37, 99, 235, 0.28);
-      transform: translateY(-2px);
+    .quote-tab:last-child {
+      border-right: none;
     }
 
-    .trust-label {
+    .quote-tab:hover {
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .quote-tab[aria-selected="true"] {
+      background-color: #ffffff;
+      box-shadow: inset 0 -2px 0 var(--cobalt-600);
+    }
+
+    .qt-agency {
+      display: block;
       font-family: var(--font-mono);
       font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--slate-600);
+      color: var(--slate-500);
+      margin-bottom: 3px;
     }
 
-    .trust-value {
+    .quote-tab[aria-selected="true"] .qt-agency {
+      color: var(--cobalt-600);
+    }
+
+    .qt-topic {
+      display: block;
       font-size: 14px;
       font-weight: 700;
       color: var(--navy-900);
     }
 
-    /* ==================== SHARED SECTIONS ==================== */
-    .section {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border-light);
+    .quote-stage {
+      display: grid;
+      padding: 52px 56px 44px;
     }
 
-    .section-white {
-      background-color: var(--bg-surface);
+    .quote-slide {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.38s var(--ease-out), transform 0.38s var(--ease-out);
     }
 
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .quote-slide.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .quote-text {
+      font-size: clamp(21px, 2.5vw, 30px);
+      line-height: 1.38;
+      letter-spacing: -0.018em;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin: 0 0 24px 0;
+      max-width: 960px;
+    }
+
+    .quote-text .lead-accent {
       color: var(--cobalt-600);
-      margin-bottom: 10px;
     }
 
-    .section-title {
-      font-size: clamp(28px, 3.4vw, 38px);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin: 0 0 16px 0;
+    .quote-source {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--slate-500);
+      margin-bottom: 28px;
+    }
+
+    .quote-source strong {
       color: var(--navy-900);
     }
 
-    .section-lead {
-      font-size: 17px;
-      color: var(--slate-600);
-      max-width: 720px;
-      margin: 0 0 40px 0;
+    .dgf-alignment {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--emerald-600);
+      border-radius: 8px;
+      padding: 18px 22px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--slate-700);
     }
 
-    /* ==================== SECTION 2: FALSE BINARY ==================== */
-    .contrast-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .contrast-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease;
-    }
-
-    .contrast-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .contrast-tag {
+    .dgf-alignment-tag {
+      display: inline-block;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--emerald-600);
+      background-color: var(--emerald-50);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .dgf-alignment strong {
+      color: var(--navy-900);
+    }
+
+    .quote-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 14px 28px;
+      background-color: var(--bg-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--slate-500);
-      margin-bottom: 12px;
     }
 
-    .contrast-card h3 {
-      margin: 0 0 12px 0;
-      font-size: 20px;
-      color: var(--navy-900);
+    /* ==================== BEAT 3: CHAOS VS CALM SPLIT CARD ==================== */
+    .split-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
     }
 
-    .contrast-card p {
+    /* Left: Chaos (Legacy Reality) */
+    .chaos-panel {
+      padding: 44px 36px;
+      background-color: var(--bg-canvas);
+      background-image: linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      margin-bottom: 8px;
+    }
+
+    .chaos-panel h3 {
+      font-size: 24px;
+      line-height: 1.2;
       margin: 0;
-      font-size: 15.5px;
-      color: var(--slate-600);
+      letter-spacing: -0.015em;
     }
 
-    .bridge-callout {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--emerald-600);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      font-size: 16px;
-      color: var(--slate-700);
-      box-shadow: var(--shadow-sm);
+    .chaos-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .bridge-callout strong {
+    .alert-card {
+      background-color: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 15px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform 0.22s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .alert-card:nth-child(2) { margin-left: 18px; }
+    .alert-card:nth-child(3) { margin-right: 14px; }
+    .alert-card:nth-child(4) { margin-left: 10px; }
+
+    .alert-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .alert-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .alert-dot.red { background-color: var(--rose-600); }
+    .alert-dot.amber { background-color: var(--amber-600); }
+
+    .alert-title {
+      font-size: 14px;
+      font-weight: 700;
       color: var(--navy-900);
+      margin-bottom: 2px;
     }
 
-    /* ==================== SECTION 3: GOVERN THE PHYSICS ==================== */
-    .principle-wrap {
-      max-width: 820px;
+    .alert-desc {
+      font-size: 13px;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+
+    /* Right: Calm (DGF Live Verified Console) */
+    .calm-panel {
+      background: linear-gradient(155deg, #0f172a 0%, #162544 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .calm-progress-track {
+      height: 3px;
+      width: 100%;
+      background-color: rgba(51, 65, 85, 0.7);
+    }
+
+    .calm-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+      will-change: width;
+    }
+
+    .calm-top {
+      padding: 20px 32px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .calm-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--emerald-500);
+    }
+
+    .calm-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--emerald-500);
+      animation: pulseRing 2.6s infinite;
+    }
+
+    .channel-pills {
+      display: inline-flex;
+      gap: 5px;
+      background-color: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .channel-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--slate-400);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .channel-pill:hover { color: #ffffff; }
+    .channel-pill[aria-selected="true"] {
+      background-color: var(--cobalt-600);
+      color: #ffffff;
+    }
+
+    .calm-stage {
+      display: grid;
+      padding: 36px 32px 28px;
+      flex-grow: 1;
+    }
+
+    .telemetry-view {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.36s var(--ease-out), transform 0.36s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .telemetry-view.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .calm-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background-color: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .telemetry-view h3 {
+      font-size: 24px;
+      line-height: 1.22;
+      margin: 0 0 10px 0;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+
+    .telemetry-view p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.68;
+      color: #cbd5e1;
+    }
+
+    .telemetry-view code {
+      background-color: rgba(15, 23, 42, 0.8);
+      color: #93c5fd;
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+
+    .calm-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .calm-metric {
+      background-color: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .calm-metric-num {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .calm-metric-num.green { color: var(--emerald-500); }
+
+    .calm-metric-desc {
+      font-size: 12px;
+      color: var(--slate-400);
+      line-height: 1.4;
+    }
+
+    .calm-footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 16px 32px;
+      background-color: rgba(15, 23, 42, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .calm-footer span {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--slate-400);
+    }
+
+    .calm-footer a {
+      color: var(--emerald-500);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .calm-footer a:hover { text-decoration: underline; }
+
+    /* ==================== BEAT 4: GOVERNING PRINCIPLE (LOCKED VERBATIM) ==================== */
+    .principle-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: start;
     }
 
     .principle-body p {
       font-size: 17px;
-      line-height: 1.75;
+      line-height: 1.78;
       color: var(--slate-700);
       margin: 0 0 22px 0;
     }
@@ -472,11 +840,12 @@
 
     .payoff-block {
       margin-top: 28px;
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      border: 1px solid var(--hairline);
       border-left: 4px solid var(--cobalt-600);
-      border-radius: var(--radius-md);
+      border-radius: 10px;
       padding: 26px 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
     .payoff-block p {
@@ -486,19 +855,79 @@
       color: var(--slate-700);
     }
 
-    /* ==================== SECTION 4: INTERACTIVE 4-TAB TRACK ==================== */
+    .loop-sidebar {
+      position: sticky;
+      top: 96px;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    .loop-step {
+      padding: 24px 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .loop-step:last-child {
+      border-bottom: none;
+    }
+
+    .loop-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cobalt-600);
+      margin-bottom: 6px;
+    }
+
+    .loop-step h4 {
+      font-size: 17px;
+      margin: 0 0 6px 0;
+      color: var(--navy-900);
+    }
+
+    .loop-step p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--slate-600);
+    }
+
+    /* ==================== BEAT 5: INTERACTIVE 4-LAYER TRACK ==================== */
+    .morph-headline {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px 0;
+      color: var(--navy-900);
+    }
+
+    .morph-phrase {
+      color: var(--cobalt-600);
+      display: inline-block;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .morph-phrase.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
     .track-shell {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
+      background-color: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
       overflow: hidden;
     }
 
     .track-tabs-wrap {
       position: relative;
-      border-bottom: 1px solid var(--border-light);
-      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg-canvas);
     }
 
     .track-tabs {
@@ -520,7 +949,7 @@
     .track-tab {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--border-light);
+      border-right: 1px solid var(--hairline);
       background: transparent;
       padding: 18px 20px;
       text-align: left;
@@ -529,17 +958,9 @@
       font-family: var(--font-sans);
     }
 
-    .track-tab:last-child {
-      border-right: none;
-    }
-
-    .track-tab:hover {
-      background-color: rgba(255, 255, 255, 0.72);
-    }
-
-    .track-tab[aria-selected="true"] {
-      background-color: var(--bg-surface);
-    }
+    .track-tab:last-child { border-right: none; }
+    .track-tab:hover { background-color: rgba(255, 255, 255, 0.78); }
+    .track-tab[aria-selected="true"] { background-color: #ffffff; }
 
     .tab-code {
       display: block;
@@ -549,12 +970,9 @@
       letter-spacing: 0.06em;
       color: var(--slate-500);
       margin-bottom: 4px;
-      transition: color 0.18s ease;
     }
 
-    .track-tab[aria-selected="true"] .tab-code {
-      color: var(--cobalt-600);
-    }
+    .track-tab[aria-selected="true"] .tab-code { color: var(--cobalt-600); }
 
     .tab-name {
       display: block;
@@ -576,7 +994,7 @@
 
     .track-slide {
       min-width: 100%;
-      padding: 40px 44px;
+      padding: 44px 48px;
     }
 
     .slide-meta {
@@ -598,12 +1016,11 @@
       background-color: var(--cobalt-50);
       border: 1px solid rgba(37, 99, 235, 0.2);
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 999px;
     }
 
     .slide-controls {
       display: flex;
-      align-items: center;
       gap: 8px;
     }
 
@@ -612,26 +1029,24 @@
       background-color: var(--bg-canvas);
       border: 1px solid var(--border-strong);
       color: var(--navy-900);
-      border-radius: 6px;
-      padding: 6px 12px;
+      border-radius: 999px;
+      padding: 6px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .step-btn:hover {
       border-color: var(--navy-900);
-      background-color: var(--bg-surface);
-      transform: translateY(-1px);
+      background-color: #ffffff;
     }
 
     .track-slide h3 {
-      font-size: 26px;
-      line-height: 1.22;
+      font-size: 28px;
+      line-height: 1.2;
       margin: 0 0 8px 0;
-      letter-spacing: -0.015em;
-      color: var(--navy-900);
+      letter-spacing: -0.02em;
     }
 
     .slide-lead {
@@ -643,15 +1058,13 @@
 
     .slide-copy {
       font-size: 16px;
-      line-height: 1.72;
+      line-height: 1.74;
       color: var(--slate-600);
       margin: 0 0 24px 0;
-      max-width: 860px;
+      max-width: 880px;
     }
 
-    .slide-copy strong {
-      color: var(--navy-900);
-    }
+    .slide-copy strong { color: var(--navy-900); }
 
     .proof-bar {
       font-family: var(--font-mono);
@@ -659,7 +1072,7 @@
       color: var(--emerald-600);
       background-color: var(--emerald-50);
       border: 1px solid rgba(5, 150, 105, 0.22);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 12px 16px;
       margin-bottom: 24px;
     }
@@ -686,7 +1099,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      padding: 20px 32px;
+      padding: 20px 36px;
       background-color: var(--navy-900);
       color: #ffffff;
     }
@@ -696,15 +1109,13 @@
       color: #e2e8f0;
     }
 
-    .platform-bar-text strong {
-      color: #ffffff;
-    }
+    .platform-bar-text strong { color: #ffffff; }
 
     .platform-bar-link {
       background-color: var(--emerald-500);
       color: #022c22;
-      padding: 10px 20px;
-      border-radius: 6px;
+      padding: 10px 22px;
+      border-radius: 999px;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
@@ -716,285 +1127,83 @@
       transform: translateY(-1px);
     }
 
-    /* ==================== SECTION 5: LIVE ROTATING TELEMETRY TERMINAL ==================== */
-    .terminal-card {
-      background-color: var(--navy-900);
-      color: #f8fafc;
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-dark);
+    /* ==================== BEAT 6: BOTTOM CTA CARD + RECEIPT TICKER ==================== */
+    .cta-shell {
+      padding: 72px 24px 36px;
+      border-top: 1px solid var(--hairline);
+      background-color: var(--bg-page);
+    }
+
+    .cta-card {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 72px 32px;
+      border-radius: 22px;
+      background-color: var(--hero-blue);
+      background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid var(--hero-blue-border);
+      text-align: center;
+    }
+
+    .cta-card h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 auto 14px;
+      max-width: 720px;
+      color: var(--navy-900);
+    }
+
+    .cta-card p {
+      font-size: 18px;
+      color: var(--slate-700);
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .ticker-wrap {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg-canvas);
       overflow: hidden;
-      position: relative;
+      padding: 16px 0;
+      white-space: nowrap;
     }
 
-    .terminal-progress-track {
-      height: 3px;
-      width: 100%;
-      background-color: rgba(51, 65, 85, 0.7);
-      overflow: hidden;
-    }
-
-    .terminal-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
-      will-change: width;
-    }
-
-    .terminal-header {
-      background-color: var(--navy-800);
-      border-bottom: 1px solid var(--border-dark);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .terminal-dots {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--slate-400);
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .dot-emerald {
-      background-color: var(--emerald-500);
-      animation: pulseRing 2.6s infinite;
-    }
-    .dot-blue { background-color: #3b82f6; }
-    .dot-slate { background-color: #64748b; }
-
-    .terminal-header-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .channel-pills {
+    .ticker-track {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background-color: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border-dark);
-      border-radius: 6px;
-      padding: 3px;
+      gap: 36px;
+      animation: tickerScroll 34s linear infinite;
+      will-change: transform;
     }
 
-    .channel-pill {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--slate-400);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease;
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
     }
 
-    .channel-pill:hover {
-      color: #ffffff;
-    }
-
-    .channel-pill[aria-selected="true"] {
-      background-color: var(--cobalt-600);
-      color: #ffffff;
-    }
-
-    .terminal-status {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--emerald-500);
-      text-transform: uppercase;
-      min-width: 142px;
-      text-align: right;
-    }
-
-    .terminal-card.is-paused .terminal-status {
-      color: #93c5fd;
-    }
-
-    /* Stacked grid keeps terminal height 100% locked with zero vertical page jump */
-    .terminal-stage {
-      display: grid;
-    }
-
-    .telemetry-view {
-      grid-area: 1 / 1;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.36s var(--ease-out), transform 0.36s var(--ease-out);
-    }
-
-    .telemetry-view.is-active {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .terminal-col {
-      padding: 34px 32px;
-      border-right: 1px solid var(--border-dark);
-    }
-
-    .terminal-col:last-child {
-      border-right: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .terminal-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--emerald-500);
-      margin-bottom: 10px;
-    }
-
-    .terminal-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 0 0 12px 0;
-      letter-spacing: -0.01em;
-    }
-
-    .terminal-col p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.7;
-      color: #cbd5e1;
-    }
-
-    .terminal-col strong {
-      color: #ffffff;
-    }
-
-    .terminal-col code {
-      background-color: rgba(15, 23, 42, 0.78);
-      color: #93c5fd;
-      border-color: var(--border-dark);
-    }
-
-    .terminal-metrics {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .metric-box {
-      background-color: rgba(30, 41, 59, 0.72);
-      border: 1px solid var(--border-dark);
-      border-radius: 8px;
-      padding: 16px 18px;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .metric-box:hover {
-      border-color: #475569;
-      background-color: rgba(30, 41, 59, 0.95);
-    }
-
-    .metric-num {
-      font-family: var(--font-mono);
-      font-size: 21px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .metric-num.green {
-      color: var(--emerald-500);
-    }
-
-    .metric-desc {
-      font-size: 13px;
-      color: var(--slate-400);
-      line-height: 1.45;
-    }
-
-    .terminal-footer {
-      border-top: 1px solid var(--border-dark);
-      padding: 18px 32px;
-      background-color: rgba(30, 41, 59, 0.55);
-      display: flex;
-      justify-content: space-between;
+    .ticker-item {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .terminal-footer span {
+      gap: 10px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--slate-400);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+      letter-spacing: 0.04em;
     }
 
-    .terminal-footer a {
-      color: var(--emerald-500);
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
+    .ticker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--emerald-600);
     }
 
-    .terminal-footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* ==================== SECTION 6: CTA & FOOTER ==================== */
-    .cta-band {
-      padding: 76px 0;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .cta-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 28px;
-    }
-
-    .cta-copy {
-      max-width: 620px;
-    }
-
-    .cta-copy h2 {
-      font-size: 30px;
-      margin: 0 0 10px 0;
-      letter-spacing: -0.02em;
-    }
-
-    .cta-copy p {
-      margin: 0;
-      font-size: 16px;
-      color: var(--slate-600);
-    }
-
+    /* ==================== FOOTER ==================== */
     footer {
-      background-color: var(--bg-canvas);
+      background-color: #ffffff;
       padding: 48px 0;
       color: var(--slate-500);
       font-size: 14px;
@@ -1017,7 +1226,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px 20px;
+      gap: 10px 22px;
     }
 
     footer a {
@@ -1032,35 +1241,30 @@
     }
 
     /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 900px) {
-      .trust-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .contrast-grid,
-      .telemetry-view {
+    @media (max-width: 960px) {
+      .split-showcase,
+      .principle-grid {
         grid-template-columns: 1fr;
       }
-      .terminal-col {
+      .chaos-panel {
         border-right: none;
-        border-bottom: 1px solid var(--border-dark);
+        border-bottom: 1px solid var(--hairline);
       }
-      .terminal-col:last-child {
-        border-bottom: none;
+      .loop-sidebar {
+        position: static;
       }
+      .quote-tabs,
       .track-tabs {
         grid-template-columns: repeat(2, 1fr);
       }
       .track-indicator {
         display: none;
       }
-      .track-tab {
-        border-bottom: 2px solid transparent;
-      }
       .track-tab[aria-selected="true"] {
-        border-bottom-color: var(--cobalt-600);
+        box-shadow: inset 0 -2px 0 var(--cobalt-600);
       }
-      .terminal-status {
-        text-align: left;
+      .quote-stage {
+        padding: 36px 28px 32px;
       }
     }
 
@@ -1069,29 +1273,38 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+        padding: 14px 20px;
       }
       .nav-links {
         flex-wrap: wrap;
-        gap: 14px 18px;
+        gap: 12px 18px;
       }
-      .hero-shell {
-        padding: 10px 12px 40px;
+      .hero-shell,
+      .cta-shell {
+        padding: 10px 12px 36px;
       }
-      .hero-card {
-        padding: 44px 0 36px;
-        border-radius: 14px;
+      .hero-card,
+      .cta-card {
+        padding: 56px 20px 52px;
+        border-radius: 16px;
       }
-      .section {
-        padding: 56px 0;
+      .band {
+        padding: 64px 0;
       }
+      .chaos-panel,
+      .calm-stage,
       .track-slide {
-        padding: 28px 22px;
+        padding: 28px 20px;
+      }
+      .alert-card:nth-child(n) {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .calm-metrics {
+        grid-template-columns: 1fr;
       }
       .platform-bar {
-        padding: 20px 22px;
-      }
-      .terminal-col {
-        padding: 24px 20px;
+        padding: 20px 20px;
       }
     }
 
@@ -1104,6 +1317,9 @@
       .reveal {
         opacity: 1;
         transform: none;
+      }
+      .ticker-track {
+        animation: none;
       }
     }
   </style>
@@ -1126,7 +1342,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="platform.html">Unified Platform</a>
-        <a href="#architecture">Architecture (DGF 01–04)</a>
+        <a href="#architecture">Architecture</a>
         <a href="briefing.html">Executive Briefing</a>
         <a href="support.html" class="nav-cta">Contact</a>
       </nav>
@@ -1135,81 +1351,300 @@
 
   <main>
 
-    <!-- Section 1: Hero -->
+    <!-- BEAT 1: Centered Light-Blue Hero Card -->
     <section class="hero-shell">
       <div class="hero-card">
-        <div class="container">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            DGF Unified 4-Layer Enterprise Platform &bull; U.S. Patent Pending
-          </div>
-          <h1>Enterprise Runtime Security Without Centralized Surveillance.</h1>
-          <p class="hero-sub">
-            Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment—deployed on standard Chrome through existing OS MDM, with zero cloud-proxy bottlenecks and zero PII collection.
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          DGF Unified 4-Layer Enterprise Platform &bull; U.S. Patent Pending
+        </div>
+        <h1>Enterprise runtime security—without centralized surveillance.</h1>
+        <p class="hero-sub">
+          Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment. Deployed on standard Chrome through existing OS MDM, with zero PII collection.
+        </p>
+        <div class="btn-row">
+          <a href="platform.html" class="btn-pill-primary">Explore the Unified Platform &rarr;</a>
+          <a href="briefing.html" class="btn-pill-white">Inspect Briefing &amp; Proof</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 2: Rotating Federal Advisory Quote Showcase -->
+    <section class="band">
+      <div class="container">
+        <div class="band-header reveal">
+          <div class="kicker">Ahead of the 2027 Mandate</div>
+          <h2 class="band-title">Built for what everyone else is scrambling to start in 2027.</h2>
+          <p class="band-lead">
+            DGF was engineered from day one around zero PII hoarding, untrusted-pipe verification, and crypto-agile edge containment—before the late-2026 wave of advisories forced the industry to rethink its foundations.
           </p>
-          <div class="btn-row">
-            <a href="platform.html" class="btn-primary">Explore the Unified Platform &rarr;</a>
-            <a href="briefing.html" class="btn-secondary">Inspect Briefing &amp; Proof</a>
+        </div>
+
+        <div class="quote-frame reveal reveal-delay-1" id="advisory-showcase">
+          <div class="quote-progress-track" aria-hidden="true">
+            <div class="quote-progress-fill" id="quote-progress"></div>
           </div>
 
-          <div class="trust-strip" aria-label="Verified platform specifications">
-            <div class="trust-item">
-              <span class="trust-label">Endpoint Deployment</span>
-              <span class="trust-value">Standard Chrome MV3 via MDM</span>
+          <div class="quote-tabs" role="tablist" aria-label="Federal cybersecurity advisories">
+            <button type="button" class="quote-tab" role="tab" aria-selected="true" data-quote="0">
+              <span class="qt-agency">ONCD &bull; NSA &bull; CISA</span>
+              <span class="qt-topic">Cryptographic Urgency</span>
+            </button>
+            <button type="button" class="quote-tab" role="tab" aria-selected="false" data-quote="1">
+              <span class="qt-agency">NSA &bull; CNSSP 15</span>
+              <span class="qt-topic">Harvest Now, Decrypt Later</span>
+            </button>
+            <button type="button" class="quote-tab" role="tab" aria-selected="false" data-quote="2">
+              <span class="qt-agency">NSA &bull; Zero Trust</span>
+              <span class="qt-topic">Eliminate Implicit Trust</span>
+            </button>
+            <button type="button" class="quote-tab" role="tab" aria-selected="false" data-quote="3">
+              <span class="qt-agency">CISA &bull; Secure by Design</span>
+              <span class="qt-topic">Break the Patch Cycle</span>
+            </button>
+          </div>
+
+          <div class="quote-stage">
+            <!-- Quote 1 -->
+            <div class="quote-slide is-active" data-qslide="0" role="tabpanel">
+              <p class="quote-text">
+                <span class="lead-accent">&ldquo;Recently, American AI companies have disclosed discoveries that impact the security of some cryptography currently in use...</span> with the rapid evolution of AI and the tremendous capabilities being developed, it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure and cybersecurity capabilities.&rdquo;
+              </p>
+              <div class="quote-source">
+                <strong>ONCD, NSA &amp; CISA</strong> &mdash; Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (Dec 2, 2026)
+              </div>
+              <div class="dgf-alignment">
+                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
+                Bridge A runs a <strong>crypto-agile <code>alg</code> envelope</strong> with <strong>CNSA 1.0 <code>ES384</code></strong> live by default alongside <code>Ed25519</code>, fronted by <strong>Post-Quantum TLS</strong> (<code>ELBSecurityPolicy-TLS13-1-2-PQ-2025-09</code>) on AWS—ready to snap in native NIST <code>ML-DSA</code> (FIPS 204) without redesigning the trust boundary.
+              </div>
             </div>
-            <div class="trust-item">
-              <span class="trust-label">Cryptographic Authority</span>
-              <span class="trust-value">Ed25519 + CNSA 1.0 ES384</span>
+
+            <!-- Quote 2 -->
+            <div class="quote-slide" data-qslide="1" role="tabpanel">
+              <p class="quote-text">
+                <span class="lead-accent">&ldquo;Adversaries are investing in HNDL [Harvest Now, Decrypt Later] now, racing to harvest at scale before quantum-resistant algorithms are implemented...</span> NSA has established federal migration timelines, outlined in CNSSP 15, requiring all new commercial National Security Systems support the quantum-resistant Commercial National Security Algorithm (CNSA) 2.0 algorithms by 2027, with legacy systems being phased out by 2030.&rdquo;
+              </p>
+              <div class="quote-source">
+                <strong>NSA</strong> &mdash; Post-Quantum Cryptography: A Digital Armor (Oct 1, 2026)
+              </div>
+              <div class="dgf-alignment">
+                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
+                Beyond upgrading the cryptography, DGF neutralizes the HNDL target itself—<strong>structurally refusing to collect or store PII, credentials, raw IP addresses, or browsing histories.</strong> Adversaries cannot harvest and later decrypt personal data an architecture never holds.
+              </div>
             </div>
-            <div class="trust-item">
-              <span class="trust-label">Data Posture</span>
-              <span class="trust-value">Zero-PII Breach Surface</span>
+
+            <!-- Quote 3 -->
+            <div class="quote-slide" data-qslide="2" role="tabpanel">
+              <p class="quote-text">
+                <span class="lead-accent">&ldquo;Treat every user, device, application/workload, and data flow as untrusted.</span> Authenticate and explicitly authorize each to the least privilege required using dynamic security policies... Consciously operate and defend resources with the assumption that an adversary already has presence within the environment.&rdquo;
+              </p>
+              <div class="quote-source">
+                <strong>NSA</strong> &mdash; Embracing a Zero Trust Security Model
+              </div>
+              <div class="dgf-alignment">
+                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
+                DGF treats its own OS MDM delivery channel (<code>chrome.storage.managed</code>) as <strong>untrusted by design</strong>—verifying every directive locally via native Chrome Web Crypto with fail-closed rejection, two-lane Client/Operator API key isolation, and rotating 4-hour ephemeral tokens.
+              </div>
             </div>
-            <div class="trust-item">
-              <span class="trust-label">Cloud Audit Baseline</span>
-              <span class="trust-value">94% AWS Security Hub FSBP</span>
+
+            <!-- Quote 4 -->
+            <div class="quote-slide" data-qslide="3" role="tabpanel">
+              <p class="quote-text">
+                <span class="lead-accent">&ldquo;Only by incorporating secure by design practices will we break the vicious cycle of constantly creating and applying fixes...</span> &lsquo;Secure by default&rsquo; means products are resilient against prevalent exploitation techniques out of the box without added charge.&rdquo;
+              </p>
+              <div class="quote-source">
+                <strong>CISA</strong> &mdash; Secure by Design Joint Guidance
+              </div>
+              <div class="dgf-alignment">
+                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
+                Instead of chasing 72-hour emergency patch windows after third-party compromises or recon swarms hit, DGF enforces <strong>0-byte local containment</strong> out of the box on standard Chrome MV3, compresses live AI-agent recon swarms (<code>&gt;95%</code> write suppression), and auto-expires every provisional block locally at 48 hours.
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-footer">
+            <span>Public-domain federal guidance cited for architectural context &mdash; no agency endorsement implied.</span>
+            <span id="quote-status">AUTO-ROTATING &bull; HOVER TO HOLD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 3: Chaos vs. Calm Split Card (Live Production Proof) -->
+    <section class="band band-tinted">
+      <div class="container">
+        <div class="band-header centered reveal">
+          <div class="kicker">Why DGF</div>
+          <h2 class="band-title">Not a slide deck. Verified against live traffic.</h2>
+          <p class="band-lead">
+            Legacy security trades protection for centralized surveillance and proxy bottlenecks. DGF runs quietly at the edge and proves every layer against live production traffic.
+          </p>
+        </div>
+
+        <div class="split-showcase reveal reveal-delay-1">
+          <!-- Left: Legacy Chaos -->
+          <div class="chaos-panel">
+            <div>
+              <div class="panel-label">Legacy Surveillance &amp; Point Tools</div>
+              <h3>Centralized risk. Fragmented defense.</h3>
+            </div>
+
+            <div class="chaos-stack">
+              <div class="alert-card">
+                <span class="alert-dot red" aria-hidden="true"></span>
+                <div>
+                  <div class="alert-title">P0 &bull; 3rd-Party Script Exfiltration</div>
+                  <div class="alert-desc">Trusted vendor scripts bypass SWGs and CSPs inside the employee browser.</div>
+                </div>
+              </div>
+              <div class="alert-card">
+                <span class="alert-dot amber" aria-hidden="true"></span>
+                <div>
+                  <div class="alert-title">Centralized PII Breach Liability</div>
+                  <div class="alert-desc">Inspection proxies log URLs, sessions, and employee telemetry into one target.</div>
+                </div>
+              </div>
+              <div class="alert-card">
+                <span class="alert-dot red" aria-hidden="true"></span>
+                <div>
+                  <div class="alert-title">Cloud Polling &amp; Remote Kill-Switch</div>
+                  <div class="alert-desc">Agents constantly phone home to vendor clouds, creating tracking rails and bottlenecks.</div>
+                </div>
+              </div>
+              <div class="alert-card">
+                <span class="alert-dot amber" aria-hidden="true"></span>
+                <div>
+                  <div class="alert-title">Static Credentials &amp; Recon Swarms</div>
+                  <div class="alert-desc">Automated AI probes hammer APIs and harvest long-lived keys before patches land.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Calm Live DGF Console -->
+          <div class="calm-panel" id="telemetry-terminal">
+            <div class="calm-progress-track" aria-hidden="true">
+              <div class="calm-progress-fill" id="terminal-progress"></div>
+            </div>
+
+            <div class="calm-top">
+              <div class="calm-live-badge">
+                <span class="calm-dot" aria-hidden="true"></span>
+                <span id="terminal-status">DGF LIVE RECEIPT &bull; CH 01/04</span>
+              </div>
+              <div class="channel-pills" role="tablist" aria-label="Live telemetry receipts">
+                <button type="button" class="channel-pill" role="tab" aria-selected="true" data-channel="0">01</button>
+                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="1">02</button>
+                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="2">03</button>
+                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="3">04</button>
+              </div>
+            </div>
+
+            <div class="calm-stage">
+              <!-- Channel 01 -->
+              <div class="telemetry-view is-active" data-view="0" role="tabpanel">
+                <div>
+                  <div class="calm-status-pill">&#10003; DGF 01 &bull; 0-byte payload dropped locally</div>
+                  <h3 style="margin-top:16px;">Native Enterprise MDM Precedence</h3>
+                  <p>
+                    Deployed on standard Chrome MV3 via <code>Intune</code>, <code>Jamf</code>, and <code>Chrome Enterprise Core</code> into read-only <code>chrome.storage.managed</code>. Live <code>chrome://policy</code> confirmed <strong>Machine (<code>HKLM</code>) supersedes Current User (<code>HKCU</code>)</strong> (<code>Status: OK, Superseding</code>).
+                  </p>
+                </div>
+                <div class="calm-metrics">
+                  <div class="calm-metric">
+                    <div class="calm-metric-num green">0 Bytes</div>
+                    <div class="calm-metric-desc">Malicious 3rd-party payload containment at Chrome network stack</div>
+                  </div>
+                  <div class="calm-metric">
+                    <div class="calm-metric-num">HKLM &gt; HKCU</div>
+                    <div class="calm-metric-desc">Machine policy blocks local user tampering</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Channel 02 -->
+              <div class="telemetry-view" data-view="1" role="tabpanel">
+                <div>
+                  <div class="calm-status-pill">&#10003; DGF 02 &bull; 385+ AI recon probes compressed &gt;95%</div>
+                  <h3 style="margin-top:16px;">Wild AI-Agent Recon Swarms (Dec 15–18, 2026)</h3>
+                  <p>
+                    Absorbed <strong>385+ rapid-fire probes</strong> targeting <code>/.amazonq/mcp.json</code>, <code>/.cursor/mcp.json</code>, and <code>/.claude/settings.json</code> (peaking at <strong>98 req/60s</strong>). Compressed into <strong>12 normalized SRVs</strong> and <strong>4 atomic 48h provisional records</strong>.
+                  </p>
+                </div>
+                <div class="calm-metrics">
+                  <div class="calm-metric">
+                    <div class="calm-metric-num green">&gt;95%</div>
+                    <div class="calm-metric-desc">PostgreSQL write suppression under active recon</div>
+                  </div>
+                  <div class="calm-metric">
+                    <div class="calm-metric-num">0 Raw IPs</div>
+                    <div class="calm-metric-desc">Zero IP addresses or PII stored in the ledger</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Channel 03 -->
+              <div class="telemetry-view" data-view="2" role="tabpanel">
+                <div>
+                  <div class="calm-status-pill">&#10003; DGF 03 &bull; 5/5 CNSA 1.0 ES384 directives verified</div>
+                  <h3 style="margin-top:16px;">Fail-Closed Bridge A Web Crypto</h3>
+                  <p>
+                    Live timings: site scan (<code>405.4ms</code>), sign &amp; publish (<code>19.4ms</code>), feed fetch (<code>6.2ms</code>), early revocation (<code>30.2ms</code>). Confirmed <strong>5/5 CNSA 1.0 <code>ES384</code> directives</strong> verified locally into Band <code>2000–2999</code>; forged signatures fail closed (<code>{accepted: 0, rejected: 1}</code>).
+                  </p>
+                </div>
+                <div class="calm-metrics">
+                  <div class="calm-metric">
+                    <div class="calm-metric-num green">5/5 ES384</div>
+                    <div class="calm-metric-desc">Verified locally via native Chrome Web Crypto</div>
+                  </div>
+                  <div class="calm-metric">
+                    <div class="calm-metric-num">19.4ms / 6.2ms</div>
+                    <div class="calm-metric-desc">Sign &amp; publish commit / read-only feed fetch</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Channel 04 -->
+              <div class="telemetry-view" data-view="3" role="tabpanel">
+                <div>
+                  <div class="calm-status-pill">&#10003; DGF 04 &bull; 94% AWS Security Hub FSBP</div>
+                  <h3 style="margin-top:16px;">Audited 4-Stack AWS Control Plane</h3>
+                  <p>
+                    Full Python <strong>AWS CDK v2</strong> control plane verified in <code>us-east-2</code> with <strong>0 Critical / 0 High</strong> findings, <strong>0 <code>cdk-nag</code></strong> compliance errors, Post-Quantum TLS ALB termination, and <strong>3/3 live AWS Game Day</strong> failover drills passed.
+                  </p>
+                </div>
+                <div class="calm-metrics">
+                  <div class="calm-metric">
+                    <div class="calm-metric-num green">94% FSBP</div>
+                    <div class="calm-metric-desc">AWS Security Hub baseline (0 Critical / 0 High)</div>
+                  </div>
+                  <div class="calm-metric">
+                    <div class="calm-metric-num">0 / 3-3</div>
+                    <div class="calm-metric-desc">0 cdk-nag errors &bull; 3/3 Game Day drills passed</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="calm-footer">
+              <span>Hover to hold &bull; US-EAST-2 Production</span>
+              <a href="briefing.html">Inspect Full Telemetry &amp; Deck &rarr;</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: The Structural Problem -->
-    <section class="section">
+    <!-- BEAT 4: Governing Principle (Locked Verbatim) -->
+    <section class="band">
       <div class="container">
-        <div class="reveal">
-          <div class="section-kicker">The Architectural Trade-Off</div>
-          <h2 class="section-title">The False Binary in Enterprise Security.</h2>
+        <div class="band-header reveal">
+          <div class="kicker">Governing Principle</div>
+          <h2 class="band-title">Govern the Physics, Not the Person.</h2>
         </div>
-        <div class="contrast-grid">
-          <div class="contrast-card reveal">
-            <div class="contrast-tag">Trap 01 &bull; Centralization</div>
-            <h3>Centralized Cloud Proxies &amp; Proprietary Browsers</h3>
-            <p>
-              Routing every employee session through a central inspection proxy or forcing a proprietary browser migration trades security for surveillance—introducing latency, employee profiling, remote kill-switch exposure, and a centralized PII breach target.
-            </p>
-          </div>
-          <div class="contrast-card reveal reveal-delay-1">
-            <div class="contrast-tag">Trap 02 &bull; Fragmentation</div>
-            <h3>Disconnected Point Tools</h3>
-            <p>
-              Standalone browser extensions only block what was already known; standalone server sensors only log what they see. Without a trust-preserving bridge, connecting them forces the browser to constantly poll a vendor's cloud.
-            </p>
-          </div>
-        </div>
-        <div class="bridge-callout reveal reveal-delay-2">
-          <strong>DGF eliminates both traps</strong> by governing runtime boundaries locally at the edge—and coupling detection to enforcement without a central tracking rail.
-        </div>
-      </div>
-    </section>
 
-    <!-- Section 3: The Governing Principle (Locked Verbatim) -->
-    <section class="section section-white">
-      <div class="container">
-        <div class="principle-wrap reveal">
-          <div class="section-kicker">Governing Principle</div>
-          <h2 class="section-title">Govern the Physics, Not the Person.</h2>
-          <div class="principle-body">
+        <div class="principle-grid">
+          <div class="principle-body reveal">
             <p>
               In physics and control engineering, a <strong>vector</strong> is defined by two inputs: <strong>magnitude</strong> (strength) and <strong>direction</strong> (trajectory). <strong>Vectoring</strong> is the continuous evaluation of those inputs to redirect force in real time—sensing shifting loads, determining where instability is forming, and applying counter-force to that exact point to keep the system in equilibrium.
             </p>
@@ -1219,44 +1654,64 @@
             <p>
               <strong>DGF applies that exact vectoring mechanic to runtime cybersecurity.</strong> This is not another identity platform. Identity and access tools evaluate credentials to determine <em>who</em> is permitted to start the engine; DGF governs the system once it is in motion. Through <strong>Systemic Risk Vectors (SRVs)</strong>, the platform reads the real-time <strong>magnitude</strong> (severity and confidence) and <strong>direction</strong> (harm class and target boundary) of anomalous behavior, determines where risk is converging, and executes proportional, 48-hour auto-expiring containment directly at that boundary.
             </p>
+
+            <div class="payoff-block">
+              <p>
+                <strong>The payoff of governing the mechanics rather than the person is two-fold.</strong> First, it eliminates the surveillance posture altogether—separating enterprise defense from employee monitoring and profiling. Second, it removes the PII breach surface and downstream privacy liability inherent to surveillance-based tools that collect and store personal data. You cannot leak, ransom, or be held liable for personal information an architecture structurally refuses to hold: even if an attacker gained read access to the DGF application database, it contains zero personal identifiers, zero credentials, zero raw IP addresses, and zero browsing histories—only anonymous hashes, non-PII risk vectors, and UTC timestamps.
+              </p>
+            </div>
           </div>
-          <div class="payoff-block">
-            <p>
-              <strong>The payoff of governing the mechanics rather than the person is two-fold.</strong> First, it eliminates the surveillance posture altogether—separating enterprise defense from employee monitoring and profiling. Second, it removes the PII breach surface and downstream privacy liability inherent to surveillance-based tools that collect and store personal data. You cannot leak, ransom, or be held liable for personal information an architecture structurally refuses to hold: even if an attacker gained read access to the DGF application database, it contains zero personal identifiers, zero credentials, zero raw IP addresses, and zero browsing histories—only anonymous hashes, non-PII risk vectors, and UTC timestamps.
-            </p>
-          </div>
+
+          <aside class="loop-sidebar reveal reveal-delay-1" aria-label="Vectoring control loop">
+            <div class="loop-step">
+              <div class="loop-num">Step 01 &bull; Relevant Signal</div>
+              <h4>Read the Telemetry</h4>
+              <p>Evaluate strictly the non-PII magnitude and direction of anomalous behavior—never personal identity or browsing history.</p>
+            </div>
+            <div class="loop-step">
+              <div class="loop-num">Step 02 &bull; Boundary Decision</div>
+              <h4>Locate Instability</h4>
+              <p>Normalize signals into Systemic Risk Vectors (SRVs) to pinpoint the exact target boundary where risk is converging.</p>
+            </div>
+            <div class="loop-step">
+              <div class="loop-num">Step 03 &bull; Proportional Action</div>
+              <h4>Vector 48h Containment</h4>
+              <p>Apply cryptographically signed, 0-byte containment directly at the edge—auto-expiring locally at 48 hours even offline.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Interactive 4-Tab Horizontal Track -->
-    <section id="architecture" class="section">
+    <!-- BEAT 5: Interactive 4-Layer Track -->
+    <section id="architecture" class="band band-tinted">
       <div class="container">
-        <div class="reveal">
-          <div class="section-kicker">Unified Topology</div>
-          <h2 class="section-title">Four Layers. One Closed-Loop Architecture.</h2>
-          <p class="section-lead">
+        <div class="band-header reveal">
+          <div class="kicker">Unified 4-Layer Topology</div>
+          <h2 class="morph-headline">
+            Four layers. One closed-loop system for <span class="morph-phrase" id="morph-phrase">browser-edge containment.</span>
+          </h2>
+          <p class="band-lead">
             Each layer solves a concrete boundary failure on its own. Coupled together, they multiply defensive output across the trust boundary into a self-recovering enterprise defense.
           </p>
         </div>
 
         <div class="track-shell reveal reveal-delay-1">
-          <!-- Horizontal Tab Selector -->
           <div class="track-tabs-wrap">
             <div class="track-tabs" role="tablist" aria-label="DGF Platform Layers">
-              <button class="track-tab" role="tab" aria-selected="true" aria-controls="panel-dgf-01" id="tab-dgf-01" data-index="0">
+              <button class="track-tab" role="tab" aria-selected="true" aria-controls="panel-dgf-01" id="tab-dgf-01" data-index="0" data-phrase="browser-edge containment.">
                 <span class="tab-code">DGF 01</span>
                 <span class="tab-name">Browser Edge</span>
               </button>
-              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-02" id="tab-dgf-02" data-index="1">
+              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-02" id="tab-dgf-02" data-index="1" data-phrase="server-edge deception.">
                 <span class="tab-code">DGF 02</span>
                 <span class="tab-name">SCOUT + Continuity</span>
               </button>
-              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-03" id="tab-dgf-03" data-index="2">
+              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-03" id="tab-dgf-03" data-index="2" data-phrase="cryptographic authority.">
                 <span class="tab-code">DGF 03</span>
                 <span class="tab-name">Cryptographic Conduit</span>
               </button>
-              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-04" id="tab-dgf-04" data-index="3">
+              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-04" id="tab-dgf-04" data-index="3" data-phrase="lean cloud governance.">
                 <span class="tab-code">DGF 04</span>
                 <span class="tab-name">AWS Control Plane</span>
               </button>
@@ -1264,7 +1719,6 @@
             <div class="track-indicator" id="track-indicator" aria-hidden="true"></div>
           </div>
 
-          <!-- Horizontal Sliding Stage -->
           <div class="track-viewport">
             <div class="track-slides" id="track-slides">
 
@@ -1362,163 +1816,40 @@
       </div>
     </section>
 
-    <!-- Section 5: Live Production Proof (4-Channel Rotating Terminal) -->
-    <section class="section section-white">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-kicker">Verified Production Receipts</div>
-          <h2 class="section-title">Not a Slide Deck. Verified Against Live Traffic.</h2>
-          <p class="section-lead">
-            Every layer of the DGF Unified Platform is live-verified on AWS infrastructure and proven against real-world automated reconnaissance—not simulated lab claims.
-          </p>
-        </div>
-
-        <div class="terminal-card reveal reveal-delay-1" id="telemetry-terminal">
-          <!-- Synced 5-Second Progress Bar -->
-          <div class="terminal-progress-track" aria-hidden="true">
-            <div class="terminal-progress-fill" id="terminal-progress"></div>
-          </div>
-
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="dot dot-emerald" aria-hidden="true"></span>
-              <span class="dot dot-blue" aria-hidden="true"></span>
-              <span class="dot dot-slate" aria-hidden="true"></span>
-              <span>dgf-control-plane :: production-telemetry-receipts</span>
-            </div>
-            <div class="terminal-header-right">
-              <div class="channel-pills" role="tablist" aria-label="Production telemetry channels">
-                <button type="button" class="channel-pill" role="tab" aria-selected="true" data-channel="0">01</button>
-                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="1">02</button>
-                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="2">03</button>
-                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="3">04</button>
-              </div>
-              <div class="terminal-status" id="terminal-status">LIVE &bull; CH 01/04</div>
-            </div>
-          </div>
-
-          <!-- 4 Stacked Telemetry Channels -->
-          <div class="terminal-stage">
-
-            <!-- Channel 01: DGF 01 Browser-Edge & MDM Precedence -->
-            <div class="telemetry-view is-active" data-view="0" role="tabpanel">
-              <div class="terminal-col">
-                <div class="terminal-label">Channel 01 &bull; DGF 01 Browser-Edge &amp; MDM Precedence</div>
-                <h3 class="terminal-title">Native Enterprise MDM Policy Enforcement</h3>
-                <p>
-                  Deployed on standard Chrome Manifest V3 via <code>Microsoft Intune</code>, <code>Jamf Pro</code>, and <code>Chrome Enterprise Core</code> into read-only <code>chrome.storage.managed</code>. Live <code>chrome://policy</code> verification confirmed <strong>Machine (<code>HKLM</code>) supersedes Current User (<code>HKCU</code>)</strong> (<code>Status: OK, Superseding</code>)—blocking local user tampering while dropping malicious third-party payloads at <strong>0 bytes</strong>.
-                </p>
-              </div>
-              <div class="terminal-col">
-                <div class="terminal-metrics">
-                  <div class="metric-box">
-                    <div class="metric-num green">0 Bytes</div>
-                    <div class="metric-desc">Third-party payload containment at the Chrome network stack</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-num">HKLM &gt; HKCU</div>
-                    <div class="metric-desc">Machine policy supersedes local user override (chrome://policy OK)</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Channel 02: DGF 02 Wild AI-Agent Recon Swarms -->
-            <div class="telemetry-view" data-view="1" role="tabpanel">
-              <div class="terminal-col">
-                <div class="terminal-label">Channel 02 &bull; DGF 02 Wild AI-Agent Recon Swarms (Dec 15–18, 2026)</div>
-                <h3 class="terminal-title">Live Automated Reconnaissance Compression</h3>
-                <p>
-                  Absorbed <strong>385+ rapid-fire probes</strong> targeting AI configuration paths (<code>/.amazonq/mcp.json</code>, <code>/.cursor/mcp.json</code>, <code>/.claude/settings.json</code>), peaking at <strong>98 requests/60s</strong> from a single actor. Compressed cleanly into <strong>12 normalized SRVs</strong> and <strong>4 atomic 48-hour provisional records</strong>—with zero raw IPs stored and zero disruption to legitimate clients.
-                </p>
-              </div>
-              <div class="terminal-col">
-                <div class="terminal-metrics">
-                  <div class="metric-box">
-                    <div class="metric-num green">&gt;95%</div>
-                    <div class="metric-desc">PostgreSQL write suppression under active recon swarm</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-num">0 Raw IPs</div>
-                    <div class="metric-desc">Zero IP addresses or personal identifiers written to the ledger</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Channel 03: DGF 03 Bridge A Cryptographic Conduit -->
-            <div class="telemetry-view" data-view="2" role="tabpanel">
-              <div class="terminal-col">
-                <div class="terminal-label">Channel 03 &bull; DGF 03 Bridge A Cryptographic Conduit</div>
-                <h3 class="terminal-title">Fail-Closed Dual-Algorithm Web Crypto Verification</h3>
-                <p>
-                  Verified end-to-end timings: site scan (<code>405.4ms</code>), sign &amp; publish (<code>19.4ms</code>), read-only feed fetch (<code>6.2ms</code>), and early revocation (<code>30.2ms</code>). Confirmed <strong>5/5 live CNSA 1.0 <code>ES384</code> directives</strong> verified locally by Chrome Web Crypto into isolated Band <code>2000–2999</code>, with forged signatures failing closed (<code>{accepted: 0, rejected: 1, appliedRules: 0}</code>).
-                </p>
-              </div>
-              <div class="terminal-col">
-                <div class="terminal-metrics">
-                  <div class="metric-box">
-                    <div class="metric-num green">5/5 ES384</div>
-                    <div class="metric-desc">Live CNSA 1.0 directives verified locally via Chrome Web Crypto</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-num">19.4ms / 6.2ms</div>
-                    <div class="metric-desc">Sign &amp; publish commit latency / read-only feed fetch</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Channel 04: DGF 04 AWS Cloud Control Plane -->
-            <div class="telemetry-view" data-view="3" role="tabpanel">
-              <div class="terminal-col">
-                <div class="terminal-label">Channel 04 &bull; DGF 04 AWS Cloud Control Plane &amp; Resilience</div>
-                <h3 class="terminal-title">Audited 4-Stack CDK Infrastructure &amp; Live Failover</h3>
-                <p>
-                  Full 4-stack Python <strong>AWS CDK v2</strong> control plane audited in <code>us-east-2</code> against AWS Foundational Security Best Practices and static compliance checks, fronted by Post-Quantum TLS (<code>ELBSecurityPolicy-TLS13-1-2-PQ-2025-09</code>) and backed by live disaster-recovery drills.
-                </p>
-              </div>
-              <div class="terminal-col">
-                <div class="terminal-metrics">
-                  <div class="metric-box">
-                    <div class="metric-num green">94% FSBP</div>
-                    <div class="metric-desc">AWS Security Hub score (0 Critical / 0 High findings)</div>
-                  </div>
-                  <div class="metric-box">
-                    <div class="metric-num">0 / 3-3</div>
-                    <div class="metric-desc">0 cdk-nag compliance errors &bull; 3/3 AWS Game Day drills passed</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="terminal-footer">
-            <span>Hover to hold &bull; Zero-PII PostgreSQL 16 Ledger &bull; Dual-Algorithm Ed25519 / CNSA 1.0 ES384</span>
-            <a href="briefing.html">Inspect Full Telemetry &amp; 12-Slide Briefing Deck &rarr;</a>
-          </div>
+    <!-- BEAT 6: Matching Bottom CTA Card -->
+    <section class="cta-shell">
+      <div class="cta-card reveal">
+        <h2>Ready to look under the hood?</h2>
+        <p>
+          Review the 12-slide Executive Briefing Deck, inspect the live production telemetry receipts, or schedule a technical walkthrough with your security architecture team.
+        </p>
+        <div class="btn-row">
+          <a href="briefing.html" class="btn-pill-primary">Open Briefing &amp; Deck &rarr;</a>
+          <a href="support.html" class="btn-pill-white">Contact DGF Labs</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Bottom CTA -->
-    <section class="cta-band">
-      <div class="container">
-        <div class="cta-inner reveal">
-          <div class="cta-copy">
-            <h2>Ready to Look Under the Hood?</h2>
-            <p>
-              Review the 12-slide Executive Briefing Deck, inspect the live telemetry receipts, or schedule a technical walkthrough for your security architecture team.
-            </p>
-          </div>
-          <div class="btn-row">
-            <a href="briefing.html" class="btn-primary">Open Briefing &amp; Deck &rarr;</a>
-            <a href="support.html" class="btn-secondary">Contact DGF Labs</a>
-          </div>
-        </div>
+    <!-- Continuous Production Proof Ticker -->
+    <div class="ticker-wrap" aria-label="Verified platform highlights">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="ticker-dot"></span>94% AWS SECURITY HUB FSBP (0 CRITICAL / 0 HIGH)</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>0 RAW IPS OR PII STORED</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>5/5 CNSA 1.0 ES384 DIRECTIVES VERIFIED IN CHROME WEB CRYPTO</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>&gt;95% POSTGRESQL WRITE SUPPRESSION UNDER LIVE AI RECON</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>3/3 AWS GAME DAY FAILOVER DRILLS PASSED</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>POST-QUANTUM TLS ACTIVE ON AWS ALB</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>U.S. PATENT PENDING (24 TECHNICAL CLAIMS)</span>
+        <!-- Duplicate set for seamless infinite loop -->
+        <span class="ticker-item"><span class="ticker-dot"></span>94% AWS SECURITY HUB FSBP (0 CRITICAL / 0 HIGH)</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>0 RAW IPS OR PII STORED</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>5/5 CNSA 1.0 ES384 DIRECTIVES VERIFIED IN CHROME WEB CRYPTO</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>&gt;95% POSTGRESQL WRITE SUPPRESSION UNDER LIVE AI RECON</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>3/3 AWS GAME DAY FAILOVER DRILLS PASSED</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>POST-QUANTUM TLS ACTIVE ON AWS ALB</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>U.S. PATENT PENDING (24 TECHNICAL CLAIMS)</span>
       </div>
-    </section>
+    </div>
 
   </main>
 
@@ -1541,10 +1872,12 @@
   </footer>
 
   <script>
-    /* ==================== 1. SCROLL REVEAL (ONE-TIME) ==================== */
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ==================== 1. ONE-TIME SCROLL REVEAL ==================== */
     (function () {
       const revealEls = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
+      if (!('IntersectionObserver' in window) || prefersReduced) {
         revealEls.forEach((el) => el.classList.add('is-visible'));
         return;
       }
@@ -1558,17 +1891,138 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
       );
 
       revealEls.forEach((el) => observer.observe(el));
     })();
 
-    /* ==================== 2. INTERACTIVE 4-TAB HORIZONTAL TRACK ==================== */
+    /* ==================== 2. ROTATING ADVISORY QUOTE SHOWCASE ==================== */
+    (function () {
+      const frame = document.getElementById('advisory-showcase');
+      const tabs = Array.from(frame.querySelectorAll('.quote-tab'));
+      const slides = Array.from(frame.querySelectorAll('.quote-slide'));
+      const progress = document.getElementById('quote-progress');
+      const status = document.getElementById('quote-status');
+
+      const DURATION = 7000; // 7 seconds per advisory so quotes are easy to read
+      let current = 0;
+      let elapsed = 0;
+      let lastTick = performance.now();
+      let paused = false;
+
+      function setQuote(index, reset) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', i === current ? 'true' : 'false'));
+        if (reset) {
+          elapsed = 0;
+          progress.style.width = '0%';
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => setQuote(Number(tab.dataset.quote), true));
+      });
+
+      function setPaused(state) {
+        paused = state;
+        status.textContent = paused ? 'PAUSED • READING MODE' : 'AUTO-ROTATING • HOVER TO HOLD';
+        if (!paused) lastTick = performance.now();
+      }
+
+      frame.addEventListener('mouseenter', () => setPaused(true));
+      frame.addEventListener('mouseleave', () => setPaused(false));
+      frame.addEventListener('focusin', () => setPaused(true));
+      frame.addEventListener('focusout', (e) => {
+        if (!frame.contains(e.relatedTarget)) setPaused(false);
+      });
+
+      function tick(now) {
+        if (!paused && !prefersReduced) {
+          elapsed += now - lastTick;
+          if (elapsed >= DURATION) {
+            elapsed = 0;
+            setQuote(current + 1, false);
+          }
+          progress.style.width = `${Math.min((elapsed / DURATION) * 100, 100)}%`;
+        }
+        lastTick = now;
+        requestAnimationFrame(tick);
+      }
+
+      setQuote(0, true);
+      if (!prefersReduced) requestAnimationFrame(tick);
+    })();
+
+    /* ==================== 3. LIVE CALM PANEL (5-SECOND TELEMETRY ROTATION) ==================== */
+    (function () {
+      const panel = document.getElementById('telemetry-terminal');
+      const views = Array.from(panel.querySelectorAll('.telemetry-view'));
+      const pills = Array.from(panel.querySelectorAll('.channel-pill'));
+      const progress = document.getElementById('terminal-progress');
+      const status = document.getElementById('terminal-status');
+
+      const DURATION = 5000;
+      let current = 0;
+      let elapsed = 0;
+      let lastTick = performance.now();
+      let paused = false;
+
+      function updateStatus() {
+        const ch = String(current + 1).padStart(2, '0');
+        status.textContent = paused ? `PAUSED • CH ${ch}/04` : `DGF LIVE RECEIPT • CH ${ch}/04`;
+      }
+
+      function setChannel(index, reset) {
+        current = (index + views.length) % views.length;
+        views.forEach((v, i) => v.classList.toggle('is-active', i === current));
+        pills.forEach((p, i) => p.setAttribute('aria-selected', i === current ? 'true' : 'false'));
+        if (reset) {
+          elapsed = 0;
+          progress.style.width = '0%';
+        }
+        updateStatus();
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => setChannel(Number(pill.dataset.channel), true));
+      });
+
+      panel.addEventListener('mouseenter', () => { paused = true; updateStatus(); });
+      panel.addEventListener('mouseleave', () => { paused = false; lastTick = performance.now(); updateStatus(); });
+      panel.addEventListener('focusin', () => { paused = true; updateStatus(); });
+      panel.addEventListener('focusout', (e) => {
+        if (!panel.contains(e.relatedTarget)) {
+          paused = false;
+          lastTick = performance.now();
+          updateStatus();
+        }
+      });
+
+      function tick(now) {
+        if (!paused && !prefersReduced) {
+          elapsed += now - lastTick;
+          if (elapsed >= DURATION) {
+            elapsed = 0;
+            setChannel(current + 1, false);
+          }
+          progress.style.width = `${Math.min((elapsed / DURATION) * 100, 100)}%`;
+        }
+        lastTick = now;
+        requestAnimationFrame(tick);
+      }
+
+      setChannel(0, true);
+      if (!prefersReduced) requestAnimationFrame(tick);
+    })();
+
+    /* ==================== 4. INTERACTIVE 4-LAYER TRACK + MORPHING HEADLINE ==================== */
     (function () {
       const tabs = Array.from(document.querySelectorAll('.track-tab'));
       const slidesTrack = document.getElementById('track-slides');
       const indicator = document.getElementById('track-indicator');
+      const morphEl = document.getElementById('morph-phrase');
       const stepBtns = document.querySelectorAll('.step-btn');
       let activeIndex = 0;
 
@@ -1580,6 +2034,15 @@
           indicator.style.transform = `translateX(${activeIndex * 100}%)`;
         }
 
+        const nextPhrase = tabs[activeIndex].dataset.phrase;
+        if (morphEl && nextPhrase && morphEl.textContent !== nextPhrase) {
+          morphEl.classList.add('is-swapping');
+          setTimeout(() => {
+            morphEl.textContent = nextPhrase;
+            morphEl.classList.remove('is-swapping');
+          }, 160);
+        }
+
         tabs.forEach((tab, idx) => {
           const isSelected = idx === activeIndex;
           tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
@@ -1588,10 +2051,7 @@
       }
 
       tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          setActiveSlide(Number(tab.dataset.index));
-        });
-
+        tab.addEventListener('click', () => setActiveSlide(Number(tab.dataset.index)));
         tab.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowRight') {
             e.preventDefault();
@@ -1606,105 +2066,8 @@
       });
 
       stepBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setActiveSlide(activeIndex + Number(btn.dataset.step));
-        });
+        btn.addEventListener('click', () => setActiveSlide(activeIndex + Number(btn.dataset.step)));
       });
-    })();
-
-    /* ==================== 3. 4-CHANNEL 5-SECOND ROTATING TELEMETRY TERMINAL ==================== */
-    (function () {
-      const terminal = document.getElementById('telemetry-terminal');
-      const views = Array.from(document.querySelectorAll('.telemetry-view'));
-      const pills = Array.from(document.querySelectorAll('.channel-pill'));
-      const progressEl = document.getElementById('terminal-progress');
-      const statusEl = document.getElementById('terminal-status');
-
-      const DURATION = 5000; // 5 seconds per telemetry channel
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      let current = 0;
-      let elapsed = 0;
-      let lastTick = performance.now();
-      let isPaused = false;
-
-      function updateStatus() {
-        const ch = String(current + 1).padStart(2, '0');
-        statusEl.textContent = isPaused ? `PAUSED • CH ${ch}/04` : `LIVE • CH ${ch}/04`;
-      }
-
-      function setChannel(index, resetTimer) {
-        current = (index + views.length) % views.length;
-
-        views.forEach((view, idx) => {
-          view.classList.toggle('is-active', idx === current);
-        });
-
-        pills.forEach((pill, idx) => {
-          pill.setAttribute('aria-selected', idx === current ? 'true' : 'false');
-        });
-
-        if (resetTimer) {
-          elapsed = 0;
-          progressEl.style.width = '0%';
-        }
-        updateStatus();
-      }
-
-      pills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          setChannel(Number(pill.dataset.channel), true);
-        });
-      });
-
-      terminal.addEventListener('mouseenter', () => {
-        isPaused = true;
-        terminal.classList.add('is-paused');
-        updateStatus();
-      });
-
-      terminal.addEventListener('mouseleave', () => {
-        isPaused = false;
-        terminal.classList.remove('is-paused');
-        lastTick = performance.now();
-        updateStatus();
-      });
-
-      terminal.addEventListener('focusin', () => {
-        isPaused = true;
-        terminal.classList.add('is-paused');
-        updateStatus();
-      });
-
-      terminal.addEventListener('focusout', (e) => {
-        if (!terminal.contains(e.relatedTarget)) {
-          isPaused = false;
-          terminal.classList.remove('is-paused');
-          lastTick = performance.now();
-          updateStatus();
-        }
-      });
-
-      function tick(now) {
-        if (!isPaused && !prefersReduced) {
-          elapsed += now - lastTick;
-          if (elapsed >= DURATION) {
-            elapsed = 0;
-            setChannel(current + 1, false);
-          }
-          const pct = Math.min((elapsed / DURATION) * 100, 100);
-          progressEl.style.width = `${pct}%`;
-        }
-        lastTick = now;
-        requestAnimationFrame(tick);
-      }
-
-      setChannel(0, true);
-      if (!prefersReduced) {
-        requestAnimationFrame(tick);
-      } else {
-        progressEl.style.width = '100%';
-      }
     })();
   </script>
 
