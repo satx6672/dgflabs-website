@@ -52,6 +52,7 @@
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
       --shadow-dark: 0 20px 44px rgba(15, 23, 42, 0.16);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -88,12 +89,51 @@
       padding: 0 24px;
     }
 
+    /* ==================== MOTION UTILITIES ==================== */
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+
     /* ==================== HEADER ==================== */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(255, 255, 255, 0.95);
+      background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--bg-subtle);
     }
@@ -128,6 +168,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .logo:hover .logo-mark {
+      transform: rotate(90deg);
     }
 
     .nav-links {
@@ -154,11 +199,13 @@
       background-color: var(--bg-surface);
       padding: 8px 14px;
       border-radius: 6px;
+      transition: border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .nav-links .nav-cta:hover {
       border-color: var(--cobalt-600);
       color: var(--cobalt-700);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
     }
 
     /* ==================== BUTTONS ==================== */
@@ -180,12 +227,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: background-color 0.18s ease, transform 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
     }
 
     .btn-primary:hover {
       background-color: var(--cobalt-700);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
     }
 
     .btn-secondary {
@@ -200,12 +248,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      transition: border-color 0.18s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--navy-900);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
 
     /* ==================== SECTION 1: HERO ==================== */
@@ -221,15 +270,16 @@
       padding: 76px 0 56px;
       border-radius: 20px;
       background-color: #e8f1ff;
-      background-image: radial-gradient(rgba(37, 99, 235, 0.11) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px);
       background-size: 16px 16px;
       border: 1px solid rgba(37, 99, 235, 0.16);
+      animation: heroFadeUp 0.55s var(--ease-out) both;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
@@ -239,7 +289,7 @@
       background-color: #ffffff;
       border: 1px solid rgba(37, 99, 235, 0.22);
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       margin-bottom: 24px;
     }
@@ -249,6 +299,7 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--emerald-600);
+      animation: pulseRing 2.6s infinite;
     }
 
     .hero-card h1 {
@@ -274,13 +325,24 @@
       border-top: 1px solid rgba(37, 99, 235, 0.18);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 16px;
     }
 
     .trust-item {
       display: flex;
       flex-direction: column;
       gap: 4px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .trust-item:hover {
+      background-color: rgba(255, 255, 255, 0.88);
+      border-color: rgba(37, 99, 235, 0.28);
+      transform: translateY(-2px);
     }
 
     .trust-label {
@@ -346,6 +408,13 @@
       border-radius: var(--radius-lg);
       padding: 32px;
       box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease;
+    }
+
+    .contrast-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
 
     .contrast-tag {
@@ -426,23 +495,37 @@
       overflow: hidden;
     }
 
+    .track-tabs-wrap {
+      position: relative;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+    }
+
     .track-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid var(--border-light);
-      background-color: var(--bg-subtle);
+    }
+
+    .track-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 25%;
+      background-color: var(--cobalt-600);
+      transition: transform 0.34s var(--ease-out);
+      pointer-events: none;
     }
 
     .track-tab {
       appearance: none;
       border: none;
       border-right: 1px solid var(--border-light);
-      border-bottom: 3px solid transparent;
       background: transparent;
       padding: 18px 20px;
       text-align: left;
       cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.18s ease;
       font-family: var(--font-sans);
     }
 
@@ -451,12 +534,11 @@
     }
 
     .track-tab:hover {
-      background-color: rgba(255, 255, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.72);
     }
 
     .track-tab[aria-selected="true"] {
       background-color: var(--bg-surface);
-      border-bottom-color: var(--cobalt-600);
     }
 
     .tab-code {
@@ -467,6 +549,7 @@
       letter-spacing: 0.06em;
       color: var(--slate-500);
       margin-bottom: 4px;
+      transition: color 0.18s ease;
     }
 
     .track-tab[aria-selected="true"] .tab-code {
@@ -487,7 +570,7 @@
 
     .track-slides {
       display: flex;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.38s var(--ease-out);
       will-change: transform;
     }
 
@@ -534,12 +617,13 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
     }
 
     .step-btn:hover {
       border-color: var(--navy-900);
       background-color: var(--bg-surface);
+      transform: translateY(-1px);
     }
 
     .track-slide h3 {
@@ -588,11 +672,12 @@
       font-size: 15px;
       color: var(--cobalt-600);
       text-decoration: none;
+      transition: gap 0.18s ease, color 0.18s ease;
     }
 
     .slide-link:hover {
       color: var(--cobalt-700);
-      text-decoration: underline;
+      gap: 10px;
     }
 
     .platform-bar {
@@ -623,14 +708,15 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
-      transition: background-color 0.18s ease;
+      transition: background-color 0.18s ease, transform 0.18s ease;
     }
 
     .platform-bar-link:hover {
       background-color: #34d399;
+      transform: translateY(-1px);
     }
 
-    /* ==================== SECTION 5: LIVE PRODUCTION PROOF ==================== */
+    /* ==================== SECTION 5: LIVE ROTATING TELEMETRY TERMINAL ==================== */
     .terminal-card {
       background-color: var(--navy-900);
       color: #f8fafc;
@@ -638,6 +724,21 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-dark);
       overflow: hidden;
+      position: relative;
+    }
+
+    .terminal-progress-track {
+      height: 3px;
+      width: 100%;
+      background-color: rgba(51, 65, 85, 0.7);
+      overflow: hidden;
+    }
+
+    .terminal-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+      will-change: width;
     }
 
     .terminal-header {
@@ -648,7 +749,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .terminal-dots {
@@ -666,9 +767,52 @@
       border-radius: 50%;
     }
 
-    .dot-emerald { background-color: var(--emerald-500); }
+    .dot-emerald {
+      background-color: var(--emerald-500);
+      animation: pulseRing 2.6s infinite;
+    }
     .dot-blue { background-color: #3b82f6; }
     .dot-slate { background-color: #64748b; }
+
+    .terminal-header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .channel-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .channel-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--slate-400);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .channel-pill:hover {
+      color: #ffffff;
+    }
+
+    .channel-pill[aria-selected="true"] {
+      background-color: var(--cobalt-600);
+      color: #ffffff;
+    }
 
     .terminal-status {
       font-family: var(--font-mono);
@@ -677,20 +821,45 @@
       letter-spacing: 0.06em;
       color: var(--emerald-500);
       text-transform: uppercase;
+      min-width: 142px;
+      text-align: right;
     }
 
-    .terminal-grid {
+    .terminal-card.is-paused .terminal-status {
+      color: #93c5fd;
+    }
+
+    /* Stacked grid keeps terminal height 100% locked with zero vertical page jump */
+    .terminal-stage {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+    }
+
+    .telemetry-view {
+      grid-area: 1 / 1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.36s var(--ease-out), transform 0.36s var(--ease-out);
+    }
+
+    .telemetry-view.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
     .terminal-col {
-      padding: 32px;
+      padding: 34px 32px;
       border-right: 1px solid var(--border-dark);
     }
 
     .terminal-col:last-child {
       border-right: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .terminal-label {
@@ -700,7 +869,15 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--emerald-500);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .terminal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.01em;
     }
 
     .terminal-col p {
@@ -715,28 +892,33 @@
     }
 
     .terminal-col code {
-      background-color: rgba(15, 23, 42, 0.7);
+      background-color: rgba(15, 23, 42, 0.78);
       color: #93c5fd;
       border-color: var(--border-dark);
     }
 
     .terminal-metrics {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 14px;
-      margin-top: 20px;
     }
 
     .metric-box {
-      background-color: rgba(30, 41, 59, 0.7);
+      background-color: rgba(30, 41, 59, 0.72);
       border: 1px solid var(--border-dark);
-      border-radius: 6px;
-      padding: 14px 16px;
+      border-radius: 8px;
+      padding: 16px 18px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .metric-box:hover {
+      border-color: #475569;
+      background-color: rgba(30, 41, 59, 0.95);
     }
 
     .metric-num {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 4px;
@@ -747,9 +929,9 @@
     }
 
     .metric-desc {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--slate-400);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .terminal-footer {
@@ -855,7 +1037,7 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .contrast-grid,
-      .terminal-grid {
+      .telemetry-view {
         grid-template-columns: 1fr;
       }
       .terminal-col {
@@ -868,8 +1050,17 @@
       .track-tabs {
         grid-template-columns: repeat(2, 1fr);
       }
+      .track-indicator {
+        display: none;
+      }
       .track-tab {
-        border-bottom: 1px solid var(--border-light);
+        border-bottom: 2px solid transparent;
+      }
+      .track-tab[aria-selected="true"] {
+        border-bottom-color: var(--cobalt-600);
+      }
+      .terminal-status {
+        text-align: left;
       }
     }
 
@@ -902,8 +1093,17 @@
       .terminal-col {
         padding: 24px 20px;
       }
-      .terminal-metrics {
-        grid-template-columns: 1fr;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
@@ -977,17 +1177,19 @@
     <!-- Section 2: The Structural Problem -->
     <section class="section">
       <div class="container">
-        <div class="section-kicker">The Architectural Trade-Off</div>
-        <h2 class="section-title">The False Binary in Enterprise Security.</h2>
+        <div class="reveal">
+          <div class="section-kicker">The Architectural Trade-Off</div>
+          <h2 class="section-title">The False Binary in Enterprise Security.</h2>
+        </div>
         <div class="contrast-grid">
-          <div class="contrast-card">
+          <div class="contrast-card reveal">
             <div class="contrast-tag">Trap 01 &bull; Centralization</div>
             <h3>Centralized Cloud Proxies &amp; Proprietary Browsers</h3>
             <p>
               Routing every employee session through a central inspection proxy or forcing a proprietary browser migration trades security for surveillance—introducing latency, employee profiling, remote kill-switch exposure, and a centralized PII breach target.
             </p>
           </div>
-          <div class="contrast-card">
+          <div class="contrast-card reveal reveal-delay-1">
             <div class="contrast-tag">Trap 02 &bull; Fragmentation</div>
             <h3>Disconnected Point Tools</h3>
             <p>
@@ -995,7 +1197,7 @@
             </p>
           </div>
         </div>
-        <div class="bridge-callout">
+        <div class="bridge-callout reveal reveal-delay-2">
           <strong>DGF eliminates both traps</strong> by governing runtime boundaries locally at the edge—and coupling detection to enforcement without a central tracking rail.
         </div>
       </div>
@@ -1004,7 +1206,7 @@
     <!-- Section 3: The Governing Principle (Locked Verbatim) -->
     <section class="section section-white">
       <div class="container">
-        <div class="principle-wrap">
+        <div class="principle-wrap reveal">
           <div class="section-kicker">Governing Principle</div>
           <h2 class="section-title">Govern the Physics, Not the Person.</h2>
           <div class="principle-body">
@@ -1030,31 +1232,36 @@
     <!-- Section 4: Interactive 4-Tab Horizontal Track -->
     <section id="architecture" class="section">
       <div class="container">
-        <div class="section-kicker">Unified Topology</div>
-        <h2 class="section-title">Four Layers. One Closed-Loop Architecture.</h2>
-        <p class="section-lead">
-          Each layer solves a concrete boundary failure on its own. Coupled together, they multiply defensive output across the trust boundary into a self-recovering enterprise defense.
-        </p>
+        <div class="reveal">
+          <div class="section-kicker">Unified Topology</div>
+          <h2 class="section-title">Four Layers. One Closed-Loop Architecture.</h2>
+          <p class="section-lead">
+            Each layer solves a concrete boundary failure on its own. Coupled together, they multiply defensive output across the trust boundary into a self-recovering enterprise defense.
+          </p>
+        </div>
 
-        <div class="track-shell">
+        <div class="track-shell reveal reveal-delay-1">
           <!-- Horizontal Tab Selector -->
-          <div class="track-tabs" role="tablist" aria-label="DGF Platform Layers">
-            <button class="track-tab" role="tab" aria-selected="true" aria-controls="panel-dgf-01" id="tab-dgf-01" data-index="0">
-              <span class="tab-code">DGF 01</span>
-              <span class="tab-name">Browser Edge</span>
-            </button>
-            <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-02" id="tab-dgf-02" data-index="1">
-              <span class="tab-code">DGF 02</span>
-              <span class="tab-name">SCOUT + Continuity</span>
-            </button>
-            <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-03" id="tab-dgf-03" data-index="2">
-              <span class="tab-code">DGF 03</span>
-              <span class="tab-name">Cryptographic Conduit</span>
-            </button>
-            <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-04" id="tab-dgf-04" data-index="3">
-              <span class="tab-code">DGF 04</span>
-              <span class="tab-name">AWS Control Plane</span>
-            </button>
+          <div class="track-tabs-wrap">
+            <div class="track-tabs" role="tablist" aria-label="DGF Platform Layers">
+              <button class="track-tab" role="tab" aria-selected="true" aria-controls="panel-dgf-01" id="tab-dgf-01" data-index="0">
+                <span class="tab-code">DGF 01</span>
+                <span class="tab-name">Browser Edge</span>
+              </button>
+              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-02" id="tab-dgf-02" data-index="1">
+                <span class="tab-code">DGF 02</span>
+                <span class="tab-name">SCOUT + Continuity</span>
+              </button>
+              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-03" id="tab-dgf-03" data-index="2">
+                <span class="tab-code">DGF 03</span>
+                <span class="tab-name">Cryptographic Conduit</span>
+              </button>
+              <button class="track-tab" role="tab" aria-selected="false" aria-controls="panel-dgf-04" id="tab-dgf-04" data-index="3">
+                <span class="tab-code">DGF 04</span>
+                <span class="tab-name">AWS Control Plane</span>
+              </button>
+            </div>
+            <div class="track-indicator" id="track-indicator" aria-hidden="true"></div>
           </div>
 
           <!-- Horizontal Sliding Stage -->
@@ -1155,16 +1362,23 @@
       </div>
     </section>
 
-    <!-- Section 5: Live Production Proof -->
+    <!-- Section 5: Live Production Proof (4-Channel Rotating Terminal) -->
     <section class="section section-white">
       <div class="container">
-        <div class="section-kicker">Verified Production Receipts</div>
-        <h2 class="section-title">Not a Slide Deck. Verified Against Live Traffic.</h2>
-        <p class="section-lead">
-          Every layer of the DGF Unified Platform is live-verified on AWS infrastructure and proven against real-world automated reconnaissance—not simulated lab claims.
-        </p>
+        <div class="reveal">
+          <div class="section-kicker">Verified Production Receipts</div>
+          <h2 class="section-title">Not a Slide Deck. Verified Against Live Traffic.</h2>
+          <p class="section-lead">
+            Every layer of the DGF Unified Platform is live-verified on AWS infrastructure and proven against real-world automated reconnaissance—not simulated lab claims.
+          </p>
+        </div>
 
-        <div class="terminal-card">
+        <div class="terminal-card reveal reveal-delay-1" id="telemetry-terminal">
+          <!-- Synced 5-Second Progress Bar -->
+          <div class="terminal-progress-track" aria-hidden="true">
+            <div class="terminal-progress-fill" id="terminal-progress"></div>
+          </div>
+
           <div class="terminal-header">
             <div class="terminal-dots">
               <span class="dot dot-emerald" aria-hidden="true"></span>
@@ -1172,47 +1386,116 @@
               <span class="dot dot-slate" aria-hidden="true"></span>
               <span>dgf-control-plane :: production-telemetry-receipts</span>
             </div>
-            <div class="terminal-status">LIVE VERIFIED &bull; US-EAST-2</div>
+            <div class="terminal-header-right">
+              <div class="channel-pills" role="tablist" aria-label="Production telemetry channels">
+                <button type="button" class="channel-pill" role="tab" aria-selected="true" data-channel="0">01</button>
+                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="1">02</button>
+                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="2">03</button>
+                <button type="button" class="channel-pill" role="tab" aria-selected="false" data-channel="3">04</button>
+              </div>
+              <div class="terminal-status" id="terminal-status">LIVE &bull; CH 01/04</div>
+            </div>
           </div>
 
-          <div class="terminal-grid">
-            <div class="terminal-col">
-              <div class="terminal-label">Wild AI-Agent Recon Swarms (Dec 15–18, 2026)</div>
-              <p>
-                Absorbed <strong>385+ rapid-fire probes</strong> targeting AI configuration paths (<code>/.amazonq/mcp.json</code>, <code>/.cursor/mcp.json</code>, <code>/.claude/settings.json</code>), peaking at <strong>98 requests/60s</strong> from a single actor. Compressed cleanly into <strong>12 normalized SRVs</strong> and <strong>4 atomic 48-hour provisional records</strong>—with zero raw IPs stored and zero disruption to legitimate clients.
-              </p>
-              <div class="terminal-metrics">
-                <div class="metric-box">
-                  <div class="metric-num green">&gt;95%</div>
-                  <div class="metric-desc">PostgreSQL write suppression under active recon</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-num">0 IPs</div>
-                  <div class="metric-desc">Raw IP addresses or PII written to the ledger</div>
+          <!-- 4 Stacked Telemetry Channels -->
+          <div class="terminal-stage">
+
+            <!-- Channel 01: DGF 01 Browser-Edge & MDM Precedence -->
+            <div class="telemetry-view is-active" data-view="0" role="tabpanel">
+              <div class="terminal-col">
+                <div class="terminal-label">Channel 01 &bull; DGF 01 Browser-Edge &amp; MDM Precedence</div>
+                <h3 class="terminal-title">Native Enterprise MDM Policy Enforcement</h3>
+                <p>
+                  Deployed on standard Chrome Manifest V3 via <code>Microsoft Intune</code>, <code>Jamf Pro</code>, and <code>Chrome Enterprise Core</code> into read-only <code>chrome.storage.managed</code>. Live <code>chrome://policy</code> verification confirmed <strong>Machine (<code>HKLM</code>) supersedes Current User (<code>HKCU</code>)</strong> (<code>Status: OK, Superseding</code>)—blocking local user tampering while dropping malicious third-party payloads at <strong>0 bytes</strong>.
+                </p>
+              </div>
+              <div class="terminal-col">
+                <div class="terminal-metrics">
+                  <div class="metric-box">
+                    <div class="metric-num green">0 Bytes</div>
+                    <div class="metric-desc">Third-party payload containment at the Chrome network stack</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-num">HKLM &gt; HKCU</div>
+                    <div class="metric-desc">Machine policy supersedes local user override (chrome://policy OK)</div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="terminal-col">
-              <div class="terminal-label">AWS Infrastructure &amp; Resilience Audit</div>
-              <p>
-                Full 4-stack Python <strong>AWS CDK v2</strong> control plane audited against AWS Foundational Security Best Practices and static compliance rules, paired with live failover drills in <code>us-east-2</code>.
-              </p>
-              <div class="terminal-metrics">
-                <div class="metric-box">
-                  <div class="metric-num green">94%</div>
-                  <div class="metric-desc">AWS Security Hub FSBP (0 Critical / 0 High)</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-num">0 / 3-3</div>
-                  <div class="metric-desc">0 cdk-nag errors &bull; 3/3 AWS Game Day drills passed</div>
+            <!-- Channel 02: DGF 02 Wild AI-Agent Recon Swarms -->
+            <div class="telemetry-view" data-view="1" role="tabpanel">
+              <div class="terminal-col">
+                <div class="terminal-label">Channel 02 &bull; DGF 02 Wild AI-Agent Recon Swarms (Dec 15–18, 2026)</div>
+                <h3 class="terminal-title">Live Automated Reconnaissance Compression</h3>
+                <p>
+                  Absorbed <strong>385+ rapid-fire probes</strong> targeting AI configuration paths (<code>/.amazonq/mcp.json</code>, <code>/.cursor/mcp.json</code>, <code>/.claude/settings.json</code>), peaking at <strong>98 requests/60s</strong> from a single actor. Compressed cleanly into <strong>12 normalized SRVs</strong> and <strong>4 atomic 48-hour provisional records</strong>—with zero raw IPs stored and zero disruption to legitimate clients.
+                </p>
+              </div>
+              <div class="terminal-col">
+                <div class="terminal-metrics">
+                  <div class="metric-box">
+                    <div class="metric-num green">&gt;95%</div>
+                    <div class="metric-desc">PostgreSQL write suppression under active recon swarm</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-num">0 Raw IPs</div>
+                    <div class="metric-desc">Zero IP addresses or personal identifiers written to the ledger</div>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <!-- Channel 03: DGF 03 Bridge A Cryptographic Conduit -->
+            <div class="telemetry-view" data-view="2" role="tabpanel">
+              <div class="terminal-col">
+                <div class="terminal-label">Channel 03 &bull; DGF 03 Bridge A Cryptographic Conduit</div>
+                <h3 class="terminal-title">Fail-Closed Dual-Algorithm Web Crypto Verification</h3>
+                <p>
+                  Verified end-to-end timings: site scan (<code>405.4ms</code>), sign &amp; publish (<code>19.4ms</code>), read-only feed fetch (<code>6.2ms</code>), and early revocation (<code>30.2ms</code>). Confirmed <strong>5/5 live CNSA 1.0 <code>ES384</code> directives</strong> verified locally by Chrome Web Crypto into isolated Band <code>2000–2999</code>, with forged signatures failing closed (<code>{accepted: 0, rejected: 1, appliedRules: 0}</code>).
+                </p>
+              </div>
+              <div class="terminal-col">
+                <div class="terminal-metrics">
+                  <div class="metric-box">
+                    <div class="metric-num green">5/5 ES384</div>
+                    <div class="metric-desc">Live CNSA 1.0 directives verified locally via Chrome Web Crypto</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-num">19.4ms / 6.2ms</div>
+                    <div class="metric-desc">Sign &amp; publish commit latency / read-only feed fetch</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Channel 04: DGF 04 AWS Cloud Control Plane -->
+            <div class="telemetry-view" data-view="3" role="tabpanel">
+              <div class="terminal-col">
+                <div class="terminal-label">Channel 04 &bull; DGF 04 AWS Cloud Control Plane &amp; Resilience</div>
+                <h3 class="terminal-title">Audited 4-Stack CDK Infrastructure &amp; Live Failover</h3>
+                <p>
+                  Full 4-stack Python <strong>AWS CDK v2</strong> control plane audited in <code>us-east-2</code> against AWS Foundational Security Best Practices and static compliance checks, fronted by Post-Quantum TLS (<code>ELBSecurityPolicy-TLS13-1-2-PQ-2025-09</code>) and backed by live disaster-recovery drills.
+                </p>
+              </div>
+              <div class="terminal-col">
+                <div class="terminal-metrics">
+                  <div class="metric-box">
+                    <div class="metric-num green">94% FSBP</div>
+                    <div class="metric-desc">AWS Security Hub score (0 Critical / 0 High findings)</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-num">0 / 3-3</div>
+                    <div class="metric-desc">0 cdk-nag compliance errors &bull; 3/3 AWS Game Day drills passed</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
 
           <div class="terminal-footer">
-            <span>Zero-PII PostgreSQL 16 Ledger &bull; Dual-Algorithm Ed25519 / CNSA 1.0 ES384</span>
+            <span>Hover to hold &bull; Zero-PII PostgreSQL 16 Ledger &bull; Dual-Algorithm Ed25519 / CNSA 1.0 ES384</span>
             <a href="briefing.html">Inspect Full Telemetry &amp; 12-Slide Briefing Deck &rarr;</a>
           </div>
         </div>
@@ -1222,7 +1505,7 @@
     <!-- Section 6: Bottom CTA -->
     <section class="cta-band">
       <div class="container">
-        <div class="cta-inner">
+        <div class="cta-inner reveal">
           <div class="cta-copy">
             <h2>Ready to Look Under the Hood?</h2>
             <p>
@@ -1258,9 +1541,34 @@
   </footer>
 
   <script>
+    /* ==================== 1. SCROLL REVEAL (ONE-TIME) ==================== */
+    (function () {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+
+    /* ==================== 2. INTERACTIVE 4-TAB HORIZONTAL TRACK ==================== */
     (function () {
       const tabs = Array.from(document.querySelectorAll('.track-tab'));
       const slidesTrack = document.getElementById('track-slides');
+      const indicator = document.getElementById('track-indicator');
       const stepBtns = document.querySelectorAll('.step-btn');
       let activeIndex = 0;
 
@@ -1268,6 +1576,9 @@
         const count = tabs.length;
         activeIndex = (index + count) % count;
         slidesTrack.style.transform = `translateX(-${activeIndex * 100}%)`;
+        if (indicator) {
+          indicator.style.transform = `translateX(${activeIndex * 100}%)`;
+        }
 
         tabs.forEach((tab, idx) => {
           const isSelected = idx === activeIndex;
@@ -1299,6 +1610,101 @@
           setActiveSlide(activeIndex + Number(btn.dataset.step));
         });
       });
+    })();
+
+    /* ==================== 3. 4-CHANNEL 5-SECOND ROTATING TELEMETRY TERMINAL ==================== */
+    (function () {
+      const terminal = document.getElementById('telemetry-terminal');
+      const views = Array.from(document.querySelectorAll('.telemetry-view'));
+      const pills = Array.from(document.querySelectorAll('.channel-pill'));
+      const progressEl = document.getElementById('terminal-progress');
+      const statusEl = document.getElementById('terminal-status');
+
+      const DURATION = 5000; // 5 seconds per telemetry channel
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let current = 0;
+      let elapsed = 0;
+      let lastTick = performance.now();
+      let isPaused = false;
+
+      function updateStatus() {
+        const ch = String(current + 1).padStart(2, '0');
+        statusEl.textContent = isPaused ? `PAUSED • CH ${ch}/04` : `LIVE • CH ${ch}/04`;
+      }
+
+      function setChannel(index, resetTimer) {
+        current = (index + views.length) % views.length;
+
+        views.forEach((view, idx) => {
+          view.classList.toggle('is-active', idx === current);
+        });
+
+        pills.forEach((pill, idx) => {
+          pill.setAttribute('aria-selected', idx === current ? 'true' : 'false');
+        });
+
+        if (resetTimer) {
+          elapsed = 0;
+          progressEl.style.width = '0%';
+        }
+        updateStatus();
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          setChannel(Number(pill.dataset.channel), true);
+        });
+      });
+
+      terminal.addEventListener('mouseenter', () => {
+        isPaused = true;
+        terminal.classList.add('is-paused');
+        updateStatus();
+      });
+
+      terminal.addEventListener('mouseleave', () => {
+        isPaused = false;
+        terminal.classList.remove('is-paused');
+        lastTick = performance.now();
+        updateStatus();
+      });
+
+      terminal.addEventListener('focusin', () => {
+        isPaused = true;
+        terminal.classList.add('is-paused');
+        updateStatus();
+      });
+
+      terminal.addEventListener('focusout', (e) => {
+        if (!terminal.contains(e.relatedTarget)) {
+          isPaused = false;
+          terminal.classList.remove('is-paused');
+          lastTick = performance.now();
+          updateStatus();
+        }
+      });
+
+      function tick(now) {
+        if (!isPaused && !prefersReduced) {
+          elapsed += now - lastTick;
+          if (elapsed >= DURATION) {
+            elapsed = 0;
+            setChannel(current + 1, false);
+          }
+          const pct = Math.min((elapsed / DURATION) * 100, 100);
+          progressEl.style.width = `${pct}%`;
+        }
+        lastTick = now;
+        requestAnimationFrame(tick);
+      }
+
+      setChannel(0, true);
+      if (!prefersReduced) {
+        requestAnimationFrame(tick);
+      } else {
+        progressEl.style.width = '100%';
+      }
     })();
   </script>
 
