@@ -6,7 +6,7 @@
   <meta name="description" content="DGF Labs — Patent-pending 4-layer enterprise runtime security platform. Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection.">
   <meta property="og:site_name" content="DGF Labs" />
   <meta property="og:title" content="DGF Labs | Enterprise Runtime Security Without Centralized Surveillance" />
-  <meta property="og:description" content="Built ahead of the 2027 mandate. Local-first Chrome MV3 enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection." />
+  <meta property="og:description" content="The architecture legacy security cannot bolt on. Local-first Chrome MV3 enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dgflabs.com/" />
   <script type="application/ld+json">
@@ -48,6 +48,7 @@
       --emerald-50: #ecfdf5;
 
       --rose-600: #e11d48;
+      --rose-50: #fff1f2;
       --amber-600: #d97706;
 
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -328,7 +329,7 @@
     }
 
     .band-header {
-      max-width: 760px;
+      max-width: 800px;
       margin-bottom: 48px;
     }
 
@@ -363,7 +364,7 @@
       margin: 0;
     }
 
-    /* ==================== BEAT 2: ROTATING ADVISORY QUOTE SHOWCASE ==================== */
+    /* ==================== BEAT 2: 3-PART MANDATE -> CONSTRAINT -> PATENT-PENDING MECHANISM ==================== */
     .quote-frame {
       background-color: #ffffff;
       border: 1px solid var(--hairline);
@@ -442,7 +443,7 @@
 
     .quote-stage {
       display: grid;
-      padding: 52px 56px 44px;
+      padding: 46px 52px 42px;
     }
 
     .quote-slide {
@@ -460,12 +461,12 @@
     }
 
     .quote-text {
-      font-size: clamp(21px, 2.5vw, 30px);
+      font-size: clamp(20px, 2.3vw, 27px);
       line-height: 1.38;
       letter-spacing: -0.018em;
       font-weight: 600;
       color: var(--navy-900);
-      margin: 0 0 24px 0;
+      margin: 0 0 18px 0;
       max-width: 960px;
     }
 
@@ -475,7 +476,7 @@
 
     .quote-source {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--slate-500);
       margin-bottom: 28px;
     }
@@ -484,15 +485,48 @@
       color: var(--navy-900);
     }
 
-    .dgf-alignment {
+    .mechanism-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+    }
+
+    .legacy-box {
       background-color: var(--bg-canvas);
       border: 1px solid var(--hairline);
+      border-left: 4px solid var(--slate-400);
+      border-radius: 10px;
+      padding: 20px 22px;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--slate-600);
+    }
+
+    .legacy-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--slate-600);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .dgf-alignment {
+      background-color: #ffffff;
+      border: 1px solid rgba(5, 150, 105, 0.25);
       border-left: 4px solid var(--emerald-600);
-      border-radius: 8px;
-      padding: 18px 22px;
-      font-size: 15.5px;
-      line-height: 1.65;
+      border-radius: 10px;
+      padding: 20px 22px;
+      font-size: 15px;
+      line-height: 1.62;
       color: var(--slate-700);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .dgf-alignment-tag {
@@ -507,10 +541,11 @@
       border: 1px solid rgba(5, 150, 105, 0.22);
       padding: 3px 9px;
       border-radius: 4px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .dgf-alignment strong {
+    .dgf-alignment strong,
+    .legacy-box strong {
       color: var(--navy-900);
     }
 
@@ -539,7 +574,6 @@
       box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
     }
 
-    /* Left: Chaos (Legacy Reality) */
     .chaos-panel {
       padding: 44px 36px;
       background-color: var(--bg-canvas);
@@ -621,7 +655,6 @@
       line-height: 1.45;
     }
 
-    /* Right: Calm (DGF Live Verified Console) */
     .calm-panel {
       background: linear-gradient(155deg, #0f172a 0%, #162544 100%);
       color: #f8fafc;
@@ -1242,6 +1275,7 @@
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 960px) {
+      .mechanism-grid,
       .split-showcase,
       .principle-grid {
         grid-template-columns: 1fr;
@@ -1369,14 +1403,14 @@
       </div>
     </section>
 
-    <!-- BEAT 2: Rotating Federal Advisory Quote Showcase -->
+    <!-- BEAT 2: Mandate -> Legacy Constraint -> Patent-Pending DGF Mechanism -->
     <section class="band">
       <div class="container">
         <div class="band-header reveal">
-          <div class="kicker">Ahead of the 2027 Mandate</div>
-          <h2 class="band-title">Built for what everyone else is scrambling to start in 2027.</h2>
+          <div class="kicker">First-Principles Architecture &bull; U.S. Patent Pending</div>
+          <h2 class="band-title">The architecture legacy security cannot bolt on.</h2>
           <p class="band-lead">
-            DGF was engineered from day one around zero PII hoarding, untrusted-pipe verification, and crypto-agile edge containment—before the late-2026 wave of advisories forced the industry to rethink its foundations.
+            Recent federal advisories and automated attacks point to the same reality: centralized traffic inspection, implicit trust, and PII hoarding have become liabilities. Legacy security stacks are structurally constrained by the proxy and surveillance models they were built on. Unconstrained by those dynamics, DGF engineered a patent-pending, closed-loop architecture from the ground up—solving these runtime failure modes today.
           </p>
         </div>
 
@@ -1385,10 +1419,10 @@
             <div class="quote-progress-fill" id="quote-progress"></div>
           </div>
 
-          <div class="quote-tabs" role="tablist" aria-label="Federal cybersecurity advisories">
+          <div class="quote-tabs" role="tablist" aria-label="Mandates and DGF patent-pending mechanisms">
             <button type="button" class="quote-tab" role="tab" aria-selected="true" data-quote="0">
               <span class="qt-agency">ONCD &bull; NSA &bull; CISA</span>
-              <span class="qt-topic">Cryptographic Urgency</span>
+              <span class="qt-topic">Cryptographic Agility</span>
             </button>
             <button type="button" class="quote-tab" role="tab" aria-selected="false" data-quote="1">
               <span class="qt-agency">NSA &bull; CNSSP 15</span>
@@ -1405,7 +1439,7 @@
           </div>
 
           <div class="quote-stage">
-            <!-- Quote 1 -->
+            <!-- Slide 1 -->
             <div class="quote-slide is-active" data-qslide="0" role="tabpanel">
               <p class="quote-text">
                 <span class="lead-accent">&ldquo;Recently, American AI companies have disclosed discoveries that impact the security of some cryptography currently in use...</span> with the rapid evolution of AI and the tremendous capabilities being developed, it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure and cybersecurity capabilities.&rdquo;
@@ -1413,13 +1447,19 @@
               <div class="quote-source">
                 <strong>ONCD, NSA &amp; CISA</strong> &mdash; Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (Dec 2, 2026)
               </div>
-              <div class="dgf-alignment">
-                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
-                Bridge A runs a <strong>crypto-agile <code>alg</code> envelope</strong> with <strong>CNSA 1.0 <code>ES384</code></strong> live by default alongside <code>Ed25519</code>, fronted by <strong>Post-Quantum TLS</strong> (<code>ELBSecurityPolicy-TLS13-1-2-PQ-2025-09</code>) on AWS—ready to snap in native NIST <code>ML-DSA</code> (FIPS 204) without redesigning the trust boundary.
+              <div class="mechanism-grid">
+                <div class="legacy-box">
+                  <div class="legacy-tag">The Legacy Constraint</div><br>
+                  Hard-coded, monolithic endpoint agents tie trust to fixed algorithms—forcing slow, disruptive rip-and-replace cycles whenever underlying cryptography weakens.
+                </div>
+                <div class="dgf-alignment">
+                  <div class="dgf-alignment-tag">Patent-Pending DGF Mechanism</div><br>
+                  Bridge A decouples governance from fixed curves via a <strong>crypto-agile <code>alg</code> envelope</strong>—running <strong>CNSA 1.0 <code>ES384</code></strong> live by default alongside <code>Ed25519</code>, fronted by <strong>Post-Quantum TLS</strong> (<code>ELBSecurityPolicy-TLS13-1-2-PQ-2025-09</code>) on AWS, and ready to snap in NIST <code>ML-DSA</code> (FIPS 204) without redesigning the trust boundary.
+                </div>
               </div>
             </div>
 
-            <!-- Quote 2 -->
+            <!-- Slide 2 -->
             <div class="quote-slide" data-qslide="1" role="tabpanel">
               <p class="quote-text">
                 <span class="lead-accent">&ldquo;Adversaries are investing in HNDL [Harvest Now, Decrypt Later] now, racing to harvest at scale before quantum-resistant algorithms are implemented...</span> NSA has established federal migration timelines, outlined in CNSSP 15, requiring all new commercial National Security Systems support the quantum-resistant Commercial National Security Algorithm (CNSA) 2.0 algorithms by 2027, with legacy systems being phased out by 2030.&rdquo;
@@ -1427,13 +1467,19 @@
               <div class="quote-source">
                 <strong>NSA</strong> &mdash; Post-Quantum Cryptography: A Digital Armor (Oct 1, 2026)
               </div>
-              <div class="dgf-alignment">
-                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
-                Beyond upgrading the cryptography, DGF neutralizes the HNDL target itself—<strong>structurally refusing to collect or store PII, credentials, raw IP addresses, or browsing histories.</strong> Adversaries cannot harvest and later decrypt personal data an architecture never holds.
+              <div class="mechanism-grid">
+                <div class="legacy-box">
+                  <div class="legacy-tag">The Legacy Constraint</div><br>
+                  Inspection proxies and cloud-tethered monitoring extensions stream employee URLs, sessions, and identity logs into central lakes—creating high-value harvest targets.
+                </div>
+                <div class="dgf-alignment">
+                  <div class="dgf-alignment-tag">Patent-Pending DGF Mechanism</div><br>
+                  DGF eliminates the harvestable target at the architecture level—governing non-PII <strong>Systemic Risk Vectors (SRVs)</strong> and <strong>structurally refusing to collect or store PII, credentials, raw IP addresses, or browsing histories.</strong> Adversaries cannot harvest what an architecture never holds.
+                </div>
               </div>
             </div>
 
-            <!-- Quote 3 -->
+            <!-- Slide 3 -->
             <div class="quote-slide" data-qslide="2" role="tabpanel">
               <p class="quote-text">
                 <span class="lead-accent">&ldquo;Treat every user, device, application/workload, and data flow as untrusted.</span> Authenticate and explicitly authorize each to the least privilege required using dynamic security policies... Consciously operate and defend resources with the assumption that an adversary already has presence within the environment.&rdquo;
@@ -1441,13 +1487,19 @@
               <div class="quote-source">
                 <strong>NSA</strong> &mdash; Embracing a Zero Trust Security Model
               </div>
-              <div class="dgf-alignment">
-                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
-                DGF treats its own OS MDM delivery channel (<code>chrome.storage.managed</code>) as <strong>untrusted by design</strong>—verifying every directive locally via native Chrome Web Crypto with fail-closed rejection, two-lane Client/Operator API key isolation, and rotating 4-hour ephemeral tokens.
+              <div class="mechanism-grid">
+                <div class="legacy-box">
+                  <div class="legacy-tag">The Legacy Constraint</div><br>
+                  Conventional browser agents continuously poll vendor cloud servers for policy—creating an implicit trust rail, centralized tracking, and a remote kill-switch.
+                </div>
+                <div class="dgf-alignment">
+                  <div class="dgf-alignment-tag">Patent-Pending DGF Mechanism</div><br>
+                  Bridge A structurally <strong>separates delivery from cryptographic authority</strong>. Existing OS MDM (<code>chrome.storage.managed</code>) is treated as an untrusted pipe; Chrome verifies every directive locally via native Web Crypto with fail-closed rejection, two-lane Client/Operator key isolation, and 4-hour rotating tokens.
+                </div>
               </div>
             </div>
 
-            <!-- Quote 4 -->
+            <!-- Slide 4 -->
             <div class="quote-slide" data-qslide="3" role="tabpanel">
               <p class="quote-text">
                 <span class="lead-accent">&ldquo;Only by incorporating secure by design practices will we break the vicious cycle of constantly creating and applying fixes...</span> &lsquo;Secure by default&rsquo; means products are resilient against prevalent exploitation techniques out of the box without added charge.&rdquo;
@@ -1455,9 +1507,15 @@
               <div class="quote-source">
                 <strong>CISA</strong> &mdash; Secure by Design Joint Guidance
               </div>
-              <div class="dgf-alignment">
-                <div class="dgf-alignment-tag">DGF Live Architecture Today</div><br>
-                Instead of chasing 72-hour emergency patch windows after third-party compromises or recon swarms hit, DGF enforces <strong>0-byte local containment</strong> out of the box on standard Chrome MV3, compresses live AI-agent recon swarms (<code>&gt;95%</code> write suppression), and auto-expires every provisional block locally at 48 hours.
+              <div class="mechanism-grid">
+                <div class="legacy-box">
+                  <div class="legacy-tag">The Legacy Constraint</div><br>
+                  Reactive patching and manual SOC cycles cannot keep pace with machine-speed AI recon swarms or compromised third-party scripts—while permanent automated bans risk locking out legitimate operations.
+                </div>
+                <div class="dgf-alignment">
+                  <div class="dgf-alignment-tag">Patent-Pending DGF Mechanism</div><br>
+                  DGF enforces <strong>0-byte local containment</strong> out of the box on standard Chrome MV3, compresses live AI-agent recon swarms (<code>&gt;95%</code> write suppression), and bounds every automated block inside isolated Band <code>2000–2999</code> with client-enforced <strong>48-hour auto-expiration</strong>—even offline.
+                </div>
               </div>
             </div>
           </div>
@@ -1897,7 +1955,7 @@
       revealEls.forEach((el) => observer.observe(el));
     })();
 
-    /* ==================== 2. ROTATING ADVISORY QUOTE SHOWCASE ==================== */
+    /* ==================== 2. ROTATING MANDATE / MECHANISM SHOWCASE ==================== */
     (function () {
       const frame = document.getElementById('advisory-showcase');
       const tabs = Array.from(frame.querySelectorAll('.quote-tab'));
@@ -1905,7 +1963,7 @@
       const progress = document.getElementById('quote-progress');
       const status = document.getElementById('quote-status');
 
-      const DURATION = 7000; // 7 seconds per advisory so quotes are easy to read
+      const DURATION = 7500;
       let current = 0;
       let elapsed = 0;
       let lastTick = performance.now();
