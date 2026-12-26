@@ -93,9 +93,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(248, 250, 252, 0.92);
+      background-color: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--bg-subtle);
     }
 
     .header-inner {
@@ -209,10 +209,21 @@
     }
 
     /* ==================== SECTION 1: HERO ==================== */
-    .hero {
-      padding: 84px 0 64px;
+    .hero-shell {
+      background-color: #ffffff;
+      padding: 16px 24px 56px;
       border-bottom: 1px solid var(--border-light);
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg-canvas) 100%);
+    }
+
+    .hero-card {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 76px 0 56px;
+      border-radius: 20px;
+      background-color: #e8f1ff;
+      background-image: radial-gradient(rgba(37, 99, 235, 0.11) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(37, 99, 235, 0.16);
     }
 
     .eyebrow {
@@ -225,8 +236,9 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cobalt-600);
-      background-color: var(--cobalt-50);
-      border: 1px solid rgba(37, 99, 235, 0.2);
+      background-color: #ffffff;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       padding: 6px 12px;
       border-radius: 999px;
       margin-bottom: 24px;
@@ -239,7 +251,7 @@
       background-color: var(--emerald-600);
     }
 
-    .hero h1 {
+    .hero-card h1 {
       font-size: clamp(36px, 5vw, 54px);
       line-height: 1.1;
       letter-spacing: -0.025em;
@@ -251,7 +263,7 @@
     .hero-sub {
       font-size: 19px;
       line-height: 1.6;
-      color: var(--slate-600);
+      color: var(--slate-700);
       max-width: 760px;
       margin: 0 0 36px 0;
     }
@@ -259,7 +271,7 @@
     .trust-strip {
       margin-top: 48px;
       padding-top: 28px;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid rgba(37, 99, 235, 0.18);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
@@ -276,7 +288,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--slate-500);
+      color: var(--slate-600);
     }
 
     .trust-value {
@@ -871,8 +883,12 @@
         flex-wrap: wrap;
         gap: 14px 18px;
       }
-      .hero {
-        padding: 56px 0 48px;
+      .hero-shell {
+        padding: 10px 12px 40px;
+      }
+      .hero-card {
+        padding: 44px 0 36px;
+        border-radius: 14px;
       }
       .section {
         padding: 56px 0;
@@ -920,37 +936,39 @@
   <main>
 
     <!-- Section 1: Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          DGF Unified 4-Layer Enterprise Platform &bull; U.S. Patent Pending
-        </div>
-        <h1>Enterprise Runtime Security Without Centralized Surveillance.</h1>
-        <p class="hero-sub">
-          Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment—deployed on standard Chrome through existing OS MDM, with zero cloud-proxy bottlenecks and zero PII collection.
-        </p>
-        <div class="btn-row">
-          <a href="platform.html" class="btn-primary">Explore the Unified Platform &rarr;</a>
-          <a href="briefing.html" class="btn-secondary">Inspect Briefing &amp; Proof</a>
-        </div>
+    <section class="hero-shell">
+      <div class="hero-card">
+        <div class="container">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            DGF Unified 4-Layer Enterprise Platform &bull; U.S. Patent Pending
+          </div>
+          <h1>Enterprise Runtime Security Without Centralized Surveillance.</h1>
+          <p class="hero-sub">
+            Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment—deployed on standard Chrome through existing OS MDM, with zero cloud-proxy bottlenecks and zero PII collection.
+          </p>
+          <div class="btn-row">
+            <a href="platform.html" class="btn-primary">Explore the Unified Platform &rarr;</a>
+            <a href="briefing.html" class="btn-secondary">Inspect Briefing &amp; Proof</a>
+          </div>
 
-        <div class="trust-strip" aria-label="Verified platform specifications">
-          <div class="trust-item">
-            <span class="trust-label">Endpoint Deployment</span>
-            <span class="trust-value">Standard Chrome MV3 via MDM</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-label">Cryptographic Authority</span>
-            <span class="trust-value">Ed25519 + CNSA 1.0 ES384</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-label">Data Posture</span>
-            <span class="trust-value">Zero-PII Breach Surface</span>
-          </div>
-          <div class="trust-item">
-            <span class="trust-label">Cloud Audit Baseline</span>
-            <span class="trust-value">94% AWS Security Hub FSBP</span>
+          <div class="trust-strip" aria-label="Verified platform specifications">
+            <div class="trust-item">
+              <span class="trust-label">Endpoint Deployment</span>
+              <span class="trust-value">Standard Chrome MV3 via MDM</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Cryptographic Authority</span>
+              <span class="trust-value">Ed25519 + CNSA 1.0 ES384</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Data Posture</span>
+              <span class="trust-value">Zero-PII Breach Surface</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Cloud Audit Baseline</span>
+              <span class="trust-value">94% AWS Security Hub FSBP</span>
+            </div>
           </div>
         </div>
       </div>
