@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DGF Labs — Patent-pending 4-layer enterprise runtime security platform. Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection.">
+  <meta name="description" content="The Digital Governance Framework (DGF) — Data in Motion. At the Browser Edge. Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection.">
   <meta property="og:site_name" content="DGF Labs" />
-  <meta property="og:title" content="DGF Labs | Enterprise Runtime Security Without Centralized Surveillance" />
+  <meta property="og:title" content="DGF Labs | Data in Motion. At the Browser Edge." />
   <meta property="og:description" content="The architecture legacy security cannot bolt on. Local-first Chrome MV3 enforcement, server-edge deception, and cryptographically verified 48-hour containment with zero PII collection." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dgflabs.com/" />
@@ -17,43 +17,78 @@
     "url": "https://dgflabs.com/"
   }
   </script>
-  <link rel="icon" href="https://dgflabs.com/favicon.png" sizes="48x48" />
-  <title>DGF Labs | Enterprise Runtime Security Without Centralized Surveillance</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>DGF Labs | Data in Motion. At the Browser Edge.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Home Uniform — Editorial Light Mode System */
-      --bg-page: #ffffff;
-      --bg-canvas: #f8fafc;
-      --bg-subtle: #f1f5f9;
-      --hero-blue: #e8f1ff;
-      --hero-blue-border: rgba(37, 99, 235, 0.16);
+      color-scheme: light;
 
-      --navy-900: #0f172a;
-      --navy-800: #1e293b;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-400: #94a3b8;
+      /* Carbon Page & Surfaces (Unified across all dgflabs.com pages) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+      --surface-dark: #161616;
+      --surface-dark-elevated: #262626;
 
-      --hairline: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --border-dark: #334155;
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+      --on-dark: #f4f4f4;
+      --on-dark-variant: #c6c6c6;
 
-      --cobalt-600: #2563eb;
-      --cobalt-700: #1d4ed8;
-      --cobalt-50: #eff6ff;
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+      --rule: 1px solid var(--outline-variant);
+      --rule-strong: 1px solid var(--outline);
+      --rule-dark: 1px solid #393939;
 
-      --emerald-600: #059669;
-      --emerald-500: #10b981;
-      --emerald-50: #ecfdf5;
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
 
-      --rose-600: #e11d48;
-      --rose-50: #fff1f2;
-      --amber-600: #d97706;
+      --tertiary: #198038;
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --positive-bright: #42be65;
 
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --ease-out: cubic-bezier(0.76, 1, 0.9, 1);
+      --error: #da1e28;
+      --error-container: #fff1f1;
+
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+
+      --indicator: 2px solid var(--primary);
+      --focus: #0f62fe;
+
+      /* Typography */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape (Carbon sharp 0px + pill only for status tags) */
+      --rounded-full: 0.75rem;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
     }
 
     *, *::before, *::after {
@@ -66,46 +101,109 @@
 
     body {
       margin: 0;
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--navy-900);
+      font-family: var(--font-body);
+      background-color: var(--background);
+      color: var(--on-surface);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
     }
 
     code {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
       font-size: 0.87em;
-      background-color: var(--bg-subtle);
-      color: var(--navy-900);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
       padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--hairline);
+      border-radius: 0;
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 var(--space-lg);
+    }
+
+    /* ==================== SHARED DGFLABS.COM GLOBAL NAVIGATION ==================== */
+    .dgf-global-nav {
+      background: #161616;
+      color: #f4f4f4;
+      border-bottom: 1px solid #393939;
+    }
+    .dgf-global-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+    }
+    .dgf-global-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      padding: 10px 0;
+    }
+    .dgf-global-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #0f172a;
+      border: 1px solid #393939;
+    }
+    .dgf-global-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+    .dgf-global-links a {
+      color: #c6c6c6;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dgf-global-links a:hover {
+      color: #ffffff;
+      background: #262626;
+    }
+    .dgf-global-links a.is-current {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: var(--primary);
     }
 
     /* ==================== KEYFRAMES & MOTION ==================== */
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(25, 128, 56, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(25, 128, 56, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(25, 128, 56, 0); }
     }
 
     @keyframes heroEnter {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
-
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
     }
 
     @keyframes tickerScroll {
@@ -116,7 +214,7 @@
     .reveal {
       opacity: 0;
       transform: translateY(10px);
-      transition: opacity 1.25s var(--ease-out), transform 1.25s var(--ease-out);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
       will-change: opacity, transform;
     }
 
@@ -125,213 +223,157 @@
       transform: translateY(0);
     }
 
-    .reveal-delay-1 { transition-delay: 500ms; }
-    .reveal-delay-2 { transition-delay: 1000ms; }
+    .reveal-delay-1 { transition-delay: 240ms; }
+    .reveal-delay-2 { transition-delay: 480ms; }
 
-    /* ==================== HEADER ==================== */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--bg-subtle);
-    }
-
-    .header-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 15px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--navy-900);
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.02em;
-    }
-
-    .logo-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background-color: var(--navy-900);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.74s var(--ease-out);
-    }
-
-    .logo:hover .logo-mark {
-      transform: rotate(90deg);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      color: var(--slate-600);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      transition: color 0.78s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--navy-900);
-    }
-
-    .nav-cta {
-      color: var(--navy-900) !important;
-      border: 1px solid var(--border-strong);
-      background-color: #ffffff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      transition: border-color 0.78s ease, box-shadow 0.78s ease !important;
-    }
-
-    .nav-cta:hover {
-      border-color: var(--navy-900);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-    }
-
-    /* ==================== PILL BUTTONS ==================== */
+    /* ==================== CARBON BUTTONS ==================== */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
+      justify-content: flex-start;
+    }
+
+    .btn-row.centered {
       justify-content: center;
     }
 
-    .btn-pill-primary {
-      background-color: var(--navy-900);
-      color: #ffffff;
-      padding: 14px 28px;
-      border-radius: 999px;
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: 13px 28px;
+      border-radius: 0;
+      border: 1px solid var(--primary);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      min-height: 48px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: background-color 0.78s ease, transform 0.8s var(--ease-out), box-shadow 0.8s ease;
+      gap: 10px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
 
-    .btn-pill-primary:hover {
-      background-color: var(--cobalt-700);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.22);
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
 
-    .btn-pill-white {
-      background-color: #ffffff;
-      color: var(--navy-900);
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      padding: 14px 28px;
-      border-radius: 999px;
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 13px 28px;
+      border-radius: 0;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      min-height: 48px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: border-color 0.78s ease, transform 0.8s var(--ease-out), box-shadow 0.8s ease;
+      gap: 10px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
 
-    .btn-pill-white:hover {
-      border-color: var(--navy-900);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
     }
 
-    /* ==================== BEAT 1: CENTERED HERO CARD ==================== */
+    /* ==================== BEAT 1: CARBON HERO ==================== */
     .hero-shell {
-      padding: 14px 24px 64px;
-      background-color: var(--bg-page);
+      padding: var(--space-2xl) 0 var(--space-2xl);
+      background-color: var(--background);
+      border-bottom: var(--rule);
     }
 
     .hero-card {
-      max-width: 1320px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 96px 32px 92px;
-      border-radius: 22px;
-      background-color: var(--hero-blue);
-      background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
-      background-size: 16px 16px;
-      border: 1px solid var(--hero-blue-border);
-      text-align: center;
-      animation: heroEnter 0.85s var(--ease-out) both;
+      padding: var(--space-2xl) var(--space-xl);
+      background-color: var(--surface-container);
+      border-top: 3px solid var(--primary);
+      border-left: var(--rule);
+      border-right: var(--rule);
+      border-bottom: var(--rule);
+      animation: heroEnter 0.7s var(--ease-out) both;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      gap: 10px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cobalt-600);
-      background-color: #ffffff;
-      border: 1px solid rgba(37, 99, 235, 0.22);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 28px;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: 5px 14px;
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-lg);
     }
 
     .eyebrow-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--emerald-600);
-      animation: pulseRing 1.6s infinite;
+      background-color: var(--positive);
+      animation: pulseRing 2s infinite;
+    }
+
+    .hero-brand-line {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0;
     }
 
     .hero-card h1 {
-      font-size: clamp(38px, 5.4vw, 60px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 0 auto 22px;
-      max-width: 880px;
-      color: var(--navy-900);
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 4.8vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 920px;
+      color: var(--on-surface);
+    }
+
+    .hero-card h1 strong {
+      font-weight: 600;
     }
 
     .hero-sub {
-      font-size: clamp(17px, 2vw, 20px);
+      font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
       line-height: 1.55;
-      color: var(--slate-700);
-      max-width: 680px;
-      margin: 0 auto 38px;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 0 var(--space-xl) 0;
     }
 
-    /* ==================== EDITORIAL BAND SYSTEM ==================== */
+    /* ==================== CARBON SECTION BANDS ==================== */
     .band {
-      padding: 96px 0;
-      border-top: 1px solid var(--hairline);
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule);
+      background-color: var(--background);
     }
 
     .band-tinted {
-      background-color: var(--bg-canvas);
+      background-color: var(--surface-container-low);
     }
 
     .band-header {
-      max-width: 800px;
-      margin-bottom: 48px;
+      max-width: 840px;
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
     }
 
     .band-header.centered {
@@ -340,71 +382,78 @@
       text-align: center;
     }
 
+    /* Scaled-up Carbon blue section eyebrow (per visual review) */
     .kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--cobalt-600);
-      margin-bottom: 12px;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
     }
 
     .band-title {
-      font-size: clamp(30px, 3.8vw, 44px);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin: 0 0 16px 0;
-      color: var(--navy-900);
+      font-family: var(--font-headline);
+      font-size: clamp(1.875rem, 3.2vw, 2.625rem);
+      font-weight: 300;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .band-title strong {
+      font-weight: 600;
     }
 
     .band-lead {
-      font-size: 18px;
+      font-size: 1.0625rem;
       line-height: 1.6;
-      color: var(--slate-600);
+      color: var(--on-surface-variant);
       margin: 0;
     }
 
-    /* ==================== BEAT 2: 3-PART MANDATE -> CONSTRAINT -> PATENT-PENDING MECHANISM ==================== */
+    /* ==================== BEAT 2: MANDATE -> CONSTRAINT -> PATENT-PENDING MECHANISM ==================== */
     .quote-frame {
-      background-color: #ffffff;
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
+      background-color: var(--background);
+      border: var(--rule);
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
     }
 
     .quote-progress-track {
       height: 3px;
       width: 100%;
-      background-color: var(--bg-subtle);
+      background-color: var(--surface-container-high);
       overflow: hidden;
     }
 
     .quote-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--cobalt-600) 0%, var(--emerald-500) 100%);
+      background: var(--primary);
       will-change: width;
     }
 
     .quote-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid var(--hairline);
-      background-color: var(--bg-canvas);
+      border-bottom: var(--rule);
+      background-color: var(--surface-container);
     }
 
     .quote-tab {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--hairline);
+      border-right: var(--rule);
+      border-bottom: 2px solid transparent;
       background: transparent;
-      padding: 18px 20px;
+      padding: 16px 20px;
       text-align: left;
       cursor: pointer;
-      font-family: var(--font-sans);
-      transition: background-color 0.78s ease;
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
 
     .quote-tab:last-child {
@@ -412,39 +461,39 @@
     }
 
     .quote-tab:hover {
-      background-color: rgba(255, 255, 255, 0.8);
+      background-color: var(--surface-container-high);
     }
 
     .quote-tab[aria-selected="true"] {
-      background-color: #ffffff;
-      box-shadow: inset 0 -2px 0 var(--cobalt-600);
+      background-color: var(--background);
+      border-bottom: var(--indicator);
     }
 
     .qt-agency {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--slate-500);
-      margin-bottom: 3px;
+      color: var(--on-surface-variant);
+      margin-bottom: 4px;
     }
 
     .quote-tab[aria-selected="true"] .qt-agency {
-      color: var(--cobalt-600);
+      color: var(--primary);
     }
 
     .qt-topic {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy-900);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
     }
 
     .quote-stage {
       display: grid;
-      padding: 46px 52px 42px;
+      padding: var(--space-xl);
     }
 
     .quote-slide {
@@ -452,7 +501,7 @@
       opacity: 0;
       transform: translateY(5px);
       pointer-events: none;
-      transition: opacity 1.00s var(--ease-out), transform 1.00s var(--ease-out);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
     }
 
     .quote-slide.is-active {
@@ -462,174 +511,175 @@
     }
 
     .quote-text {
-      font-size: clamp(20px, 2.3vw, 27px);
-      line-height: 1.38;
-      letter-spacing: -0.018em;
-      font-weight: 600;
-      color: var(--navy-900);
-      margin: 0 0 18px 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 2vw, 1.625rem);
+      line-height: 1.4;
+      font-weight: 400;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
       max-width: 960px;
     }
 
     .quote-text .lead-accent {
-      color: var(--cobalt-600);
+      color: var(--primary);
+      font-weight: 600;
     }
 
     .quote-source {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--slate-500);
-      margin-bottom: 28px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-lg);
     }
 
     .quote-source strong {
-      color: var(--navy-900);
+      color: var(--on-surface);
     }
 
     .mechanism-grid {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
-      gap: 18px;
+      gap: var(--space-md);
     }
 
     .legacy-box {
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--hairline);
-      border-left: 4px solid var(--slate-400);
-      border-radius: 10px;
-      padding: 20px 22px;
-      font-size: 15px;
-      line-height: 1.62;
-      color: var(--slate-600);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--outline);
+      border-radius: 0;
+      padding: var(--space-lg);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
     }
 
     .legacy-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--slate-600);
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      padding: 3px 9px;
-      border-radius: 4px;
-      margin-bottom: 10px;
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+      padding: 0 10px;
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
     }
 
     .dgf-alignment {
-      background-color: #ffffff;
-      border: 1px solid rgba(5, 150, 105, 0.25);
-      border-left: 4px solid var(--emerald-600);
-      border-radius: 10px;
-      padding: 20px 22px;
-      font-size: 15px;
-      line-height: 1.62;
-      color: var(--slate-700);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--positive);
+      border-radius: 0;
+      padding: var(--space-lg);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
     }
 
     .dgf-alignment-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--emerald-600);
-      background-color: var(--emerald-50);
-      border: 1px solid rgba(5, 150, 105, 0.22);
-      padding: 3px 9px;
-      border-radius: 4px;
-      margin-bottom: 10px;
+      color: var(--positive);
+      background-color: var(--positive-container);
+      padding: 0 10px;
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
     }
 
     .dgf-alignment strong,
     .legacy-box strong {
-      color: var(--navy-900);
+      color: var(--on-surface);
     }
 
     .quote-footer {
-      border-top: 1px solid var(--hairline);
-      padding: 14px 28px;
-      background-color: var(--bg-canvas);
+      border-top: var(--rule);
+      padding: 14px var(--space-lg);
+      background-color: var(--surface-container);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--slate-500);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
     }
 
     /* ==================== BEAT 3: CHAOS VS CALM SPLIT CARD ==================== */
     .split-showcase {
       display: grid;
-      grid-template-columns: 1fr 1.08fr;
-      border: 1px solid var(--hairline);
-      border-radius: 18px;
+      grid-template-columns: 1fr 1.1fr;
+      border: var(--rule);
+      border-radius: 0;
       overflow: hidden;
-      background-color: #ffffff;
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+      background-color: var(--background);
     }
 
     .chaos-panel {
-      padding: 44px 36px;
-      background-color: var(--bg-canvas);
-      background-image: linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
-      background-size: 32px 32px;
-      border-right: 1px solid var(--hairline);
+      padding: var(--space-xl);
+      background-color: var(--background);
+      border-right: var(--rule);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
+      gap: var(--space-lg);
     }
 
     .panel-label {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--slate-500);
-      margin-bottom: 8px;
+      color: var(--on-surface-variant);
+      margin-bottom: 6px;
     }
 
     .chaos-panel h3 {
-      font-size: 24px;
-      line-height: 1.2;
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.25;
       margin: 0;
-      letter-spacing: -0.015em;
+      color: var(--on-surface);
     }
 
+    /* All 4 alert cards aligned strictly flush-left (no step-down offset) */
     .chaos-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .alert-card {
-      background-color: #ffffff;
-      border: 1px solid var(--hairline);
-      border-radius: 10px;
-      padding: 15px 18px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--error);
+      border-radius: 0;
+      padding: 16px 18px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      transition: transform 0.22s var(--ease-out), border-color 0.2s ease;
+      margin: 0;
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
 
-    .alert-card:nth-child(2) { margin-left: 18px; }
-    .alert-card:nth-child(3) { margin-right: 14px; }
-    .alert-card:nth-child(4) { margin-left: 10px; }
+    .alert-card.is-amber {
+      border-left-color: var(--warning);
+    }
 
     .alert-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
+      background-color: var(--surface-container-high);
     }
 
     .alert-dot {
@@ -640,25 +690,26 @@
       flex-shrink: 0;
     }
 
-    .alert-dot.red { background-color: var(--rose-600); }
-    .alert-dot.amber { background-color: var(--amber-600); }
+    .alert-dot.red { background-color: var(--error); }
+    .alert-dot.amber { background-color: var(--warning); }
 
     .alert-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 2px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 3px;
     }
 
     .alert-desc {
-      font-size: 13px;
-      color: var(--slate-600);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
       line-height: 1.45;
     }
 
+    /* Right: Carbon Dark Console (#161616) */
     .calm-panel {
-      background: linear-gradient(155deg, #0f172a 0%, #162544 100%);
-      color: #f8fafc;
+      background-color: var(--surface-dark);
+      color: var(--on-dark);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -668,19 +719,19 @@
     .calm-progress-track {
       height: 3px;
       width: 100%;
-      background-color: rgba(51, 65, 85, 0.7);
+      background-color: #393939;
     }
 
     .calm-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+      background: var(--primary);
       will-change: width;
     }
 
     .calm-top {
-      padding: 20px 32px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 18px var(--space-lg);
+      border-bottom: var(--rule-dark);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -692,54 +743,57 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--emerald-500);
+      color: var(--positive-bright);
     }
 
     .calm-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: var(--emerald-500);
+      background-color: var(--positive-bright);
       animation: pulseRing 2.6s infinite;
     }
 
     .channel-pills {
       display: inline-flex;
-      gap: 5px;
-      background-color: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 999px;
-      padding: 3px;
+      gap: 4px;
     }
 
     .channel-pill {
       appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--slate-400);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
+      border: 1px solid #393939;
+      background: var(--surface-dark-elevated);
+      color: var(--on-dark-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-width: 36px;
+      min-height: 32px;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 0;
       cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
 
-    .channel-pill:hover { color: #ffffff; }
+    .channel-pill:hover {
+      color: #ffffff;
+      border-color: #6f6f6f;
+    }
+
     .channel-pill[aria-selected="true"] {
-      background-color: var(--cobalt-600);
+      background-color: var(--primary);
+      border-color: var(--primary);
       color: #ffffff;
     }
 
     .calm-stage {
       display: grid;
-      padding: 36px 32px 28px;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
       flex-grow: 1;
     }
 
@@ -752,7 +806,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: var(--space-lg);
     }
 
     .telemetry-view.is-active {
@@ -766,36 +820,40 @@
       align-items: center;
       gap: 8px;
       align-self: flex-start;
-      background-color: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      background-color: rgba(25, 128, 56, 0.2);
+      border: 1px solid var(--positive-bright);
+      color: var(--positive-bright);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      animation: floatSlow 4.5s ease-in-out infinite;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
     }
 
     .telemetry-view h3 {
-      font-size: 24px;
-      line-height: 1.22;
-      margin: 0 0 10px 0;
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: var(--space-md) 0 var(--space-sm) 0;
       color: #ffffff;
-      letter-spacing: -0.015em;
     }
 
     .telemetry-view p {
       margin: 0;
-      font-size: 15px;
-      line-height: 1.68;
-      color: #cbd5e1;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-dark-variant);
+    }
+
+    .telemetry-view strong {
+      color: #ffffff;
     }
 
     .telemetry-view code {
-      background-color: rgba(15, 23, 42, 0.8);
-      color: #93c5fd;
-      border-color: rgba(148, 163, 184, 0.22);
+      background-color: var(--surface-dark-elevated);
+      color: #a6c8ff;
+      border: 1px solid #393939;
     }
 
     .calm-metrics {
@@ -805,102 +863,128 @@
     }
 
     .calm-metric {
-      background-color: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 10px;
+      background-color: var(--surface-dark-elevated);
+      border-top: 2px solid #525252;
       padding: 14px 16px;
     }
 
     .calm-metric-num {
-      font-family: var(--font-mono);
-      font-size: 19px;
-      font-weight: 700;
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 500;
       color: #ffffff;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
-    .calm-metric-num.green { color: var(--emerald-500); }
+    .calm-metric-num.green { color: var(--positive-bright); }
 
     .calm-metric-desc {
-      font-size: 12px;
-      color: var(--slate-400);
+      font-size: 0.8125rem;
+      color: var(--on-dark-variant);
       line-height: 1.4;
     }
 
     .calm-footer {
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-      padding: 16px 32px;
-      background-color: rgba(15, 23, 42, 0.45);
+      border-top: var(--rule-dark);
+      padding: 14px var(--space-lg);
+      background-color: #0e0e0e;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 13px;
+      font-size: 0.8125rem;
     }
 
     .calm-footer span {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--slate-400);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-dark-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .calm-footer a {
-      color: var(--emerald-500);
-      font-weight: 700;
+      color: #78a9ff;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
       text-decoration: none;
     }
 
-    .calm-footer a:hover { text-decoration: underline; }
+    .calm-footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
 
-    /* ==================== BEAT 4: GOVERNING PRINCIPLE (LOCKED VERBATIM) ==================== */
+    /* ==================== BEAT 4: GOVERNING PRINCIPLE (TORQUE-VECTORING) ==================== */
     .principle-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 48px;
+      gap: var(--space-xl);
       align-items: start;
     }
 
     .principle-body p {
-      font-size: 17px;
-      line-height: 1.78;
-      color: var(--slate-700);
-      margin: 0 0 22px 0;
+      font-size: 1.0625rem;
+      line-height: 1.72;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
     }
 
     .principle-body strong {
-      color: var(--navy-900);
+      color: var(--on-surface);
     }
 
     .payoff-block {
-      margin-top: 28px;
-      background-color: #ffffff;
-      border: 1px solid var(--hairline);
-      border-left: 4px solid var(--cobalt-600);
-      border-radius: 10px;
-      padding: 26px 28px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-top: var(--space-lg);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      border-radius: 0;
+      padding: var(--space-lg);
     }
 
     .payoff-block p {
-      margin: 0;
-      font-size: 16.5px;
-      line-height: 1.75;
-      color: var(--slate-700);
+      margin: 0 0 var(--space-md) 0;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+      max-width: none;
+    }
+
+    .thesis-bridge-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .thesis-bridge-link:hover {
+      text-decoration: underline;
     }
 
     .loop-sidebar {
       position: sticky;
-      top: 96px;
-      border: 1px solid var(--hairline);
-      border-radius: 14px;
-      background-color: #ffffff;
-      overflow: hidden;
+      top: 24px;
+      border: var(--rule);
+      border-top: 3px solid var(--primary);
+      border-radius: 0;
+      background-color: var(--surface-container);
     }
 
     .loop-step {
-      padding: 24px 24px;
-      border-bottom: 1px solid var(--hairline);
+      padding: var(--space-lg);
+      border-bottom: var(--rule);
     }
 
     .loop-step:last-child {
@@ -908,60 +992,64 @@
     }
 
     .loop-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cobalt-600);
+      color: var(--primary);
       margin-bottom: 6px;
     }
 
     .loop-step h4 {
-      font-size: 17px;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
       margin: 0 0 6px 0;
-      color: var(--navy-900);
+      color: var(--on-surface);
     }
 
     .loop-step p {
       margin: 0;
-      font-size: 14px;
+      font-size: 0.875rem;
       line-height: 1.55;
-      color: var(--slate-600);
+      color: var(--on-surface-variant);
     }
 
     /* ==================== BEAT 5: INTERACTIVE 4-LAYER TRACK ==================== */
     .morph-headline {
-      font-size: clamp(28px, 3.6vw, 42px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin: 0 0 14px 0;
-      color: var(--navy-900);
+      font-family: var(--font-headline);
+      font-size: clamp(1.875rem, 3.2vw, 2.625rem);
+      font-weight: 300;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
     }
 
     .morph-phrase {
-      color: var(--cobalt-600);
+      color: var(--primary);
+      font-weight: 600;
       display: inline-block;
-      transition: opacity 0.68s ease, transform 0.68s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .morph-phrase.is-swapping {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(5px);
     }
 
     .track-shell {
-      background-color: #ffffff;
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+      background-color: var(--background);
+      border: var(--rule);
+      border-radius: 0;
       overflow: hidden;
     }
 
     .track-tabs-wrap {
       position: relative;
-      border-bottom: 1px solid var(--hairline);
-      background-color: var(--bg-canvas);
+      border-bottom: var(--rule);
+      background-color: var(--surface-container);
     }
 
     .track-tabs {
@@ -975,44 +1063,44 @@
       left: 0;
       height: 3px;
       width: 25%;
-      background-color: var(--cobalt-600);
-      transition: transform 0.78s var(--ease-out);
+      background-color: var(--primary);
+      transition: transform 0.6s var(--ease-out);
       pointer-events: none;
     }
 
     .track-tab {
       appearance: none;
       border: none;
-      border-right: 1px solid var(--hairline);
+      border-right: var(--rule);
       background: transparent;
       padding: 18px 20px;
       text-align: left;
       cursor: pointer;
-      transition: background-color 0.48s ease;
-      font-family: var(--font-sans);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      font-family: var(--font-body);
     }
 
     .track-tab:last-child { border-right: none; }
-    .track-tab:hover { background-color: rgba(255, 255, 255, 0.78); }
-    .track-tab[aria-selected="true"] { background-color: #ffffff; }
+    .track-tab:hover { background-color: var(--surface-container-high); }
+    .track-tab[aria-selected="true"] { background-color: var(--background); }
 
     .tab-code {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--slate-500);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
       margin-bottom: 4px;
     }
 
-    .track-tab[aria-selected="true"] .tab-code { color: var(--cobalt-600); }
+    .track-tab[aria-selected="true"] .tab-code { color: var(--primary); }
 
     .tab-name {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy-900);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
     }
 
     .track-viewport {
@@ -1022,13 +1110,13 @@
 
     .track-slides {
       display: flex;
-      transition: transform 0.65s var(--ease-out);
+      transition: transform 0.6s var(--ease-out);
       will-change: transform;
     }
 
     .track-slide {
       min-width: 100%;
-      padding: 44px 48px;
+      padding: var(--space-xl);
     }
 
     .slide-meta {
@@ -1037,20 +1125,22 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: var(--space-md);
     }
 
     .layer-pill {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--cobalt-600);
-      background-color: var(--cobalt-50);
-      border: 1px solid rgba(37, 99, 235, 0.2);
-      padding: 4px 10px;
-      border-radius: 999px;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: 0 12px;
+      border-radius: var(--rounded-full);
     }
 
     .slide-controls {
@@ -1060,71 +1150,86 @@
 
     .step-btn {
       appearance: none;
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--border-strong);
-      color: var(--navy-900);
-      border-radius: 999px;
+      background-color: var(--surface-container);
+      border: var(--rule);
+      color: var(--on-surface);
+      border-radius: 0;
+      min-height: 36px;
       padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
 
     .step-btn:hover {
-      border-color: var(--navy-900);
-      background-color: #ffffff;
+      border-color: var(--primary);
+      background-color: var(--primary-container);
     }
 
     .track-slide h3 {
-      font-size: 28px;
-      line-height: 1.2;
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.22;
       margin: 0 0 8px 0;
-      letter-spacing: -0.02em;
+      color: var(--on-surface);
     }
 
     .slide-lead {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--slate-700);
-      margin: 0 0 18px 0;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
     }
 
     .slide-copy {
-      font-size: 16px;
-      line-height: 1.74;
-      color: var(--slate-600);
-      margin: 0 0 24px 0;
-      max-width: 880px;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 78ch;
     }
 
-    .slide-copy strong { color: var(--navy-900); }
+    .slide-copy strong { color: var(--on-surface); }
 
+    /* Centered green proof bands across all 4 layers (per visual review) */
     .proof-bar {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--emerald-600);
-      background-color: var(--emerald-50);
-      border: 1px solid rgba(5, 150, 105, 0.22);
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 24px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--positive);
+      background-color: var(--positive-container);
+      border-left: 3px solid var(--positive);
+      border-top: 1px solid rgba(25, 128, 56, 0.25);
+      border-right: 1px solid rgba(25, 128, 56, 0.25);
+      border-bottom: 1px solid rgba(25, 128, 56, 0.25);
+      border-radius: 0;
+      padding: 13px 18px;
+      margin-bottom: var(--space-lg);
+      text-align: center;
     }
 
     .slide-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--cobalt-600);
+      gap: 8px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      color: var(--primary);
       text-decoration: none;
-      transition: gap 0.18s ease, color 0.18s ease;
+      transition: gap var(--dur-micro) var(--ease-out);
     }
 
     .slide-link:hover {
-      color: var(--cobalt-700);
-      gap: 10px;
+      text-decoration: underline;
+      gap: 12px;
     }
 
     .platform-bar {
@@ -1133,75 +1238,81 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      padding: 20px 36px;
-      background-color: var(--navy-900);
+      padding: 20px var(--space-xl);
+      background-color: var(--surface-dark);
       color: #ffffff;
     }
 
     .platform-bar-text {
-      font-size: 15px;
-      color: #e2e8f0;
+      font-size: 0.9375rem;
+      color: var(--on-dark-variant);
     }
 
     .platform-bar-text strong { color: #ffffff; }
 
     .platform-bar-link {
-      background-color: var(--emerald-500);
-      color: #022c22;
-      padding: 10px 22px;
-      border-radius: 999px;
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 0;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      transition: background-color 0.18s ease, transform 0.18s ease;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
 
     .platform-bar-link:hover {
-      background-color: #34d399;
-      transform: translateY(-1px);
+      background-color: var(--primary-hover);
     }
 
-    /* ==================== BEAT 6: BOTTOM CTA CARD + RECEIPT TICKER ==================== */
+    /* ==================== BEAT 6: BOTTOM CTA + TICKER ==================== */
     .cta-shell {
-      padding: 72px 24px 36px;
-      border-top: 1px solid var(--hairline);
-      background-color: var(--bg-page);
+      padding: var(--space-2xl) 0;
+      background-color: var(--background);
     }
 
     .cta-card {
-      max-width: 1320px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 72px 32px;
-      border-radius: 22px;
-      background-color: var(--hero-blue);
-      background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
-      background-size: 16px 16px;
-      border: 1px solid var(--hero-blue-border);
+      padding: var(--space-2xl) var(--space-xl);
+      background-color: var(--surface-container);
+      border-top: 3px solid var(--primary);
+      border-left: var(--rule);
+      border-right: var(--rule);
+      border-bottom: var(--rule);
       text-align: center;
     }
 
     .cta-card h2 {
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin: 0 auto 14px;
+      font-family: var(--font-headline);
+      font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin: 0 auto var(--space-md);
       max-width: 720px;
-      color: var(--navy-900);
+      color: var(--on-surface);
+    }
+
+    .cta-card h2 strong {
+      font-weight: 600;
     }
 
     .cta-card p {
-      font-size: 18px;
-      color: var(--slate-700);
-      max-width: 620px;
-      margin: 0 auto 32px;
+      font-size: 1.0625rem;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 auto var(--space-xl);
     }
 
     .ticker-wrap {
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      background-color: var(--bg-canvas);
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+      background-color: var(--surface-dark);
       overflow: hidden;
-      padding: 16px 0;
+      padding: 14px 0;
       white-space: nowrap;
     }
 
@@ -1209,7 +1320,7 @@
       display: inline-flex;
       align-items: center;
       gap: 36px;
-      animation: tickerScroll 94s linear infinite;
+      animation: tickerScroll 88s linear infinite;
       will-change: transform;
     }
 
@@ -1221,56 +1332,48 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--slate-700);
-      letter-spacing: 0.04em;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-dark);
+      letter-spacing: 0.06em;
     }
 
     .ticker-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: var(--emerald-600);
+      background-color: var(--positive-bright);
     }
 
-    /* ==================== FOOTER ==================== */
-    footer {
-      background-color: #ffffff;
-      padding: 48px 0;
-      color: var(--slate-500);
-      font-size: 14px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      align-items: center;
-      text-align: center;
-    }
-
-    .footer-patent {
-      color: var(--navy-900);
-      font-weight: 600;
-    }
-
-    .footer-links {
+    /* ==================== SHARED ENTERPRISE FOOTER ==================== */
+    .dgf-footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 22px;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
     }
-
-    footer a {
-      color: var(--slate-600);
+    .dgf-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .dgf-footer-links a {
+      color: var(--on-surface-variant);
       text-decoration: none;
-      font-weight: 500;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-
-    footer a:hover {
-      color: var(--cobalt-600);
+    .dgf-footer-links a:hover {
+      color: var(--primary);
       text-decoration: underline;
     }
 
@@ -1283,7 +1386,7 @@
       }
       .chaos-panel {
         border-right: none;
-        border-bottom: 1px solid var(--hairline);
+        border-bottom: var(--rule);
       }
       .loop-sidebar {
         position: static;
@@ -1296,50 +1399,33 @@
         display: none;
       }
       .track-tab[aria-selected="true"] {
-        box-shadow: inset 0 -2px 0 var(--cobalt-600);
+        border-bottom: var(--indicator);
       }
       .quote-stage {
-        padding: 36px 28px 32px;
+        padding: var(--space-lg);
       }
     }
 
     @media (max-width: 640px) {
-      .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 14px 20px;
-      }
-      .nav-links {
-        flex-wrap: wrap;
-        gap: 12px 18px;
-      }
-      .hero-shell,
-      .cta-shell {
-        padding: 10px 12px 36px;
+      .container, .dgf-global-nav-inner, .dgf-footer {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
       }
       .hero-card,
-      .cta-card {
-        padding: 56px 20px 52px;
-        border-radius: 16px;
-      }
-      .band {
-        padding: 64px 0;
-      }
+      .cta-card,
       .chaos-panel,
       .calm-stage,
       .track-slide {
-        padding: 28px 20px;
+        padding: var(--space-lg) var(--space-md);
       }
-      .alert-card:nth-child(n) {
-        margin-left: 0;
-        margin-right: 0;
+      .band {
+        padding: var(--space-xl) 0;
       }
       .calm-metrics {
         grid-template-columns: 1fr;
       }
       .platform-bar {
-        padding: 20px 20px;
+        padding: var(--space-md);
       }
     }
 
@@ -1361,12 +1447,12 @@
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <!-- Shared dgflabs.com Global Navigation -->
+  <nav class="dgf-global-nav" aria-label="DGF Labs Primary Navigation">
+    <div class="dgf-global-nav-inner">
+      <a href="index.html" class="dgf-global-brand">
+        <span class="dgf-global-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
             <rect x="2" y="2" width="5" height="5" rx="1" fill="#10b981"/>
             <rect x="9" y="2" width="5" height="5" rx="1" fill="#3b82f6"/>
             <rect x="2" y="9" width="5" height="5" rx="1" fill="#3b82f6"/>
@@ -1375,31 +1461,38 @@
         </span>
         DGF Labs
       </a>
-      <nav class="nav-links" aria-label="Primary">
+      <div class="dgf-global-links">
+        <a href="index.html" class="is-current" aria-current="page">Home</a>
         <a href="platform.html">Unified Platform</a>
-        <a href="#architecture">Architecture</a>
-        <a href="briefing.html">Executive Briefing</a>
-        <a href="support.html" class="nav-cta">Contact</a>
-      </nav>
+        <a href="dgf-01-browser-edge.html">DGF 01</a>
+        <a href="dgf-02-scout-continuity.html">DGF 02</a>
+        <a href="dgf-03-bridged-spine.html">DGF 03</a>
+        <a href="dgf-04-cloud-control-plane.html">DGF 04</a>
+        <a href="telemetry.html">Telemetry &amp; Proof</a>
+        <a href="briefing.html">Briefing</a>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main>
 
-    <!-- BEAT 1: Centered Light-Blue Hero Card -->
+    <!-- BEAT 1: Hero Lockup -->
     <section class="hero-shell">
-      <div class="hero-card">
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          DGF Unified 4-Layer Enterprise Platform &bull; U.S. Patent Pending
-        </div>
-        <h1>Enterprise runtime security—without centralized surveillance.</h1>
-        <p class="hero-sub">
-          Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment. Deployed on standard Chrome through existing OS MDM, with zero PII collection.
-        </p>
-        <div class="btn-row">
-          <a href="platform.html" class="btn-pill-primary">Explore the Unified Platform &rarr;</a>
-          <a href="briefing.html" class="btn-pill-white">Inspect Briefing &amp; Proof</a>
+      <div class="container">
+        <div class="hero-card">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Unified 4-Layer Enterprise Platform &bull; U.S. Patent Pending
+          </div>
+          <p class="hero-brand-line">The Digital Governance Framework (DGF)</p>
+          <h1>Data in Motion. <strong>At the Browser Edge.</strong></h1>
+          <p class="hero-sub">
+            Local-first browser-edge enforcement, server-edge deception, and cryptographically verified 48-hour containment. Deployed on standard Chrome through existing OS MDM, with zero PII collection.
+          </p>
+          <div class="btn-row">
+            <a href="platform.html" class="btn-primary">Explore the Unified Platform &rarr;</a>
+            <a href="telemetry.html" class="btn-secondary">Inspect Telemetry &amp; Proof</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1409,7 +1502,7 @@
       <div class="container">
         <div class="band-header reveal">
           <div class="kicker">First-Principles Architecture &bull; U.S. Patent Pending</div>
-          <h2 class="band-title">The architecture legacy security cannot bolt on.</h2>
+          <h2 class="band-title">The architecture legacy security <strong>cannot bolt on.</strong></h2>
           <p class="band-lead">
             Recent federal advisories and automated attacks point to the same reality: centralized traffic inspection, implicit trust, and PII hoarding have become liabilities. Legacy security stacks are structurally constrained by the proxy and surveillance models they were built on. Unconstrained by those dynamics, DGF engineered a patent-pending, closed-loop architecture from the ground up—solving these runtime failure modes today.
           </p>
@@ -1534,14 +1627,14 @@
       <div class="container">
         <div class="band-header centered reveal">
           <div class="kicker">Why DGF</div>
-          <h2 class="band-title">Not a slide deck. Verified against live traffic.</h2>
+          <h2 class="band-title">Enterprise runtime security—<strong>without centralized surveillance.</strong></h2>
           <p class="band-lead">
             Legacy security trades protection for centralized surveillance and proxy bottlenecks. DGF runs quietly at the edge and proves every layer against live production traffic.
           </p>
         </div>
 
         <div class="split-showcase reveal reveal-delay-1">
-          <!-- Left: Legacy Chaos -->
+          <!-- Left: Legacy Chaos (All 4 Cards Aligned Flush-Left) -->
           <div class="chaos-panel">
             <div>
               <div class="panel-label">Legacy Surveillance &amp; Point Tools</div>
@@ -1556,7 +1649,7 @@
                   <div class="alert-desc">Trusted vendor scripts bypass SWGs and CSPs inside the employee browser.</div>
                 </div>
               </div>
-              <div class="alert-card">
+              <div class="alert-card is-amber">
                 <span class="alert-dot amber" aria-hidden="true"></span>
                 <div>
                   <div class="alert-title">Centralized PII Breach Liability</div>
@@ -1570,7 +1663,7 @@
                   <div class="alert-desc">Agents constantly phone home to vendor clouds, creating tracking rails and bottlenecks.</div>
                 </div>
               </div>
-              <div class="alert-card">
+              <div class="alert-card is-amber">
                 <span class="alert-dot amber" aria-hidden="true"></span>
                 <div>
                   <div class="alert-title">Static Credentials &amp; Recon Swarms</div>
@@ -1604,7 +1697,7 @@
               <div class="telemetry-view is-active" data-view="0" role="tabpanel">
                 <div>
                   <div class="calm-status-pill">&#10003; DGF 01 &bull; 0-byte payload dropped locally</div>
-                  <h3 style="margin-top:16px;">Native Enterprise MDM Precedence</h3>
+                  <h3>Native Enterprise MDM Precedence</h3>
                   <p>
                     Deployed on standard Chrome MV3 via <code>Intune</code>, <code>Jamf</code>, and <code>Chrome Enterprise Core</code> into read-only <code>chrome.storage.managed</code>. Live <code>chrome://policy</code> confirmed <strong>Machine (<code>HKLM</code>) supersedes Current User (<code>HKCU</code>)</strong> (<code>Status: OK, Superseding</code>).
                   </p>
@@ -1625,7 +1718,7 @@
               <div class="telemetry-view" data-view="1" role="tabpanel">
                 <div>
                   <div class="calm-status-pill">&#10003; DGF 02 &bull; 385+ AI recon probes compressed &gt;95%</div>
-                  <h3 style="margin-top:16px;">Wild AI-Agent Recon Swarms (Dec 15–18, 2026)</h3>
+                  <h3>Wild AI-Agent Recon Swarms (Dec 15–18, 2026)</h3>
                   <p>
                     Absorbed <strong>385+ rapid-fire probes</strong> targeting <code>/.amazonq/mcp.json</code>, <code>/.cursor/mcp.json</code>, and <code>/.claude/settings.json</code> (peaking at <strong>98 req/60s</strong>). Compressed into <strong>12 normalized SRVs</strong> and <strong>4 atomic 48h provisional records</strong>.
                   </p>
@@ -1646,7 +1739,7 @@
               <div class="telemetry-view" data-view="2" role="tabpanel">
                 <div>
                   <div class="calm-status-pill">&#10003; DGF 03 &bull; 5/5 CNSA 1.0 ES384 directives verified</div>
-                  <h3 style="margin-top:16px;">Fail-Closed Bridge A Web Crypto</h3>
+                  <h3>Fail-Closed Bridge A Web Crypto</h3>
                   <p>
                     Live timings: site scan (<code>405.4ms</code>), sign &amp; publish (<code>19.4ms</code>), feed fetch (<code>6.2ms</code>), early revocation (<code>30.2ms</code>). Confirmed <strong>5/5 CNSA 1.0 <code>ES384</code> directives</strong> verified locally into Band <code>2000–2999</code>; forged signatures fail closed (<code>{accepted: 0, rejected: 1}</code>).
                   </p>
@@ -1667,7 +1760,7 @@
               <div class="telemetry-view" data-view="3" role="tabpanel">
                 <div>
                   <div class="calm-status-pill">&#10003; DGF 04 &bull; 94% AWS Security Hub FSBP</div>
-                  <h3 style="margin-top:16px;">Audited 4-Stack AWS Control Plane</h3>
+                  <h3>Audited 4-Stack AWS Control Plane</h3>
                   <p>
                     Full Python <strong>AWS CDK v2</strong> control plane verified in <code>us-east-2</code> with <strong>0 Critical / 0 High</strong> findings, <strong>0 <code>cdk-nag</code></strong> compliance errors, Post-Quantum TLS ALB termination, and <strong>3/3 live AWS Game Day</strong> failover drills passed.
                   </p>
@@ -1686,20 +1779,20 @@
             </div>
 
             <div class="calm-footer">
-              <span>Hover to hold &bull; US-EAST-2 Production</span>
-              <a href="briefing.html">Inspect Full Telemetry &amp; Deck &rarr;</a>
+              <span id="terminal-env">Hover to hold &bull; Chrome MV3 / OS MDM</span>
+              <a href="telemetry.html">Inspect Full Telemetry &rarr;</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BEAT 4: Governing Principle (Locked Verbatim) -->
+    <!-- BEAT 4: Governing Principle (Locked Verbatim Torque-Vectoring) -->
     <section class="band">
       <div class="container">
         <div class="band-header reveal">
           <div class="kicker">Governing Principle</div>
-          <h2 class="band-title">Govern the Physics, Not the Person.</h2>
+          <h2 class="band-title">Govern the Physics, <strong>Not the Person.</strong></h2>
         </div>
 
         <div class="principle-grid">
@@ -1718,6 +1811,7 @@
               <p>
                 <strong>The payoff of governing the mechanics rather than the person is two-fold.</strong> First, it eliminates the surveillance posture altogether—separating enterprise defense from employee monitoring and profiling. Second, it removes the PII breach surface and downstream privacy liability inherent to surveillance-based tools that collect and store personal data. You cannot leak, ransom, or be held liable for personal information an architecture structurally refuses to hold: even if an attacker gained read access to the DGF application database, it contains zero personal identifiers, zero credentials, zero raw IP addresses, and zero browsing histories—only anonymous hashes, non-PII risk vectors, and UTC timestamps.
               </p>
+              <a href="platform.html#thesis" class="thesis-bridge-link">Read the First-Principles Data Physics Thesis &rarr;</a>
             </div>
           </div>
 
@@ -1821,7 +1915,7 @@
                 <a href="dgf-02-scout-continuity.html" class="slide-link">Explore Layer 2 &rarr;</a>
               </article>
 
-              <!-- Slide 3: DGF 03 (Locked) -->
+              <!-- Slide 3: DGF 03 -->
               <article class="track-slide" role="tabpanel" id="panel-dgf-03" aria-labelledby="tab-dgf-03">
                 <div class="slide-meta">
                   <span class="layer-pill">Layer 03 &bull; DGF 03</span>
@@ -1875,16 +1969,19 @@
       </div>
     </section>
 
-    <!-- BEAT 6: Matching Bottom CTA Card -->
+    <!-- BEAT 6: Bottom CTA Card -->
     <section class="cta-shell">
-      <div class="cta-card reveal">
-        <h2>Ready to look under the hood?</h2>
-        <p>
-          Review the 12-slide Executive Briefing Deck, inspect the live production telemetry receipts, or schedule a technical walkthrough with your security architecture team.
-        </p>
-        <div class="btn-row">
-          <a href="briefing.html" class="btn-pill-primary">Open Briefing &amp; Deck &rarr;</a>
-          <a href="support.html" class="btn-pill-white">Contact DGF Labs</a>
+      <div class="container">
+        <div class="cta-card reveal">
+          <h2>Inspect the <strong>architecture.</strong></h2>
+          <p>
+            Review the 12-slide Executive Briefing, audit the live production telemetry receipts, or schedule a technical walkthrough with your security architecture team.
+          </p>
+          <div class="btn-row centered">
+            <a href="briefing.html" class="btn-primary">Open Executive Briefing &rarr;</a>
+            <a href="telemetry.html" class="btn-secondary">Inspect Full Telemetry</a>
+            <a href="support.html" class="btn-secondary">Contact DGF Labs</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1898,7 +1995,7 @@
         <span class="ticker-item"><span class="ticker-dot"></span>&gt;95% POSTGRESQL WRITE SUPPRESSION UNDER LIVE AI RECON</span>
         <span class="ticker-item"><span class="ticker-dot"></span>3/3 AWS GAME DAY FAILOVER DRILLS PASSED</span>
         <span class="ticker-item"><span class="ticker-dot"></span>POST-QUANTUM TLS ACTIVE ON AWS ALB</span>
-        <span class="ticker-item"><span class="ticker-dot"></span>U.S. PATENT PENDING (24 TECHNICAL CLAIMS)</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>U.S. PATENT PENDING</span>
         <!-- Duplicate set for seamless infinite loop -->
         <span class="ticker-item"><span class="ticker-dot"></span>94% AWS SECURITY HUB FSBP (0 CRITICAL / 0 HIGH)</span>
         <span class="ticker-item"><span class="ticker-dot"></span>0 RAW IPS OR PII STORED</span>
@@ -1906,27 +2003,24 @@
         <span class="ticker-item"><span class="ticker-dot"></span>&gt;95% POSTGRESQL WRITE SUPPRESSION UNDER LIVE AI RECON</span>
         <span class="ticker-item"><span class="ticker-dot"></span>3/3 AWS GAME DAY FAILOVER DRILLS PASSED</span>
         <span class="ticker-item"><span class="ticker-dot"></span>POST-QUANTUM TLS ACTIVE ON AWS ALB</span>
-        <span class="ticker-item"><span class="ticker-dot"></span>U.S. PATENT PENDING (24 TECHNICAL CLAIMS)</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>U.S. PATENT PENDING</span>
       </div>
     </div>
 
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-patent">
-        &copy; 2026 DGF Labs. All Rights Reserved. &bull; U.S. Patent Pending (24 Technical Claims)
-      </div>
-      <div>
-        General: <a href="mailto:info@dgflabs.com">info@dgflabs.com</a> &nbsp;|&nbsp;
-        Commercial: <a href="mailto:sales@dgflabs.com">sales@dgflabs.com</a>
-      </div>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy &amp; Zero-PII Commitment</a>
-        <a href="support.html">Technical Support &amp; Diligence</a>
-        <a href="license.html">License &amp; Terms</a>
-      </div>
+  <!-- Shared dgflabs.com Enterprise Footer -->
+  <footer class="dgf-footer">
+    <div>
+      <strong>DGF Labs</strong> &middot; The Digital Governance Framework (DGF) &middot; U.S. Patent Pending
+    </div>
+    <div class="dgf-footer-links">
+      <a href="platform.html">Unified Platform</a>
+      <a href="telemetry.html">Telemetry &amp; Proof</a>
+      <a href="briefing.html">Executive Briefing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Contact</a>
+      <a href="mailto:info@dgflabs.com">info@dgflabs.com</a>
     </div>
   </footer>
 
@@ -2014,13 +2108,21 @@
       if (!prefersReduced) requestAnimationFrame(tick);
     })();
 
-    /* ==================== 3. LIVE CALM PANEL (5-SECOND TELEMETRY ROTATION) ==================== */
+    /* ==================== 3. LIVE CALM PANEL (DYNAMIC ENVIRONMENT TAG PER CHANNEL) ==================== */
     (function () {
       const panel = document.getElementById('telemetry-terminal');
       const views = Array.from(panel.querySelectorAll('.telemetry-view'));
       const pills = Array.from(panel.querySelectorAll('.channel-pill'));
       const progress = document.getElementById('terminal-progress');
       const status = document.getElementById('terminal-status');
+      const envEl = document.getElementById('terminal-env');
+
+      const CHANNEL_ENVS = [
+        'Chrome MV3 / OS MDM',
+        'Render Live Perimeter',
+        'Bridge A / Chrome Web Crypto',
+        'AWS us-east-2 Control Plane'
+      ];
 
       const DURATION = 6500;
       let current = 0;
@@ -2031,6 +2133,9 @@
       function updateStatus() {
         const ch = String(current + 1).padStart(2, '0');
         status.textContent = paused ? `PAUSED • CH ${ch}/04` : `DGF LIVE RECEIPT • CH ${ch}/04`;
+        if (envEl) {
+          envEl.textContent = `Hover to hold • ${CHANNEL_ENVS[current]}`;
+        }
       }
 
       function setChannel(index, reset) {
