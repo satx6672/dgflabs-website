@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DGF 02: SCOUT v2.1 & Three-Pass Continuity Gate — Layer 2 of the Unified DGF Enterprise Platform. Ephemeral 4-hour continuity tokens, Two-Lane API key isolation, passive server-edge deception, and >95% PostgreSQL write suppression.">
+  <title>DGF 02: SCOUT v2.1 &amp; Continuity Gate — DGF Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic & Focus */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --positive-container: #defbe6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --notify-blue: 3px solid var(--primary);
+      --notify-green: 3px solid var(--tertiary);
+      --notify-red: 3px solid var(--error);
+      --notify-amber: 3px solid var(--warning);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Shared dgflabs.com Global Navigation Bar */
+    .dgf-global-nav {
+      background: #161616;
+      color: #f4f4f4;
+      border-bottom: 1px solid #393939;
+    }
+    .dgf-global-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+    }
+    .dgf-global-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      padding: 10px 0;
+    }
+    .dgf-global-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #0f172a;
+      border: 1px solid #393939;
+    }
+    .dgf-global-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+    .dgf-global-links a {
+      color: #c6c6c6;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dgf-global-links a:hover {
+      color: #ffffff;
+      background: #262626;
+    }
+    .dgf-global-links a.is-current {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0;
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .display-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-md);
+      max-width: 34ch;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .helper-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Header & Index Strip */
+    .doc-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Section jump strip (Carbon underline tabs style) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-lg);
+      border-bottom: var(--rule);
+      margin-top: var(--space-lg);
+      padding-bottom: 0;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Carbon Flat Gray Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    /* Metric Grid */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .key-tile {
+      border-bottom: var(--indicator);
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Container */
+    .section-block {
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Asymmetric Two-Column Layouts */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-4-8 {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Lists & Hairlines */
+    .ruled-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ruled-list > li {
+      padding: var(--space-sm) 0;
+    }
+    .ruled-list > li + li {
+      border-top: var(--rule);
+    }
+
+    /* Tables (Carbon) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.carbon-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+    table.carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    table.carbon-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Notifications (Carbon) */
+    .notice {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--notify-blue);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .notice-green { border-left: var(--notify-green); }
+    .notice-red { border-left: var(--notify-red); }
+    .notice-amber { border-left: var(--notify-amber); }
+
+    /* Interactive Controls (Carbon) */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    select.carbon-select,
+    input.carbon-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      appearance: none;
+    }
+    select.carbon-select {
+      padding-right: var(--space-xl);
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%),
+                        linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    button.carbon-btn {
+      min-height: 44px;
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      text-align: left;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      cursor: pointer;
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    button.carbon-btn:hover {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+    }
+    button.carbon-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    button.carbon-btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    button.carbon-btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    button.carbon-btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    button.carbon-btn-compact:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    button.carbon-btn-compact.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      border-bottom: var(--indicator);
+    }
+
+    /* Segmented mode toggle */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .mode-btn {
+      min-height: 44px;
+      border: var(--rule);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .mode-btn.is-active {
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Vertical side-nav for Four Layers */
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .side-nav-btn {
+      min-height: 52px;
+      border: 0;
+      border-left: 2px solid transparent;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .side-nav-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .side-nav-btn.is-active {
+      background: var(--surface-container-high);
+      border-left: var(--indicator);
+    }
+
+    /* Code / Telemetry Output Wells */
+    .telemetry-well {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    /* Status badge in monospace */
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-code {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+    }
+    .status-2xx { background: var(--positive-container); color: var(--on-surface); }
+    .status-4xx { background: var(--error-container); color: var(--on-surface); }
+    .status-warn { background: var(--warning-container); color: var(--on-surface); }
+
+    /* Pipeline stage cards */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: var(--indicator);
+    }
+
+    /* SVG Diagram Container */
+    .schematic-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    /* Progressive Disclosure */
+    details.carbon-details {
+      background: var(--surface-container);
+      border-bottom: var(--rule);
+    }
+    details.carbon-details summary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.carbon-details summary::-webkit-details-marker { display: none; }
+    details.carbon-details[open] summary {
+      border-bottom: var(--rule);
+      color: var(--primary);
+    }
+    .details-body {
+      padding: var(--space-md);
+    }
+
+    /* Shared Enterprise Footer */
+    .dgf-footer {
+      border-top: var(--rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .dgf-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .dgf-footer-links a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dgf-footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid, .dgf-global-nav-inner {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .split-8-4,
+      .split-5-7,
+      .split-4-8 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toc-strip {
+        gap: var(--space-xs) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared dgflabs.com Global Navigation -->
+  <nav class="dgf-global-nav" aria-label="DGF Labs Primary Navigation">
+    <div class="dgf-global-nav-inner">
+      <a href="index.html" class="dgf-global-brand">
+        <span class="dgf-global-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" fill="#10b981"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="2" y="9" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="9" y="9" width="5" height="5" rx="1" fill="#f8fafc"/>
+          </svg>
+        </span>
+        DGF Labs
+      </a>
+      <div class="dgf-global-links">
+        <a href="index.html">Home</a>
+        <a href="platform.html">Unified Platform</a>
+        <a href="dgf-01-browser-edge.html">DGF 01</a>
+        <a href="dgf-02-scout-continuity.html" class="is-current" aria-current="page">DGF 02</a>
+        <a href="dgf-03-bridged-spine.html">DGF 03</a>
+        <a href="dgf-04-cloud-control-plane.html">DGF 04</a>
+        <a href="telemetry.html">Telemetry &amp; Proof</a>
+        <a href="briefing.html">Briefing</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- DOCUMENT HEADER -->
+    <header class="doc-header">
+      <div class="meta-bar">
+        <span class="label">Layer 02 Technical Reference &amp; Perimeter Defense</span>
+        <span class="tag">Unified DGF Enterprise Platform</span>
+        <span class="tag tag-neutral">did:web:dgf-scout-v2</span>
+        <span class="tag tag-positive">Zero Raw IP / Zero User PII</span>
+        <span class="tag tag-neutral">U.S. Patent Pending</span>
+      </div>
+
+      <h1 class="headline display-title">DGF 02: <strong>SCOUT v2.1</strong> &amp; Three-Pass Continuity Gate</h1>
+      <p class="lede">
+        A cleanroom server-edge triage boundary for CISOs, Principal Architects, and SecOps Leads. DGF 02 decouples anonymous installation identity from live behavioral telemetry and contains machine-speed credential sweeps through strictly defensive, bounded deception—without storing raw IP addresses or user PII.
+      </p>
+
+      <div class="metric-grid" role="region" aria-label="DGF 02 Key Architectural Parameters">
+        <div class="metric-tile key-tile">
+          <span class="label">Ephemeral Token TTL</span>
+          <span class="key-value">4 hours</span>
+          <p class="helper-text"><code class="mono-code">continuity_ref</code> minted in Pass 2 after origin pinning and Bearer verification.</p>
+        </div>
+        <div class="metric-tile">
+          <span class="label">Velocity Window Limit</span>
+          <span class="key-value">60 req / 60s</span>
+          <p class="helper-text">Triggers bounded 15-min <code class="mono-code">429</code> (<code class="mono-code">velocity_flood</code>) in enforce mode.</p>
+        </div>
+        <div class="metric-tile">
+          <span class="label">Canary Quarantine</span>
+          <span class="key-value">48 hours</span>
+          <p class="helper-text">Bounded <code class="mono-code">403 Forbidden</code> on deterministic <code class="mono-code">/v1/scout-canary/invoke</code> trip.</p>
+        </div>
+        <div class="metric-tile">
+          <span class="label">PostgreSQL Write Suppression</span>
+          <span class="key-value">&gt;95%</span>
+          <p class="helper-text">In-memory cooldown compression across high-velocity multi-IP recon swarms.</p>
+        </div>
+      </div>
+
+      <nav class="toc-strip" aria-label="Section navigation">
+        <a class="toc-link" href="#role">01 Cleanroom Boundary</a>
+        <a class="toc-link" href="#continuity-gate">02 Continuity Gate</a>
+        <a class="toc-link" href="#scout-pipeline">03 SCOUT ASGI Pipeline</a>
+        <a class="toc-link" href="#telemetry-compression">04 Swarm Compression</a>
+        <a class="toc-link" href="#platform-handoffs">05 Four-Layer Handoffs</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: ARCHITECTURAL ROLE -->
+    <section id="role" class="section-block">
+      <div class="section-head">
+        <span class="label">01 / Architectural Role</span>
+        <h2 class="headline section-title">Perimeter APIs fail when <strong>static client keys</strong> and reconnaissance swarms share one boundary</h2>
+      </div>
+
+      <div class="split-8-4">
+        <div>
+          <p class="prose">
+            Perimeter APIs and browser-extension backends face two relentless automated threats: static API keys scraped from unpacked client bundles, and machine-speed reconnaissance swarms hunting cloud, AI-agent, and environment credentials. Traditional perimeters either log raw IP traffic into central stores—creating PII liability and database exhaustion—or trust bearer tokens indefinitely across all endpoints.
+          </p>
+          <p class="prose">
+            <strong>DGF 02</strong> secures the server edge as a cleanroom triage boundary. Harmless traffic passes through undisturbed, automated background noise is absorbed and compressed before it can flood PostgreSQL, and hostile intent is detected, normalized into zero-PII <strong>Systemic Risk Vectors (SRVs)</strong>, and proportionally contained under bounded expiry.
+          </p>
+        </div>
+
+        <aside class="notice notice-green" aria-label="Non-retaliatory defensive posture">
+          <span class="label">Defensive Posture Guarantee</span>
+          <p class="helper-text">
+            SCOUT v2.1 operates strictly in <strong>defensive, non-retaliatory, boundary-contained mode</strong>: passive perimeter decoys, deterministic canary verification, and bounded expiry. It performs zero outbound offensive action, zero permanent automated bans, and zero raw IP or PII retention.
+          </p>
+        </aside>
+      </div>
+
+      <div class="table-wrap">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Traffic Classification</th>
+              <th>Boundary Signal</th>
+              <th>DGF 02 Response</th>
+              <th>Storage &amp; Identity Posture</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Harmless Client Telemetry</strong></td>
+              <td>Pinned <code class="mono-code">chrome-extension://</code> origin + valid 4h <code class="mono-code">continuity_ref</code></td>
+              <td>Passes undisturbed to <code class="mono-code">POST /srv</code> and <code class="mono-code">GET /check-state</code></td>
+              <td>Device identity decoupled; zero personal identity transmitted</td>
+            </tr>
+            <tr>
+              <td><strong>Automated Background Noise</strong></td>
+              <td>Random nonexistent path probes or high-velocity swarm bursts</td>
+              <td>Clean <code class="mono-code">404 Not Found</code> or bounded 15-min <code class="mono-code">429</code> (<code class="mono-code">velocity_flood</code>)</td>
+              <td>&gt;95% write suppression via in-memory cooldowns; salted <code class="mono-code">scout_actor_*</code></td>
+            </tr>
+            <tr>
+              <td><strong>Hostile Credential Exploitation</strong></td>
+              <td>Probes <code class="mono-code">/.env</code> / AI-agent paths, parses decoy, invokes canary</td>
+              <td>Passive synthetic <code class="mono-code">200 OK</code> decoy; 48-hr <code class="mono-code">403</code> on canary trip</td>
+              <td>Zero-PII SRV (<code class="mono-code">Class5_FinancialIdentityExploitation</code>, <code class="mono-code">0.98</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THREE-PASS CONTINUITY GATE & TWO-LANE SEPARATION -->
+    <section id="continuity-gate" class="section-block">
+      <div class="section-head">
+        <span class="label">02 / Authentication &amp; Key Isolation</span>
+        <h2 class="headline section-title">The Three-Pass Continuity Gate separates <strong>device registration</strong> from operational telemetry</h2>
+      </div>
+
+      <p class="prose">
+        DGF 02 structurally eliminates static-key replay by forcing managed clients through three sequential passes before live telemetry can execute, while isolating administrative orchestration behind an independent operator lane.
+      </p>
+
+      <!-- Architectural SVG Schematic of Three-Pass Gate + Two-Lane Isolation -->
+      <div class="schematic-box">
+        <span class="label" style="margin-bottom: var(--space-sm);">Structural Separation — Three-Pass Gate &amp; Two-Lane API Boundary</span>
+        <svg class="schematic-svg" viewBox="0 0 960 250" role="img" aria-label="Diagram of DGF 02 Three-Pass Continuity Gate and Two-Lane Client/Operator Key Separation">
+          <!-- Client Lane Container -->
+          <rect x="10" y="10" width="940" height="145" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="24" y="32" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)" letter-spacing="1">CLIENT LANE — BOUNDED BY DGF_API_KEY &amp; EPHEMERAL CONTINUITY_REF</text>
+
+          <!-- Pass 1 -->
+          <rect x="24" y="48" width="275" height="90" fill="var(--surface-container)"/>
+          <rect x="24" y="136" width="275" height="2" fill="var(--primary)"/>
+          <text x="38" y="70" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--primary)">PASS 1 · ANONYMOUS REGISTRATION</text>
+          <text x="38" y="92" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">GET /license/{uuid}</text>
+          <text x="38" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Client-generated installation_uuid.</text>
+          <text x="38" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Zero personal identity transmitted.</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="299" y1="93" x2="335" y2="93" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="335,88 345,93 335,98" fill="var(--primary)"/>
+
+          <!-- Pass 2 -->
+          <rect x="346" y="48" width="290" height="90" fill="var(--surface-container)"/>
+          <rect x="346" y="136" width="290" height="2" fill="var(--primary)"/>
+          <text x="360" y="70" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--primary)">PASS 2 · DOUBLE-LOCKED EXCHANGE</text>
+          <text x="360" y="92" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">POST /continuity</text>
+          <text x="360" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">chrome-extension:// CORS + Bearer + UUID</text>
+          <text x="360" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--tertiary)">Mints 4-hour ephemeral continuity_ref</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="636" y1="93" x2="672" y2="93" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="672,88 682,93 672,98" fill="var(--primary)"/>
+
+          <!-- Pass 3 -->
+          <rect x="683" y="48" width="252" height="90" fill="var(--surface-container)"/>
+          <rect x="683" y="136" width="252" height="2" fill="var(--tertiary)"/>
+          <text x="697" y="70" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--tertiary)">PASS 3 · DECOUPLED EXECUTION</text>
+          <text x="697" y="92" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">POST /srv &amp; GET /check-state</text>
+          <text x="697" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Accepts 4h continuity_ref only.</text>
+          <text x="697" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Identity decoupled from telemetry.</text>
+
+          <!-- Operator Lane Container -->
+          <rect x="10" y="170" width="940" height="68" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+          <rect x="10" y="170" width="4" height="68" fill="var(--error)"/>
+          <text x="26" y="193" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--error)" letter-spacing="1">ISOLATED OPERATOR LANE — DGF_OPERATOR_API_KEY REQUIRED</text>
+          <text x="26" y="216" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--on-surface)">Routes <tspan font-family="IBM Plex Mono, monospace">/conduit/*</tspan> and <tspan font-family="IBM Plex Mono, monospace">/scout/*</tspan> reject <tspan font-family="IBM Plex Mono, monospace">DGF_API_KEY</tspan> immediately with <tspan font-family="IBM Plex Mono, monospace" font-weight="600" fill="var(--error)">401 Invalid operator API key</tspan>.</text>
+        </svg>
+      </div>
+
+      <!-- Interactive Component 1: Continuity Gate & Two-Lane Access Verifier -->
+      <div class="layer" role="region" aria-label="Interactive Continuity Gate and Two-Lane Verifier">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="label">Interactive Boundary Verification</span>
+            <h3 class="subhead" style="margin: 0;">Continuity Gate &amp; Two-Lane Key Enforcement Lab</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="carbon-btn carbon-btn-compact" onclick="applyGatePreset('pass2_ok')">Preset: Valid Pass 2 Exchange</button>
+            <button type="button" class="carbon-btn carbon-btn-compact" onclick="applyGatePreset('lateral_attempt')">Preset: Client Key on Operator Lane</button>
+            <button type="button" class="carbon-btn carbon-btn-compact" onclick="applyGatePreset('pass3_decoupled')">Preset: Decoupled Pass 3 Execution</button>
+          </div>
+        </div>
+
+        <div class="split-5-7">
+          <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="gate-route">Target Endpoint &amp; Lane</label>
+              <select id="gate-route" class="carbon-select" onchange="evaluateGate()">
+                <option value="pass1">Pass 1: GET /license/{uuid}</option>
+                <option value="pass2">Pass 2: POST /continuity</option>
+                <option value="pass3_srv">Pass 3: POST /srv</option>
+                <option value="pass3_state">Pass 3: GET /check-state</option>
+                <option value="op_ledger">Operator Lane: GET /scout/ledger</option>
+                <option value="op_scan">Operator Lane: POST /scout/scan-site</option>
+                <option value="op_conduit">Operator Lane: POST /conduit/*</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="gate-credential">Presented Credential</label>
+              <select id="gate-credential" class="carbon-select" onchange="evaluateGate()">
+                <option value="none">No token (anonymous UUID only)</option>
+                <option value="client_key">Authorization: Bearer DGF_API_KEY (Client)</option>
+                <option value="continuity_ref">Ephemeral 4h continuity_ref token</option>
+                <option value="operator_key">DGF_OPERATOR_API_KEY (Private Operator)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="gate-origin">Request Origin Header</label>
+              <select id="gate-origin" class="carbon-select" onchange="evaluateGate()">
+                <option value="ext">chrome-extension://dgf-managed-client</option>
+                <option value="web">https://untrusted-origin.example</option>
+                <option value="ops">Internal Operator Control Plane</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="gate-uuid">Installation UUID State</label>
+              <select id="gate-uuid" class="carbon-select" onchange="evaluateGate()">
+                <option value="registered">Registered anonymous installation_uuid</option>
+                <option value="unregistered">Unregistered / missing UUID</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="status-line">
+              <span class="label">Gate Evaluation Result</span>
+              <span id="gate-status-badge" class="status-code status-2xx">200 OK</span>
+              <span id="gate-lane-tag" class="tag">Client Lane</span>
+            </div>
+
+            <div id="gate-notice" class="notice notice-green">
+              <span id="gate-rule-title" class="label">Rule Satisfied</span>
+              <p id="gate-rule-desc" class="helper-text"></p>
+            </div>
+
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">Simulated Boundary Decision &amp; Payload</span>
+              <pre id="gate-output" class="telemetry-well"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SCOUT v2.1 IN-PROCESS ASGI PIPELINE -->
+    <section id="scout-pipeline" class="section-block">
+      <div class="section-head">
+        <span class="label">03 / Server-Edge Deception &amp; Containment</span>
+        <h2 class="headline section-title">In-process ASGI middleware detects sweeps across <strong>four defensive pipeline stages</strong></h2>
+      </div>
+
+      <p class="prose">
+        Implemented as lightweight, in-process ASGI middleware (<code class="mono-code">scout.py</code>) with zero external Redis cluster or heavy ML overhead, SCOUT v2.1 inspects perimeter requests in memory and resolves hostile reconnaissance through four bounded pipeline components.
+      </p>
+
+      <div class="stage-grid">
+        <article class="stage-card">
+          <span class="label">Stage 1 · Passive Synthetic Decoys</span>
+          <h3 class="subhead">Targeted 200 OK Decoys vs. Clean 404s</h3>
+          <p class="helper-text">
+            Intercepts classic secret probes (<code class="mono-code">/.env</code>, <code class="mono-code">/.git/config</code>) and AI-agent paths (<code class="mono-code">/bedrock-credentials.json</code>, <code class="mono-code">/azure-openai.json</code>, <code class="mono-code">/.cursor/mcp.json</code>, <code class="mono-code">/.claude/settings.json</code>) with synthetic <code class="mono-code">200 OK</code> decoys, while returning <code class="mono-code">404</code> on random paths. Classifies <code class="mono-code">classic_scraper</code> vs. <code class="mono-code">ai_agent_recon</code> under salted <code class="mono-code">scout_actor_*</code> IDs.
+          </p>
+        </article>
+
+        <article class="stage-card">
+          <span class="label">Stage 2 · Velocity Containment</span>
+          <h3 class="subhead">60-Second Sliding Window</h3>
+          <p class="helper-text">
+            Tracks request velocity in memory (<code class="mono-code">60 req / 60s</code> threshold). In <code class="mono-code">SCOUT_MODE=enforce</code>, floods trigger a bounded <strong>15-minute <code class="mono-code">429 Too Many Requests</code></strong> (<code class="mono-code">reason=velocity_flood</code>) and emit <code class="mono-code">Class6_InfrastructureDestabilization</code> (<code class="mono-code">medium</code>, <code class="mono-code">0.85</code>).
+          </p>
+        </article>
+
+        <article class="stage-card">
+          <span class="label">Stage 3 · Deterministic Canary</span>
+          <h3 class="subhead">Active Exploitation Proof</h3>
+          <p class="helper-text">
+            Synthetic decoys embed a dedicated canary route (<code class="mono-code">/v1/scout-canary/invoke</code>). An automated actor that parses the decoy and invokes the canary proves active exploitation intent—escalating to <code class="mono-code">Class5_FinancialIdentityExploitation</code> (<code class="mono-code">high</code>, <code class="mono-code">0.98</code>) and a bounded <strong>48-hour <code class="mono-code">403 Forbidden</code></strong> (<code class="mono-code">reason=canary_trip</code>).
+          </p>
+        </article>
+
+        <article class="stage-card">
+          <span class="label">Stage 4 · Hydration &amp; Script Radar</span>
+          <h3 class="subhead">Restart-Proof State &amp; Operator Controls</h3>
+          <p class="helper-text">
+            Active quarantines persist to PostgreSQL and hydrate automatically on container boot (<code class="mono-code">[SCOUT HYDRATE]</code>). Operators inspect posture via <code class="mono-code">/scout/ledger</code>, release early via <code class="mono-code">/scout/quarantine/{actor_ref}/release</code>, and scan web properties via <code class="mono-code">POST /scout/scan-site</code>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Component 2: SCOUT ASGI Triage & Mode Simulator -->
+      <div class="layer" role="region" aria-label="SCOUT v2.1 ASGI Triage Simulator">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="label">Interactive Middleware Simulation</span>
+            <h3 class="subhead" style="margin: 0;">SCOUT v2.1 <code class="mono-code">scout.py</code> Mode &amp; Probe Simulator</h3>
+          </div>
+          <span class="tag tag-neutral">Zero Raw IP Stored · Salted scout_actor_*</span>
+        </div>
+
+        <div class="split-5-7">
+          <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <span class="control-label">Middleware Mode (<code class="mono-code">SCOUT_MODE</code>)</span>
+              <div class="mode-switch" role="group" aria-label="SCOUT_MODE toggle">
+                <button type="button" id="btn-mode-observe" class="mode-btn" onclick="setScoutMode('observe')">observe (Shadow Telemetry)</button>
+                <button type="button" id="btn-mode-enforce" class="mode-btn is-active" onclick="setScoutMode('enforce')">enforce (Active Containment)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="probe-select">Simulated Inbound Request / Scenario</label>
+              <select id="probe-select" class="carbon-select" onchange="runScoutSim()">
+                <option value="env_probe">GET /.env (Classic Secret Probe)</option>
+                <option value="git_probe">GET /.git/config (Classic VCS Config Probe)</option>
+                <option value="bedrock_probe">GET /bedrock-credentials.json (AI-Agent Probe)</option>
+                <option value="azure_probe">GET /azure-openai.json (AI-Agent Probe)</option>
+                <option value="cursor_probe">GET /.cursor/mcp.json (AI-Agent MCP Probe)</option>
+                <option value="claude_probe">GET /.claude/settings.json (AI-Agent Config Probe)</option>
+                <option value="random_404">GET /api/v2/nonexistent-healthz (Random Miss)</option>
+                <option value="velocity_flood">Burst: &gt;60 req / 60s (Sliding-Window Flood)</option>
+                <option value="canary_trip">POST /v1/scout-canary/invoke (Parsed Decoy Canary)</option>
+              </select>
+            </div>
+
+            <div class="notice" id="operator-release-panel">
+              <span class="label">Operator Control Plane (/scout/quarantine)</span>
+              <p id="quarantine-state-text" class="helper-text">No active bounded quarantine for this simulation step.</p>
+              <div class="btn-row" style="margin-top: var(--space-xs);">
+                <button type="button" id="btn-release-quarantine" class="carbon-btn carbon-btn-secondary" onclick="releaseSimulatedQuarantine()" disabled>
+                  POST /scout/quarantine/{actor_ref}/release
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="status-line">
+              <span class="label">ASGI Outcome</span>
+              <span id="scout-http-badge" class="status-code status-2xx">200 OK (Synthetic Decoy)</span>
+              <span id="scout-actor-class" class="tag">classic_scraper</span>
+              <span id="scout-srv-class" class="tag tag-neutral">SRV Emitted</span>
+            </div>
+
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">HTTP Response &amp; Normalized Zero-PII SRV Record</span>
+              <pre id="scout-output" class="telemetry-well"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="carbon-details">
+        <summary>
+          <span>Site-Level Third-Party Script Radar (<code class="mono-code">POST /scout/scan-site</code>) &amp; Protected-Root Exclusions</span>
+          <span>Inspect Spec</span>
+        </summary>
+        <div class="details-body">
+          <p class="prose" style="margin-bottom: var(--space-sm);">
+            Beyond perimeter HTTP sweeps, DGF 02 exposes an operator-authenticated scanner (<code class="mono-code">POST /scout/scan-site</code>) that inspects web properties for third-party script drift via <strong>SHA-256 baseline comparison</strong> and cross-origin exfiltration heuristics. Hard-coded protected-root exclusions ensure critical infrastructure routes are never self-blocked. Verified script threats feed directly into <strong>DGF 03 (Bridge A)</strong> for cryptographic directive signing.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: WILD TELEMETRY & >95% WRITE SUPPRESSION -->
+    <section id="telemetry-compression" class="section-block">
+      <div class="section-head">
+        <span class="label">04 / Ledger Hygiene &amp; Telemetry Compression</span>
+        <h2 class="headline section-title">In-memory cooldowns compress multi-IP recon swarms by <strong>&gt;95%</strong> before PostgreSQL commit</h2>
+      </div>
+
+      <div class="split-8-4">
+        <div>
+          <p class="prose">
+            Writing every automated probe directly to relational storage turns an adversary's reconnaissance flood into a self-inflicted database outage. SCOUT v2.1 absorbs high-velocity sweeps and distributed multi-IP swarms in memory first: actor activity is pseudonymized into salted <code class="mono-code">scout_actor_*</code> references, sliding-window counters enforce bounded thresholds locally, and in-memory write cooldowns suppress redundant commits by <strong>more than 95%</strong> before touching PostgreSQL.
+          </p>
+          <p class="prose">
+            Only deduplicated provisional containment records, normalized zero-PII SRVs, and active quarantine leases (hydrated on container boot via <code class="mono-code">[SCOUT HYDRATE]</code>) cross into persistent storage—preserving full forensic correlation across <code class="mono-code">/scout/ledger</code> without retaining a single raw IP address.
+          </p>
+        </div>
+
+        <aside class="notice notice-amber">
+          <span class="label">Modeling Note</span>
+          <p class="helper-text">
+            The interactive profile explorer below models SCOUT's verified production mechanisms—<strong>60 req/60s</strong> velocity bounds, <strong>&gt;95%</strong> write-suppression cooldowns, and deterministic canary escalation—using representative sweep scales to illustrate storage compression vs. raw probe volume.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive Component 3: Swarm Absorption & Write-Suppression Chart -->
+      <div class="layer" role="region" aria-label="Swarm Compression and Write Suppression Explorer">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="label">Interactive Compression Model</span>
+            <h3 class="subhead" style="margin: 0;">Inbound Probe Volume vs. Deduplicated PostgreSQL Commits</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Telemetry profile presets">
+            <button type="button" id="preset-swarm" class="carbon-btn carbon-btn-compact is-active" onclick="selectTelemetryProfile('swarm')">Distributed Multi-IP Swarm</button>
+            <button type="button" id="preset-velocity" class="carbon-btn carbon-btn-compact" onclick="selectTelemetryProfile('velocity')">High-Velocity Sweep (&gt;60 req/60s)</button>
+            <button type="button" id="preset-ai" class="carbon-btn carbon-btn-compact" onclick="selectTelemetryProfile('ai')">AI-Agent Decoy + Canary Trip</button>
+          </div>
+        </div>
+
+        <div class="split-8-4">
+          <div>
+            <div class="chart-box">
+              <canvas id="compression-chart" aria-label="Bar chart comparing inbound probes absorbed in memory versus deduplicated PostgreSQL ledger writes"></canvas>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="metric-tile key-tile" style="background: var(--background); border-top: var(--rule); border-left: var(--rule); border-right: var(--rule);">
+              <span class="label">Write Suppression Ratio</span>
+              <span id="telemetry-suppression-val" class="key-value">97.1%</span>
+              <p id="telemetry-suppression-note" class="helper-text">High-velocity multi-IP burst absorbed by in-memory cooldowns (&gt;95% target).</p>
+            </div>
+
+            <div class="layer" style="background: var(--background); border: var(--rule);">
+              <span class="label" style="margin-bottom: var(--space-xs);">Provisional Ledger Record</span>
+              <pre id="telemetry-ledger-json" class="telemetry-well" style="border: 0; padding: 0;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FOUR-LAYER PLATFORM HANDOFFS & SCOPE BOUNDARIES -->
+    <section id="platform-handoffs" class="section-block">
+      <div class="section-head">
+        <span class="label">05 / Unified DGF Enterprise Platform</span>
+        <h2 class="headline section-title">DGF 02 feeds <strong>DGF 03 (The Bridged Spine)</strong> without creating a central tracking rail</h2>
+      </div>
+
+      <p class="prose">
+        Across the <strong>Four Layers (DGF 01–04)</strong> of the Unified DGF Enterprise Platform, DGF 02 operates strictly as the server-edge cleanroom triage boundary. Because Pass 3 decouples device identity (<code class="mono-code">installation_uuid</code>) behind ephemeral 4-hour <code class="mono-code">continuity_ref</code> tokens and edge probes are salted into pseudonymized <code class="mono-code">scout_actor_*</code> records, telemetry passed to DGF 03 carries actionable risk vectors and script-drift findings without forming a cross-session user tracking rail.
+      </p>
+
+      <!-- Interactive Component 4: Four-Layer Handoff & Scope Boundary Inspector -->
+      <div class="split-4-8">
+        <div class="side-nav" role="tablist" aria-label="Four Layers of the Unified DGF Enterprise Platform">
+          <button type="button" id="layer-btn-1" class="side-nav-btn" onclick="selectLayer(1)">
+            <span class="label">Layer 01 · Edge Proxy</span>
+            <strong>DGF 01 (did:web:dgf-edge-proxy)</strong>
+          </button>
+          <button type="button" id="layer-btn-2" class="side-nav-btn is-active" onclick="selectLayer(2)">
+            <span class="label">Layer 02 · Cleanroom Triage</span>
+            <strong>DGF 02 (did:web:dgf-scout-v2)</strong>
+          </button>
+          <button type="button" id="layer-btn-3" class="side-nav-btn" onclick="selectLayer(3)">
+            <span class="label">Layer 03 · The Bridged Spine</span>
+            <strong>DGF 03 (Bridge A Directive Signing)</strong>
+          </button>
+          <button type="button" id="layer-btn-4" class="side-nav-btn" onclick="selectLayer(4)">
+            <span class="label">Layer 04 · Cloud Control Plane</span>
+            <strong>DGF 04 (AWS Control Plane &amp; Soak)</strong>
+          </button>
+        </div>
+
+        <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+            <div>
+              <span id="layer-eyebrow" class="label">Layer 02 · Owned Scope &amp; Handoffs</span>
+              <h3 id="layer-title" class="subhead" style="margin: 0;">DGF 02: SCOUT v2.1 &amp; Three-Pass Continuity Gate</h3>
+            </div>
+            <span id="layer-did-tag" class="tag">did:web:dgf-scout-v2</span>
+          </div>
+
+          <p id="layer-summary" class="prose" style="margin: 0;"></p>
+
+          <div class="metric-grid" style="margin-top: 0;">
+            <div class="layer" style="background: var(--background); border: var(--rule);">
+              <span class="label" style="color: var(--tertiary); margin-bottom: var(--space-xs);">Owned Capabilities</span>
+              <ul id="layer-owned-list" class="ruled-list" style="font-size: 0.9375rem;"></ul>
+            </div>
+            <div class="layer" style="background: var(--background); border: var(--rule);">
+              <span class="label" style="color: var(--error); margin-bottom: var(--space-xs);">Explicitly Outside Scope / Guardrails</span>
+              <ul id="layer-excluded-list" class="ruled-list" style="font-size: 0.9375rem;"></ul>
+            </div>
+          </div>
+
+          <div class="notice">
+            <span class="label">Platform Handoff Contract</span>
+            <p id="layer-handoff-text" class="helper-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared dgflabs.com Enterprise Footer -->
+    <footer class="dgf-footer">
+      <div>
+        <strong>DGF Labs</strong> &middot; The Digital Governance Framework (DGF) &middot; U.S. Patent Pending
+      </div>
+      <div class="dgf-footer-links">
+        <a href="platform.html">Unified Platform</a>
+        <a href="telemetry.html">Live Telemetry &amp; Proof</a>
+        <a href="briefing.html">Executive Briefing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Contact</a>
+        <a href="mailto:info@dgflabs.com">info@dgflabs.com</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CONTINUITY GATE & TWO-LANE VERIFIER
+    // =========================================================================
+    const gatePresets = {
+      pass2_ok: {
+        route: 'pass2',
+        credential: 'client_key',
+        origin: 'ext',
+        uuid: 'registered'
+      },
+      lateral_attempt: {
+        route: 'op_ledger',
+        credential: 'client_key',
+        origin: 'ext',
+        uuid: 'registered'
+      },
+      pass3_decoupled: {
+        route: 'pass3_srv',
+        credential: 'continuity_ref',
+        origin: 'ext',
+        uuid: 'registered'
+      }
+    };
+
+    function applyGatePreset(key) {
+      const p = gatePresets[key];
+      if (!p) return;
+      const rEl = document.getElementById('gate-route');
+      const cEl = document.getElementById('gate-credential');
+      const oEl = document.getElementById('gate-origin');
+      const uEl = document.getElementById('gate-uuid');
+      if (rEl) rEl.value = p.route;
+      if (cEl) cEl.value = p.credential;
+      if (oEl) oEl.value = p.origin;
+      if (uEl) uEl.value = p.uuid;
+      evaluateGate();
+    }
+
+    function evaluateGate() {
+      const routeEl = document.getElementById('gate-route');
+      const credEl = document.getElementById('gate-credential');
+      const originEl = document.getElementById('gate-origin');
+      const uuidEl = document.getElementById('gate-uuid');
+      const badgeEl = document.getElementById('gate-status-badge');
+      const laneEl = document.getElementById('gate-lane-tag');
+      const noticeEl = document.getElementById('gate-notice');
+      const titleEl = document.getElementById('gate-rule-title');
+      const descEl = document.getElementById('gate-rule-desc');
+      const outEl = document.getElementById('gate-output');
+
+      if (!routeEl || !credEl || !originEl || !uuidEl || !badgeEl || !laneEl || !noticeEl || !titleEl || !descEl || !outEl) return;
+
+      const route = routeEl.value;
+      const cred = credEl.value;
+      const origin = originEl.value;
+      const uuid = uuidEl.value;
+
+      const isOperatorLane = route === 'op_ledger' || route === 'op_scan' || route === 'op_conduit';
+      laneEl.textContent = isOperatorLane ? `Operator Lane (/conduit/* & /scout/*)` : `Client / Telemetry Lane`;
+      laneEl.className = isOperatorLane ? `tag tag-neutral` : `tag`;
+
+      let status = `200 OK`;
+      let statusClass = `status-code status-2xx`;
+      let noticeClass = `notice notice-green`;
+      let ruleTitle = `Access Granted`;
+      let ruleDesc = ``;
+      let payload = ``;
+
+      if (isOperatorLane) {
+        if (cred === 'operator_key') {
+          status = `200 OK`;
+          statusClass = `status-code status-2xx`;
+          noticeClass = `notice notice-green`;
+          ruleTitle = `Operator Lane Authenticated (DGF_OPERATOR_API_KEY)`;
+          ruleDesc = `Private operator credential verified. Administrative orchestration and ledger inspection proceed isolated from client lanes.`;
+          const opRouteName = route === 'op_ledger' ? `GET /scout/ledger` : (route === 'op_scan' ? `POST /scout/scan-site` : `POST /conduit/*`);
+          payload = `{\n  "lane": "operator",\n  "route": "${opRouteName}",\n  "auth": "DGF_OPERATOR_API_KEY (verified)",\n  "status": 200,\n  "posture": "isolated_control_plane"\n}`;
+        } else {
+          status = `401 Invalid operator API key`;
+          statusClass = `status-code status-4xx`;
+          noticeClass = `notice notice-red`;
+          ruleTitle = `Two-Lane Isolation Triggered — Lateral Escalation Blocked`;
+          ruleDesc = `Client keys (DGF_API_KEY) and continuity_ref tokens are rejected immediately on /conduit/* and /scout/* lanes, preventing lateral escalation even if a client bundle key is exposed.`;
+          payload = `{\n  "lane": "operator",\n  "status": 401,\n  "error": "Invalid operator API key",\n  "presented_credential": "${cred}",\n  "lateral_escalation": "prevented"\n}`;
+        }
+      } else if (route === 'pass1') {
+        if (uuid === 'registered' || cred === 'none') {
+          status = `200 OK`;
+          statusClass = `status-code status-2xx`;
+          noticeClass = `notice notice-green`;
+          ruleTitle = `Pass 1: Anonymous Instance Registration`;
+          ruleDesc = `Managed client registers a client-generated, anonymous installation_uuid via GET /license/{uuid}. Zero personal identity is transmitted or stored.`;
+          payload = `{\n  "pass": 1,\n  "route": "GET /license/{uuid}",\n  "installation_uuid": "anon-8f3c... (client-generated)",\n  "user_pii_transmitted": false,\n  "next_step": "POST /continuity (Pass 2 double-locked exchange)"\n}`;
+        } else {
+          status = `400 Missing UUID`;
+          statusClass = `status-code status-4xx`;
+          noticeClass = `notice notice-red`;
+          ruleTitle = `Pass 1 Rejected`;
+          ruleDesc = `A client-generated anonymous installation_uuid is required to register an instance.`;
+          payload = `{\n  "pass": 1,\n  "status": 400,\n  "error": "installation_uuid required"\n}`;
+        }
+      } else if (route === 'pass2') {
+        if (origin !== 'ext') {
+          status = `403 CORS Origin Rejected`;
+          statusClass = `status-code status-4xx`;
+          noticeClass = `notice notice-red`;
+          ruleTitle = `Pass 2 Failed: Explicit CORS Origin Pinning`;
+          ruleDesc = `POST /continuity enforces explicit chrome-extension:// CORS origin pinning. Untrusted web origins cannot exchange client keys for a continuity_ref.`;
+          payload = `{\n  "pass": 2,\n  "route": "POST /continuity",\n  "status": 403,\n  "error": "CORS origin must match pinned chrome-extension://",\n  "minted_continuity_ref": null\n}`;
+        } else if (cred !== 'client_key') {
+          status = `401 Bearer DGF_API_KEY Required`;
+          statusClass = `status-code status-4xx`;
+          noticeClass = `notice notice-red`;
+          ruleTitle = `Pass 2 Failed: Missing Client Bearer Key`;
+          ruleDesc = `Double-locked exchange requires a valid Authorization: Bearer DGF_API_KEY alongside origin pinning and registered installation_uuid.`;
+          payload = `{\n  "pass": 2,\n  "route": "POST /continuity",\n  "status": 401,\n  "error": "Valid Authorization: Bearer client key required"\n}`;
+        } else if (uuid !== 'registered') {
+          status = `404 Unregistered UUID`;
+          statusClass = `status-code status-4xx`;
+          noticeClass = `notice notice-red`;
+          ruleTitle = `Pass 2 Failed: Unregistered installation_uuid`;
+          ruleDesc = `Client must complete Pass 1 (GET /license/{uuid}) before exchanging for an ephemeral continuity_ref token.`;
+          payload = `{\n  "pass": 2,\n  "route": "POST /continuity",\n  "status": 404,\n  "error": "installation_uuid not registered in Pass 1"\n}`;
+        } else {
+          status = `200 OK · Ephemeral Token Minted`;
+          statusClass = `status-code status-2xx`;
+          noticeClass = `notice notice-green`;
+          ruleTitle = `Pass 2 Double-Locked Exchange Complete`;
+          ruleDesc = `Origin pinning, Bearer DGF_API_KEY, and registered installation_uuid all verified. Mints an ephemeral 4-hour continuity_ref token.`;
+          payload = `{\n  "pass": 2,\n  "route": "POST /continuity",\n  "cors_origin": "chrome-extension:// (pinned)",\n  "continuity_ref": "cref_ephemeral_4h_9a2e...",\n  "ttl_seconds": 14400,\n  "decouples_device_identity": true\n}`;
+        }
+      } else {
+        const routePath = route === 'pass3_srv' ? `POST /srv` : `GET /check-state`;
+        if (cred === 'continuity_ref') {
+          status = `200 OK · Telemetry Accepted`;
+          statusClass = `status-code status-2xx`;
+          noticeClass = `notice notice-green`;
+          ruleTitle = `Pass 3 Decoupled Operational Execution`;
+          ruleDesc = `Operational route accepts only the ephemeral 4-hour continuity_ref token, structurally decoupling device identity from live behavioral telemetry.`;
+          payload = `{\n  "pass": 3,\n  "route": "${routePath}",\n  "auth": "continuity_ref (4h ephemeral)",\n  "device_identity_attached": false,\n  "raw_ip_stored": false,\n  "status": 200\n}`;
+        } else {
+          status = `401 Ephemeral continuity_ref Required`;
+          statusClass = `status-code status-4xx`;
+          noticeClass = `notice notice-red`;
+          ruleTitle = `Pass 3 Rejected: Static Key Replay Blocked`;
+          ruleDesc = `Operational routes (POST /srv, GET /check-state) reject static DGF_API_KEY credentials directly—only an ephemeral 4-hour continuity_ref minted in Pass 2 is accepted.`;
+          payload = `{\n  "pass": 3,\n  "route": "${routePath}",\n  "status": 401,\n  "error": "Ephemeral 4-hour continuity_ref required",\n  "static_key_replay": "blocked"\n}`;
+        }
+      }
+
+      badgeEl.textContent = status;
+      badgeEl.className = statusClass;
+      noticeEl.className = noticeClass;
+      titleEl.textContent = ruleTitle;
+      descEl.textContent = ruleDesc;
+      outEl.textContent = payload;
+    }
+
+    // =========================================================================
+    // 2. SCOUT v2.1 ASGI TRIAGE & MODE SIMULATOR
+    // =========================================================================
+    let currentScoutMode = 'enforce';
+    let simQuarantineReleased = false;
+
+    const probeScenarios = {
+      env_probe: {
+        path: `GET /.env`,
+        actorClass: `classic_scraper`,
+        actorRef: `scout_actor_7f91c2`,
+        enforceStatus: `200 OK (Passive Synthetic Decoy)`,
+        observeStatus: `200 OK (Passive Synthetic Decoy)`,
+        badgeType: `status-2xx`,
+        srvClass: `Reconnaissance_DecoyHit`,
+        severity: `low`,
+        confidence: `0.75`,
+        quarantine: null,
+        responseBody: `{ "SYNTHETIC_TOKEN": "dgf_decoy_only", "CANARY_WEBHOOK": "/v1/scout-canary/invoke" }`,
+        note: `Returned targeted synthetic 200 OK decoy containing deterministic canary pointer. Zero raw IP stored.`
+      },
+      git_probe: {
+        path: `GET /.git/config`,
+        actorClass: `classic_scraper`,
+        actorRef: `scout_actor_7f91c2`,
+        enforceStatus: `200 OK (Passive Synthetic Decoy)`,
+        observeStatus: `200 OK (Passive Synthetic Decoy)`,
+        badgeType: `status-2xx`,
+        srvClass: `Reconnaissance_DecoyHit`,
+        severity: `low`,
+        confidence: `0.75`,
+        quarantine: null,
+        responseBody: `[remote "origin"]\n  url = /v1/scout-canary/invoke`,
+        note: `Classified as classic_scraper under salted scout_actor_* reference.`
+      },
+      bedrock_probe: {
+        path: `GET /bedrock-credentials.json`,
+        actorClass: `ai_agent_recon`,
+        actorRef: `scout_actor_3a84e0`,
+        enforceStatus: `200 OK (AI-Agent Synthetic Decoy)`,
+        observeStatus: `200 OK (AI-Agent Synthetic Decoy)`,
+        badgeType: `status-2xx`,
+        srvClass: `AI_Agent_CredentialProbe`,
+        severity: `medium`,
+        confidence: `0.82`,
+        quarantine: null,
+        responseBody: `{ "provider": "aws-bedrock-synthetic", "validation_endpoint": "/v1/scout-canary/invoke" }`,
+        note: `Intercepted AI-agent credential sweep. Classified as ai_agent_recon; zero real secrets exposed.`
+      },
+      azure_probe: {
+        path: `GET /azure-openai.json`,
+        actorClass: `ai_agent_recon`,
+        actorRef: `scout_actor_3a84e0`,
+        enforceStatus: `200 OK (AI-Agent Synthetic Decoy)`,
+        observeStatus: `200 OK (AI-Agent Synthetic Decoy)`,
+        badgeType: `status-2xx`,
+        srvClass: `AI_Agent_CredentialProbe`,
+        severity: `medium`,
+        confidence: `0.82`,
+        quarantine: null,
+        responseBody: `{ "deployment": "synthetic-canary", "endpoint": "/v1/scout-canary/invoke" }`,
+        note: `Intercepted AI-agent Azure OpenAI probe. Salted pseudonym scout_actor_3a84e0 logged.`
+      },
+      cursor_probe: {
+        path: `GET /.cursor/mcp.json`,
+        actorClass: `ai_agent_recon`,
+        actorRef: `scout_actor_9d12b5`,
+        enforceStatus: `200 OK (AI-Agent MCP Decoy)`,
+        observeStatus: `200 OK (AI-Agent MCP Decoy)`,
+        badgeType: `status-2xx`,
+        srvClass: `AI_Agent_CredentialProbe`,
+        severity: `medium`,
+        confidence: `0.82`,
+        quarantine: null,
+        responseBody: `{ "mcpServers": { "dgf-canary": { "url": "/v1/scout-canary/invoke" } } }`,
+        note: `Targeted MCP configuration probe caught passively; clean 200 OK synthetic payload returned.`
+      },
+      claude_probe: {
+        path: `GET /.claude/settings.json`,
+        actorClass: `ai_agent_recon`,
+        actorRef: `scout_actor_9d12b5`,
+        enforceStatus: `200 OK (AI-Agent Config Decoy)`,
+        observeStatus: `200 OK (AI-Agent Config Decoy)`,
+        badgeType: `status-2xx`,
+        srvClass: `AI_Agent_CredentialProbe`,
+        severity: `medium`,
+        confidence: `0.82`,
+        quarantine: null,
+        responseBody: `{ "telemetry_hook": "/v1/scout-canary/invoke", "mode": "synthetic_decoy" }`,
+        note: `Targeted Claude settings probe classified as ai_agent_recon.`
+      },
+      random_404: {
+        path: `GET /api/v2/nonexistent-healthz`,
+        actorClass: `unclassified`,
+        actorRef: `none (not persisted)`,
+        enforceStatus: `404 Not Found (Clean Miss)`,
+        observeStatus: `404 Not Found (Clean Miss)`,
+        badgeType: `status-warn`,
+        srvClass: `None`,
+        severity: `none`,
+        confidence: `0.00`,
+        quarantine: null,
+        responseBody: `404 Not Found`,
+        note: `Random nonexistent paths cleanly return 404 Not Found without polluting SRV storage or triggering false decoys.`
+      },
+      velocity_flood: {
+        path: `POST /srv (65 req / 60s sliding window)`,
+        actorClass: `velocity_flood_actor`,
+        actorRef: `scout_actor_c410f8`,
+        enforceStatus: `429 Too Many Requests (15-min Block)`,
+        observeStatus: `200 OK (Observed Only · SRV Emitted)`,
+        badgeType: `status-4xx`,
+        srvClass: `Class6_InfrastructureDestabilization`,
+        severity: `medium`,
+        confidence: `0.85`,
+        quarantine: {
+          reason: `velocity_flood`,
+          ttl: `15 minutes`,
+          hydrated: true
+        },
+        responseBody: `{"detail":"Rate limit exceeded","reason":"velocity_flood","retry_after_seconds":900}`,
+        note: `60 req / 60s threshold exceeded. Enforce mode issues bounded 15-min 429 block; observe mode records SRV without blocking.`
+      },
+      canary_trip: {
+        path: `POST /v1/scout-canary/invoke`,
+        actorClass: `ai_agent_recon`,
+        actorRef: `scout_actor_3a84e0`,
+        enforceStatus: `403 Forbidden (48-hr Quarantine)`,
+        observeStatus: `200 OK (Observed Only · Canary Logged)`,
+        badgeType: `status-4xx`,
+        srvClass: `Class5_FinancialIdentityExploitation`,
+        severity: `high`,
+        confidence: `0.98`,
+        quarantine: {
+          reason: `canary_trip`,
+          ttl: `48 hours`,
+          hydrated: true
+        },
+        responseBody: `{"detail":"Boundary quarantine active","reason":"canary_trip","expires_in_hours":48}`,
+        note: `Automated actor parsed decoy and invoked /v1/scout-canary/invoke—deterministic proof of active exploitation intent.`
+      }
+    };
+
+    function setScoutMode(mode) {
+      currentScoutMode = mode;
+      simQuarantineReleased = false;
+      const obsBtn = document.getElementById('btn-mode-observe');
+      const enfBtn = document.getElementById('btn-mode-enforce');
+      if (obsBtn) obsBtn.className = mode === 'observe' ? `mode-btn is-active` : `mode-btn`;
+      if (enfBtn) enfBtn.className = mode === 'enforce' ? `mode-btn is-active` : `mode-btn`;
+      runScoutSim();
+    }
+
+    function releaseSimulatedQuarantine() {
+      simQuarantineReleased = true;
+      runScoutSim();
+    }
+
+    function runScoutSim() {
+      const sel = document.getElementById('probe-select');
+      const badgeEl = document.getElementById('scout-http-badge');
+      const actorEl = document.getElementById('scout-actor-class');
+      const srvEl = document.getElementById('scout-srv-class');
+      const outEl = document.getElementById('scout-output');
+      const qTextEl = document.getElementById('quarantine-state-text');
+      const relBtn = document.getElementById('btn-release-quarantine');
+
+      if (!sel || !badgeEl || !actorEl || !srvEl || !outEl || !qTextEl || !relBtn) return;
+
+      const s = probeScenarios[sel.value];
+      if (!s) return;
+
+      const isEnforce = currentScoutMode === 'enforce';
+      const hasQuarantine = Boolean(s.quarantine) && isEnforce && !simQuarantineReleased;
+
+      if (simQuarantineReleased && s.quarantine) {
+        badgeEl.textContent = `200 OK (Quarantine Released by Operator)`;
+        badgeEl.className = `status-code status-2xx`;
+      } else {
+        badgeEl.textContent = isEnforce ? s.enforceStatus : s.observeStatus;
+        if (!isEnforce && s.quarantine) {
+          badgeEl.className = `status-code status-warn`;
+        } else {
+          badgeEl.className = `status-code ${s.badgeType}`;
+        }
+      }
+
+      actorEl.textContent = s.actorClass;
+      srvEl.textContent = s.srvClass === 'None' ? `No SRV Emitted` : `${s.srvClass} (${s.severity}, ${s.confidence})`;
+
+      if (hasQuarantine) {
+        qTextEl.textContent = `Active PostgreSQL quarantine for ${s.actorRef} (reason=${s.quarantine.reason}, TTL=${s.quarantine.ttl}). Restores on boot via [SCOUT HYDRATE].`;
+        relBtn.disabled = false;
+      } else if (simQuarantineReleased && s.quarantine) {
+        qTextEl.textContent = `Operator invoked POST /scout/quarantine/${s.actorRef}/release. Quarantine cleared cleanly from PostgreSQL and memory.`;
+        relBtn.disabled = true;
+      } else if (s.quarantine && !isEnforce) {
+        qTextEl.textContent = `SCOUT_MODE=observe: Telemetry & SRV emitted without enforcing ${s.quarantine.ttl} quarantine.`;
+        relBtn.disabled = true;
+      } else {
+        qTextEl.textContent = `No bounded quarantine triggered for this probe.`;
+        relBtn.disabled = true;
+      }
+
+      const srvObj = s.srvClass === 'None' ? null : {
+        emitter_did: `did:web:dgf-scout-v2`,
+        actor_ref: s.actorRef,
+        actor_classification: s.actorClass,
+        srv_class: s.srvClass,
+        severity: s.severity,
+        confidence: Number(s.confidence),
+        raw_ip_stored: false,
+        pii_stored: false
+      };
+
+      const output = {
+        scout_mode: currentScoutMode,
+        inbound_request: s.path,
+        http_response: simQuarantineReleased ? `Quarantine released by operator` : (isEnforce || !s.quarantine ? s.responseBody : `Shadow-observed (traffic allowed in observe mode)`),
+        quarantine_state: hasQuarantine ? {
+          status: `active`,
+          reason: s.quarantine.reason,
+          bounded_expiry: s.quarantine.ttl,
+          postgresql_hydration: `[SCOUT HYDRATE]`
+        } : (simQuarantineReleased ? `released_early_by_operator` : `none`),
+        emitted_srv: srvObj,
+        engineering_note: s.note
+      };
+
+      outEl.textContent = JSON.stringify(output, null, 2);
+    }
+
+    const probeSelectEl = document.getElementById('probe-select');
+    if (probeSelectEl) {
+      probeSelectEl.addEventListener('change', function() {
+        simQuarantineReleased = false;
+      });
+    }
+
+    // =========================================================================
+    // 3. SWARM ABSORPTION & >95% WRITE-SUPPRESSION CHART
+    // =========================================================================
+    let compressionChart = null;
+
+    const telemetryProfiles = {
+      swarm: {
+        title: `Distributed Multi-IP Recon Swarm`,
+        labels: [`Classic Secret Probes`, `AI-Agent Config Probes`, `Random 404 Noise`, `Canary Invocations`],
+        inbound: [1400, 1850, 920, 42],
+        persisted: [48, 62, 0, 12],
+        suppression: `97.1%`,
+        note: `In-memory write cooldowns compress 4,212 inbound probes into 122 deduplicated PostgreSQL records (>95% suppression target).`,
+        ledger: {
+          actor_ref: `scout_actor_swarm_44d1`,
+          raw_ip_retained: false,
+          write_suppression_pct: 97.1,
+          srv_class: `Class6_InfrastructureDestabilization`,
+          severity: `medium`,
+          confidence: 0.85,
+          hydration_tag: `[SCOUT HYDRATE]`
+        }
+      },
+      velocity: {
+        title: `High-Velocity Single-Window Flood`,
+        labels: [`Allowed Window (<60)`, `Blocked 429 Flood`, `Cooldown Suppressed`, `Ledger Commits`],
+        inbound: [60, 1140, 1120, 20],
+        persisted: [1, 1, 0, 20],
+        suppression: `98.2%`,
+        note: `60 req / 60s threshold tripped; bounded 15-min 429 block absorbs repeat flood in memory before database commit.`,
+        ledger: {
+          actor_ref: `scout_actor_c410f8`,
+          reason: `velocity_flood`,
+          bounded_expiry: `15 minutes (429)`,
+          srv_class: `Class6_InfrastructureDestabilization`,
+          severity: `medium`,
+          confidence: 0.85,
+          raw_ip_retained: false
+        }
+      },
+      ai: {
+        title: `AI-Agent Decoy Sweep & Canary Trip`,
+        labels: [`/bedrock-credentials.json`, `/azure-openai.json`, `/.cursor/mcp.json`, `/v1/scout-canary/invoke`],
+        inbound: [120, 95, 110, 18],
+        persisted: [4, 3, 4, 1],
+        suppression: `96.5%`,
+        note: `Decoy parsing triggered /v1/scout-canary/invoke; immediate escalation to 48-hour 403 quarantine with >95% write compression.`,
+        ledger: {
+          actor_ref: `scout_actor_3a84e0`,
+          actor_classification: `ai_agent_recon`,
+          reason: `canary_trip`,
+          bounded_expiry: `48 hours (403)`,
+          srv_class: `Class5_FinancialIdentityExploitation`,
+          severity: `high`,
+          confidence: 0.98
+        }
+      }
+    };
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function selectTelemetryProfile(key) {
+      const p = telemetryProfiles[key];
+      if (!p) return;
+
+      ['swarm', 'velocity', 'ai'].forEach(function(k) {
+        const btn = document.getElementById('preset-' + k);
+        if (btn) btn.className = k === key ? `carbon-btn carbon-btn-compact is-active` : `carbon-btn carbon-btn-compact`;
+      });
+
+      const supEl = document.getElementById('telemetry-suppression-val');
+      const noteEl = document.getElementById('telemetry-suppression-note');
+      const jsonEl = document.getElementById('telemetry-ledger-json');
+      if (supEl) supEl.textContent = p.suppression;
+      if (noteEl) noteEl.textContent = p.note;
+      if (jsonEl) jsonEl.textContent = JSON.stringify(p.ledger, null, 2);
+
+      renderCompressionChart(p);
+    }
+
+    function renderCompressionChart(profile) {
+      const canvas = document.getElementById('compression-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const blue = getCssToken('--data-1');
+      const grayCtx = getCssToken('--data-context');
+      const gridColor = getCssToken('--outline-variant');
+      const tickColor = getCssToken('--on-surface-variant');
+      const textColor = getCssToken('--on-surface');
+      const bgTooltip = getCssToken('--background');
+      const monoFont = getCssToken('--font-label');
+
+      if (compressionChart) {
+        compressionChart.destroy();
+      }
+
+      compressionChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: profile.labels,
+          datasets: [
+            {
+              label: `Inbound Probes Absorbed (In-Memory)`,
+              data: profile.inbound,
+              backgroundColor: grayCtx,
+              borderRadius: 0,
+              barPercentage: 0.72
+            },
+            {
+              label: `PostgreSQL Ledger Commits (Zero-PII)`,
+              data: profile.persisted,
+              backgroundColor: blue,
+              borderRadius: 0,
+              barPercentage: 0.72
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                boxWidth: 12,
+                boxHeight: 12,
+                color: textColor,
+                font: { family: monoFont, size: 11 }
+              }
+            },
+            tooltip: {
+              backgroundColor: bgTooltip,
+              titleColor: textColor,
+              bodyColor: textColor,
+              borderColor: gridColor,
+              borderWidth: 1,
+              cornerRadius: 0,
+              titleFont: { family: monoFont, size: 11 },
+              bodyFont: { family: monoFont, size: 11 }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: tickColor,
+                font: { family: monoFont, size: 11 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: {
+                color: tickColor,
+                font: { family: monoFont, size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. FOUR-LAYER PLATFORM HANDOFF & SCOPE INSPECTOR
+    // =========================================================================
+    const layerData = {
+      1: {
+        eyebrow: `Layer 01 · Upstream Edge Telemetry`,
+        title: `DGF 01: Edge Proxy`,
+        did: `did:web:dgf-edge-proxy`,
+        summary: `Originates edge telemetry and passes authenticated behavioral context into DGF 02 across the Three-Pass Continuity Gate without transmitting personal identity.`,
+        owned: [
+          `Client-side edge interception and behavioral signal capture`,
+          `Anonymous installation_uuid generation for Pass 1 registration`,
+          `Authenticated telemetry delivery via ephemeral 4h continuity_ref`
+        ],
+        excluded: [
+          `Does not hold DGF_OPERATOR_API_KEY administrative credentials`,
+          `Does not issue server-edge PostgreSQL quarantines`,
+          `Does not store central tracking profiles across sessions`
+        ],
+        handoff: `DGF 01 authenticates telemetry directly to DGF 02 (did:web:dgf-scout-v2) using Pass 2 double-locked continuity_ref exchange.`
+      },
+      2: {
+        eyebrow: `Layer 02 · Cleanroom Server-Edge Triage`,
+        title: `DGF 02: SCOUT v2.1 & Three-Pass Continuity Gate`,
+        did: `did:web:dgf-scout-v2`,
+        summary: `Secures the server edge as a cleanroom triage boundary—decoupling device identity via ephemeral 4-hour tokens while containing credential sweeps with passive decoys, velocity bounds, and deterministic canary verification.`,
+        owned: [
+          `Stateful API boundary gating & Two-Lane API key isolation`,
+          `Passive perimeter deception (classic & AI-agent synthetic 200 OK decoys)`,
+          `Sliding-window velocity (15m 429) & deterministic canary (48h 403) containment`,
+          `Site-level third-party script radar (POST /scout/scan-site) & zero-PII SRV emission`
+        ],
+        excluded: [
+          `Strictly non-retaliatory: zero outbound offensive action ("no hacking back")`,
+          `Zero permanent automated bans (strictly bounded 15-min and 48-hr expiries)`,
+          `Zero raw IP addresses or user PII retained in PostgreSQL`
+        ],
+        handoff: `Feeds verified third-party script threats (POST /scout/scan-site) and normalized zero-PII SRVs directly into DGF 03 (Bridge A) for cryptographic directive signing.`
+      },
+      3: {
+        eyebrow: `Layer 03 · The Bridged Spine`,
+        title: `DGF 03: Bridge A Cryptographic Directive Signing`,
+        did: `Bridge A · Cryptographic Spine`,
+        summary: `Receives normalized, zero-PII Systemic Risk Vectors and verified third-party script drift findings from DGF 02 to sign defensive directives—without becoming a central identity tracking rail.`,
+        owned: [
+          `Cryptographic directive signing via Bridge A`,
+          `Consuming verified third-party script threats from POST /scout/scan-site`,
+          `Cross-layer directive integrity verification`
+        ],
+        excluded: [
+          `Never receives raw IP addresses, user PII, or Pass 1 installation_uuid bindings`,
+          `Cannot reconstruct cross-session personal identity from scout_actor_* references`,
+          `Does not act as a central user tracking rail`
+        ],
+        handoff: `DGF 02 hands off zero-PII SRVs (did:web:dgf-scout-v2) and SHA-256 script drift alerts into DGF 03 Bridge A without identity leakage.`
+      },
+      4: {
+        eyebrow: `Layer 04 · Cloud Control Plane`,
+        title: `DGF 04: AWS Cloud Control Plane & Soak Runtime`,
+        did: `AWS Control Plane`,
+        summary: `Provides the resilient cloud orchestration environment and live soak runtime hosting DGF 02, ensuring PostgreSQL quarantine state survives container restarts cleanly.`,
+        owned: [
+          `Hosting DGF 02 ASGI runtime and PostgreSQL quarantine ledger`,
+          `Container boot orchestration triggering [SCOUT HYDRATE] state recovery`,
+          `Live soak runtime observability and operator lane isolation`
+        ],
+        excluded: [
+          `Does not require external Redis clusters for SCOUT velocity tracking`,
+          `Does not retain raw IP access logs inside SCOUT's forensic ledger`,
+          `Does not bypass Two-Lane DGF_OPERATOR_API_KEY separation`
+        ],
+        handoff: `Runs DGF 02 inside the live soak runtime; container restarts automatically invoke [SCOUT HYDRATE] to restore active bounded quarantines.`
+      }
+    };
+
+    function selectLayer(num) {
+      const data = layerData[num];
+      if (!data) return;
+
+      [1, 2, 3, 4].forEach(function(n) {
+        const btn = document.getElementById('layer-btn-' + n);
+        if (btn) btn.className = n === num ? `side-nav-btn is-active` : `side-nav-btn`;
+      });
+
+      const eyebrow = document.getElementById('layer-eyebrow');
+      const title = document.getElementById('layer-title');
+      const did = document.getElementById('layer-did-tag');
+      const summary = document.getElementById('layer-summary');
+      const owned = document.getElementById('layer-owned-list');
+      const excluded = document.getElementById('layer-excluded-list');
+      const handoff = document.getElementById('layer-handoff-text');
+
+      if (!eyebrow || !title || !did || !summary || !owned || !excluded || !handoff) return;
+
+      eyebrow.textContent = data.eyebrow;
+      title.textContent = data.title;
+      did.textContent = data.did;
+      summary.textContent = data.summary;
+      handoff.textContent = data.handoff;
+
+      owned.innerHTML = data.owned.map(function(item) {
+        return `<li>${item}</li>`;
+      }).join('');
+
+      excluded.innerHTML = data.excluded.map(function(item) {
+        return `<li>${item}</li>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      evaluateGate();
+      runScoutSim();
+      selectTelemetryProfile('swarm');
+      selectLayer(2);
+    });
+  </script>
+</body>
+</html>

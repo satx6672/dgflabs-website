@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Governance Framework (DGF) Unified Platform Architecture Overview — first-principles data physics, outward cleanroom geometry, and the four integrated enterprise layers (DGF 01–04).">
+  <title>Unified Platform Architecture — DGF Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Carbon style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --state-bar-ok: 3px solid var(--tertiary);
+      --state-bar-err: 3px solid var(--error);
+      --state-bar-warn: 3px solid var(--warning);
+      --state-bar-info: 3px solid var(--primary);
+
+      /* 3. Shared tokens */
+      --positive: #198038;
+      --warning: #8a5d00;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --positive-container: #defbe6;
+      --focus: #0f62fe;
+
+      --display-size: clamp(2.375rem, 1.4rem + 3.4vw, 4.125rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.06rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers — overflow-x: clip preserves sticky descendants */
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Shared dgflabs.com Global Navigation Bar */
+    .dgf-global-nav {
+      background: #161616;
+      color: #f4f4f4;
+      border-bottom: 1px solid #393939;
+    }
+    .dgf-global-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+    }
+    .dgf-global-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      padding: 10px 0;
+    }
+    .dgf-global-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #0f172a;
+      border: 1px solid #393939;
+    }
+    .dgf-global-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+    .dgf-global-links a {
+      color: #c6c6c6;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dgf-global-links a:hover {
+      color: #ffffff;
+      background: #262626;
+    }
+    .dgf-global-links a.is-current {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      background: var(--surface-container);
+      padding: 0.1em 0.35em;
+      color: var(--on-surface);
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.16;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .section-title strong { font-weight: 600; }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+    }
+    .measure { max-width: 65ch; }
+    p { margin: 0 0 var(--space-md) 0; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Local Page Section Bar */
+    .masthead {
+      border-bottom: var(--rule);
+      background: var(--background);
+    }
+    .masthead-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      padding-left: var(--space-sm);
+      border-left: var(--indicator);
+    }
+    .patent-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 400;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero h1 {
+      font-size: var(--display-size);
+      margin-top: var(--space-sm);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-lg);
+      max-width: 60ch;
+    }
+    .hero-meta-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--indicator);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--rule);
+      font-size: 0.875rem;
+    }
+    .meta-row:first-of-type { border-top: 0; padding-top: 0; }
+    .meta-row .label { flex-shrink: 0; }
+    .meta-val {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    /* KPI / Invariant Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Section Framing */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Two-column asymmetrical grids */
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Flat gray layers (Carbon Treatment 1) */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    /* Carbon Tabs & Buttons */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: left;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-toggle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-bottom: 2px solid transparent;
+    }
+    .btn-toggle:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-toggle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Hairline Lists & Callouts */
+    .rule-list {
+      display: grid;
+      gap: 0;
+    }
+    .rule-list-item {
+      padding: var(--space-md) 0;
+      border-top: var(--rule);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .rule-list-item:first-child { border-top: 0; padding-top: 0; }
+    .callout-strip {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--state-bar-info);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-strip.is-positive { border-left: var(--state-bar-ok); }
+    .callout-strip.is-error { border-left: var(--state-bar-err); }
+    .callout-strip.is-warning { border-left: var(--state-bar-warn); }
+
+    /* Physics Inspector */
+    .physics-panel {
+      container-type: inline-size;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .physics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    @container (max-width: 440px) {
+      .physics-grid { grid-template-columns: 1fr; }
+    }
+    .physics-cell {
+      background: var(--background);
+      padding: var(--space-md);
+      border-top: var(--rule);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Geometry Comparator */
+    .geometry-box {
+      margin-top: var(--space-xl);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .geometry-svg-wrap {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      min-height: 280px;
+      display: grid;
+      align-items: center;
+    }
+    .geometry-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling Architecture ══ */
+    .scrolly-section {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule);
+    }
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 26vh;
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .step {
+      min-height: 68vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-left: 2px solid var(--outline-variant);
+      opacity: 0.45;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-left: var(--indicator);
+    }
+    .step-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .step-bullets {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .step-bullets strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Sticky Diagram Frame */
+    .diagram-frame {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      width: 100%;
+    }
+    .diagram-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .beat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .beat-btn {
+      appearance: none;
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--rule);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .beat-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .beat-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .svg-stage {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm);
+      min-height: 360px;
+      display: grid;
+      align-items: center;
+    }
+    .diagram-readout {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-left: var(--indicator);
+    }
+    .readout-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .readout-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* SVG Architectural Schematic styling via CSS tokens */
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-zone {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-zone.is-highlighted {
+      fill: var(--background);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .svg-zone.is-dimmed { opacity: 0.42; }
+    .svg-subbox {
+      fill: var(--surface-container-high);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      transition: opacity var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-subbox.is-highlighted {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+    }
+    .svg-pipe {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-pipe.is-active {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .svg-pipe.is-dashed {
+      stroke-dasharray: 5 4;
+    }
+    .svg-pipe.is-ok {
+      stroke: var(--positive);
+      stroke-width: 2.5;
+    }
+    .svg-pipe.is-err {
+      stroke: var(--error);
+      stroke-width: 2.5;
+    }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .svg-title {
+      font-family: var(--font-headline);
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-mono {
+      font-family: var(--font-label);
+      font-size: 9px;
+      fill: var(--on-surface);
+    }
+    .svg-badge-bg { fill: var(--primary); }
+    .svg-badge-text {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: var(--on-primary);
+    }
+    .svg-err-bg { fill: var(--error); }
+    .svg-ok-bg { fill: var(--positive); }
+
+    /* Closed-Loop Simulator */
+    .sim-trace-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .sim-stage-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      border-top: 2px solid var(--outline-variant);
+    }
+    .sim-stage-card.is-triggered {
+      border-top: var(--indicator);
+    }
+    .sim-stage-card.is-blocked {
+      border-top: 2px solid var(--error);
+    }
+    .sim-stage-card.is-verified {
+      border-top: 2px solid var(--positive);
+    }
+    .sim-status-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: fit-content;
+    }
+    .tag-blue { background: var(--primary-container); color: var(--on-primary-container); }
+    .tag-ok { background: var(--positive-container); color: var(--positive); }
+    .tag-err { background: var(--error-container); color: var(--error); }
+    .tag-warn { background: var(--warning-container); color: var(--warning); }
+
+    .sim-telemetry-bar {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--state-bar-ok);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Layer Matrix Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    .carbon-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: 0.85rem var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .carbon-table tbody tr {
+      border-top: var(--rule);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .carbon-table tbody tr.is-selected {
+      background: var(--primary-container);
+    }
+    .carbon-table td {
+      padding: 0.85rem var(--space-md);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .carbon-table td.mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      min-width: 165px;
+    }
+    .layer-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .layer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* DGF 04 AWS CDK 4-Stack Explorer */
+    .cdk-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stack-nav {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stack-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      border-left: 2px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stack-btn:hover { background: var(--surface-container-high); }
+    .stack-btn.is-active {
+      background: var(--surface-container-high);
+      border-left: var(--indicator);
+    }
+    .stack-btn-title {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .stack-detail {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .stack-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    @container (max-width: 500px) {
+      .stack-spec-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Shared Enterprise Footer */
+    .dgf-footer {
+      border-top: var(--rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .dgf-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .dgf-footer-links a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dgf-footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split-7-5,
+      .split-5-7,
+      .cdk-layout {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid,
+      .geometry-metrics,
+      .sim-trace-grid,
+      .sim-telemetry-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: relative;
+        height: auto;
+        top: auto;
+      }
+      .steps {
+        padding: var(--space-lg) 0;
+      }
+      .step {
+        min-height: auto;
+      }
+      .step-card {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap, .dgf-global-nav-inner { padding-left: var(--space-md); padding-right: var(--space-md); }
+      .kpi-grid,
+      .geometry-metrics,
+      .sim-trace-grid,
+      .sim-telemetry-bar,
+      .diagram-readout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared dgflabs.com Global Navigation -->
+  <nav class="dgf-global-nav" aria-label="DGF Labs Primary Navigation">
+    <div class="dgf-global-nav-inner">
+      <a href="index.html" class="dgf-global-brand">
+        <span class="dgf-global-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" fill="#10b981"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="2" y="9" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="9" y="9" width="5" height="5" rx="1" fill="#f8fafc"/>
+          </svg>
+        </span>
+        DGF Labs
+      </a>
+      <div class="dgf-global-links">
+        <a href="index.html">Home</a>
+        <a href="platform.html" class="is-current" aria-current="page">Unified Platform</a>
+        <a href="dgf-01-browser-edge.html">DGF 01</a>
+        <a href="dgf-02-scout-continuity.html">DGF 02</a>
+        <a href="dgf-03-bridged-spine.html">DGF 03</a>
+        <a href="dgf-04-cloud-control-plane.html">DGF 04</a>
+        <a href="telemetry.html">Telemetry &amp; Proof</a>
+        <a href="briefing.html">Briefing</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Local Page Section Bar -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand-mark">
+        <span class="brand-code">DGF // Unified Platform Architecture</span>
+        <span class="patent-tag">U.S. Patent Pending</span>
+      </div>
+      <nav class="top-nav" aria-label="Architecture Sections">
+        <a class="nav-anchor" href="#thesis">01 Data Physics</a>
+        <a class="nav-anchor" href="#geometry">02 Outward Geometry</a>
+        <a class="nav-anchor" href="#architecture-walkthrough">03 Four-Layer Spine</a>
+        <a class="nav-anchor" href="#closed-loop">04 Containment Sim</a>
+        <a class="nav-anchor" href="#layer-matrix">05 Scope Matrix</a>
+        <a class="nav-anchor" href="#cloud-control-plane">06 AWS CDK Plane</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Opening Thesis & Platform Invariants -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div>
+          <span class="label">Architectural Anchor · dgflabs.com · For CISOs &amp; Principal Architects</span>
+          <h1 class="headline" id="hero-heading">
+            Cybersecurity reduces to data physics. <strong>DGF governs dynamic data in motion at the browser edge.</strong>
+          </h1>
+          <p class="hero-lede">
+            Legacy security rolls traffic inspection, policy, and user context inward into centralized proxies—concentrating breach liability while trusting transport channels on pedigree alone. The Digital Governance Framework (DGF) reverses that geometry: lean zero-PII governance at the center, mathematical verification in transit, and machine-speed containment at the standard enterprise Chromium edge.
+          </p>
+        </div>
+
+        <aside class="hero-meta-panel" aria-label="Platform Architectural Summary">
+          <span class="label">Platform Specification</span>
+          <div class="meta-row">
+            <span class="label">Architecture</span>
+            <span class="meta-val">4-Layer Unified Spine</span>
+          </div>
+          <div class="meta-row">
+            <span class="label">Browser Target</span>
+            <span class="meta-val">Standard Chrome MV3 (MDM)</span>
+          </div>
+          <div class="meta-row">
+            <span class="label">Signing Suite</span>
+            <span class="meta-val">ES384 (CNSA 1.0) + Ed25519</span>
+          </div>
+          <div class="meta-row">
+            <span class="label">PQC Readiness</span>
+            <span class="meta-val">ML-DSA (FIPS 204) / PQ TLS</span>
+          </div>
+          <div class="meta-row">
+            <span class="label">Data Custody</span>
+            <span class="meta-val">Zero PII · Zero Raw IPs</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="kpi-grid" role="region" aria-label="Core Architectural Invariants">
+        <div class="kpi-tile is-primary">
+          <span class="label">DGF 01 · Enforcement</span>
+          <div class="kpi-value">0 Bytes</div>
+          <div class="kpi-caption">Unauthorized third-party requests dropped natively by Chromium C++ <span class="mono-inline">declarativeNetRequest</span> before payload download.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">DGF 03 · Coupling</span>
+          <div class="kpi-value">0 Polling</div>
+          <div class="kpi-caption">Browser edge never polls DGF cloud; OS MDM delivers signed directives over an untrusted pipe verified via Web Crypto.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">DGF 02 / 03 · Containment</span>
+          <div class="kpi-value">48 Hours</div>
+          <div class="kpi-caption">Hard ceiling for provisional Band <span class="mono-inline">2000–2999</span> rules and canary quarantines, enforced locally even offline.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">DGF 04 · Custody Posture</span>
+          <div class="kpi-value">0 PII</div>
+          <div class="kpi-caption">Central PostgreSQL 16 ledger stores zero credentials, zero form text, zero raw IP addresses, and zero browsing histories.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: First-Principles Data Physics (Locked Verbatim 4-Paragraph Thesis) -->
+    <section class="section-block" id="thesis" aria-labelledby="thesis-heading">
+      <div class="section-head">
+        <span class="label">Section 01 · First-Principles Data Physics</span>
+        <h2 class="section-title" id="thesis-heading">
+          Not all data are created equal: <strong>the sharpest vulnerability sits at the boundary between state and motion.</strong>
+        </h2>
+      </div>
+
+      <div class="split-7-5">
+        <div class="measure">
+          <p>
+            Beneath the terminology of modern cybersecurity, the underlying subject reduces to one thing: data. Yet at a fundamental level, not all data are created equal. Some are built to sit still (static) and remain permanent, like a historical archive or a stored database record; others exist only in motion (dynamic), like a live financial transaction, a sensor reading, or an active browser session. They do not serve the same purpose, they do not age the same way, and they do not carry the same risks. At the most basic level, static data represent state—what something is—while dynamic data represent change—what is happening to it. Static snapshots derive their value from completeness and structural truth, with staleness and silent corruption as their primary risks. By contrast, dynamic streams derive their value from latency and ordering, where tampering, injection, or out-of-order arrival breaks the system in milliseconds.
+          </p>
+          <p>
+            Because state and flow carry completely different trade-offs, keeping data out of the wrong hands (confidentiality) and keeping them clean (integrity) require opposite mechanisms depending on whether data are sitting still or moving. At rest, data rely on heavy encryption, strict access control, checksums, and immutable storage. Consequently, when static records spill into unguarded dynamic streams, control of the perimeter is lost. Alternatively, data in motion rely on ephemeral tunnels, cryptographic message signing, replay protection, and strict validation at the edge. Thus, when unvalidated dynamic data write into static storage, the integrity of the store is compromised. Accordingly, the sharpest vulnerability sits at the boundary between them.
+          </p>
+          <p>
+            Moreover, poor hygiene at that boundary acts as compounding structural debt. A small flaw, unverified signal, or unsanitized field upstream multiplies across pipelines—silently skewing analytics, corrupting AI models and feedback loops, breaking audit trails, and leaking shadow PII into places where strict access controls do not exist. Stopping dirty data at the door costs a fraction of cleaning up debased state or breached systems downstream. That is why resilient systems shift hygiene left and treat boundaries like cleanrooms: separating governance from bulk custody, never trusting a transport channel on pedigree alone, and validating dynamic data at the edge before they ever touch downstream state.
+          </p>
+          <p>
+            Legacy cybersecurity operates in the opposite direction—rolling policy governance, live traffic inspection, and user data inward into a centralized store, concentrating risk while assuming authorized channels can be trusted. DGF reverses that geometry. Governance remains lean at the center without taking custody of PII, credentials, raw IP addresses, or browsing histories; enforcement is pushed outward to govern data in motion at the browser edge; and every directive in transit is decoupled, verified mathematically, and bounded.
+          </p>
+        </div>
+
+        <div class="layer physics-panel">
+          <div>
+            <span class="label">Interactive Physics Comparator</span>
+            <p class="kpi-caption" style="margin-top: var(--space-xs);">Inspect how static state, dynamic motion, and boundary failure dictate opposite engineering controls.</p>
+          </div>
+
+          <div class="btn-row" role="tablist" aria-label="Data Regime Views">
+            <button type="button" class="btn btn-toggle is-active" id="phys-btn-static" onclick="setPhysicsMode('static')" role="tab" aria-selected="true">Static (At Rest)</button>
+            <button type="button" class="btn btn-toggle" id="phys-btn-dynamic" onclick="setPhysicsMode('dynamic')" role="tab" aria-selected="false">Dynamic (In Motion)</button>
+            <button type="button" class="btn btn-toggle" id="phys-btn-boundary" onclick="setPhysicsMode('boundary')" role="tab" aria-selected="false">Boundary Debt</button>
+          </div>
+
+          <div id="physics-detail">
+            <!-- Populated by renderPhysics() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 02: Geometry Inversion -->
+      <div class="geometry-box" id="geometry">
+        <div class="section-head-row">
+          <div>
+            <span class="label">Section 02 · Architectural Geometry Inversion</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Comparing Legacy Inward Consolidation vs. DGF Outward Cleanroom Geometry</h3>
+          </div>
+          <div class="btn-row" role="tablist" aria-label="Geometry Comparison Mode">
+            <button type="button" class="btn btn-toggle" id="geom-btn-legacy" onclick="setGeometryMode('legacy')" role="tab" aria-selected="false">Legacy Inward Proxy</button>
+            <button type="button" class="btn btn-toggle is-active" id="geom-btn-dgf" onclick="setGeometryMode('dgf')" role="tab" aria-selected="true">DGF Outward Geometry</button>
+          </div>
+        </div>
+
+        <div class="geometry-svg-wrap" id="geometry-diagram-container">
+          <!-- Rendered by renderGeometry() -->
+        </div>
+
+        <div class="geometry-metrics" id="geometry-metrics">
+          <!-- Rendered by renderGeometry() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Sticky Scrollytelling — The Four Integrated Layers -->
+    <section class="scrolly-section" id="architecture-walkthrough" aria-labelledby="walkthrough-heading">
+      <div class="section-head">
+        <span class="label">Section 03 · Unified Platform Topology</span>
+        <h2 class="section-title" id="walkthrough-heading">
+          Four layers, one closed-loop circuit: <strong>from browser membrane to BYOC AWS control plane.</strong>
+        </h2>
+      </div>
+
+      <div class="scrolly">
+        <div class="steps" id="steps"></div>
+
+        <figure class="scrolly-graphic" aria-label="Interactive Unified DGF Architecture Schematic">
+          <div class="diagram-frame">
+            <div class="diagram-topbar">
+              <div>
+                <span class="label" id="diag-kicker">Beat 01 / 07 · Topology Active</span>
+              </div>
+              <div class="beat-pills" id="beat-pills" aria-label="Jump to architectural layer beat"></div>
+            </div>
+
+            <div class="svg-stage">
+              <svg class="arch-svg" viewBox="0 0 680 490" role="img" aria-label="DGF Four-Layer Platform Schematic">
+                <defs>
+                  <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                  </marker>
+                  <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                  </marker>
+                  <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--positive)"></path>
+                  </marker>
+                </defs>
+
+                <!-- DGF 04: Enterprise AWS Cloud Control Plane (Top Band) -->
+                <g id="svg-zone-dgf04">
+                  <rect id="rect-dgf04" class="svg-zone" x="20" y="16" width="640" height="102"></rect>
+                  <text class="svg-label" x="34" y="36">DGF 04 // ENTERPRISE AWS CLOUD CONTROL PLANE (CDK v2 · US-EAST-2 · 2-AZ)</text>
+                  <rect id="sub-foundation" class="svg-subbox" x="34" y="48" width="144" height="56"></rect>
+                  <text class="svg-title" x="44" y="68">Foundation</text>
+                  <text class="svg-mono" x="44" y="84">KMS CMK · S3 Lock</text>
+                  <text class="svg-mono" x="44" y="96">CloudTrail · SNS</text>
+
+                  <rect id="sub-network" class="svg-subbox" x="190" y="48" width="144" height="56"></rect>
+                  <text class="svg-title" x="200" y="68">Network VPC</text>
+                  <text class="svg-mono" x="200" y="84">10.40.0.0/16 3-Tier</text>
+                  <text class="svg-mono" x="200" y="96">DataIsolated Tier</text>
+
+                  <rect id="sub-data" class="svg-subbox" x="346" y="48" width="144" height="56"></rect>
+                  <text class="svg-title" x="356" y="68">Data Ledger</text>
+                  <text class="svg-mono" x="356" y="84">RDS PG 16 :5433</text>
+                  <text class="svg-mono" x="356" y="96">Zero PII · Secrets</text>
+
+                  <rect id="sub-compute" class="svg-subbox" x="502" y="48" width="144" height="56"></rect>
+                  <text class="svg-title" x="512" y="68">Compute Ingress</text>
+                  <text class="svg-mono" x="512" y="84">WAFv2 · PQ TLS ALB</text>
+                  <text class="svg-mono" x="512" y="96">Fargate 10001 RO</text>
+                </g>
+
+                <!-- DGF 02 (Left Mid) and DGF 03 (Right Mid) -->
+                <g id="svg-zone-dgf02">
+                  <rect id="rect-dgf02" class="svg-zone" x="20" y="148" width="305" height="148"></rect>
+                  <text class="svg-label" x="34" y="168">DGF 02 // SCOUT v2.1 &amp; CONTINUITY GATE</text>
+                  <rect id="sub-gate" class="svg-subbox" x="34" y="180" width="134" height="52"></rect>
+                  <text class="svg-title" x="42" y="199">3-Pass Gate</text>
+                  <text class="svg-mono" x="42" y="214">4h continuity_ref</text>
+                  <text class="svg-mono" x="42" y="226">2-Lane API Keys</text>
+
+                  <rect id="sub-scout" class="svg-subbox" x="178" y="180" width="134" height="52"></rect>
+                  <text class="svg-title" x="186" y="199">SCOUT v2.1</text>
+                  <text class="svg-mono" x="186" y="214">Decoys · Canary</text>
+                  <text class="svg-mono" x="186" y="226">60r/60s · &gt;95% Comp</text>
+
+                  <rect id="sub-radar" class="svg-subbox" x="34" y="242" width="278" height="40"></rect>
+                  <text class="svg-mono" x="44" y="260">POST /scout/scan-site · SHA-256 Script Drift</text>
+                  <text class="svg-mono" x="44" y="274">Zero-PII SRVs (Class1 / Class5 / Class6)</text>
+                </g>
+
+                <g id="svg-zone-dgf03">
+                  <rect id="rect-dgf03" class="svg-zone" x="355" y="148" width="305" height="148"></rect>
+                  <text class="svg-label" x="369" y="168">DGF 03 // BRIDGED SPINE (BRIDGE A)</text>
+                  <rect id="sub-conduit" class="svg-subbox" x="369" y="180" width="134" height="52"></rect>
+                  <text class="svg-title" x="377" y="199">conduit.py</text>
+                  <text class="svg-mono" x="377" y="214">ES384 + Ed25519</text>
+                  <text class="svg-mono" x="377" y="226">ML-DSA Ready · 48h</text>
+
+                  <rect id="sub-mdm" class="svg-subbox" x="513" y="180" width="134" height="52"></rect>
+                  <text class="svg-title" x="521" y="199">OS MDM Pipe</text>
+                  <text class="svg-mono" x="521" y="214">Jamf · Intune · CEC</text>
+                  <text class="svg-mono" x="521" y="226">Untrusted Transport</text>
+
+                  <rect id="sub-feed" class="svg-subbox" x="369" y="242" width="278" height="40"></rect>
+                  <text class="svg-mono" x="379" y="260">GET /conduit/provisional (Signed Feed)</text>
+                  <text class="svg-mono" x="379" y="274">Zero Browser Polling · Instant Revocation</text>
+                </g>
+
+                <!-- DGF 01: Browser-Edge Membrane (Bottom Band) -->
+                <g id="svg-zone-dgf01">
+                  <rect id="rect-dgf01" class="svg-zone" x="20" y="328" width="640" height="146"></rect>
+                  <text class="svg-label" x="34" y="348">DGF 01 // BROWSER-EDGE MEMBRANE (STANDARD CHROMIUM MV3)</text>
+
+                  <rect id="sub-dnr" class="svg-subbox" x="34" y="360" width="194" height="62"></rect>
+                  <text class="svg-title" x="44" y="380">0-Byte C++ DNR Engine</text>
+                  <text class="svg-mono" x="44" y="396">Static: core/broker/script</text>
+                  <text class="svg-mono" x="44" y="410">defuser.js (MAIN world)</text>
+
+                  <rect id="sub-bands" class="svg-subbox" x="242" y="360" width="204" height="62"></rect>
+                  <text class="svg-title" x="252" y="380">Isolated Rule Bands</text>
+                  <text class="svg-mono" x="252" y="396">1000–1999: MDM IT Policy</text>
+                  <text class="svg-mono" x="252" y="410">2000–2999: Bridge A Only</text>
+
+                  <rect id="sub-crypto" class="svg-subbox" x="460" y="360" width="186" height="62"></rect>
+                  <text class="svg-title" x="470" y="380">Local SubtleCrypto</text>
+                  <text class="svg-mono" x="470" y="396">Pinned Keys · Fail-Closed</text>
+                  <text class="svg-mono" x="470" y="410">48h Offline Auto-Sweep</text>
+
+                  <rect class="svg-subbox" x="34" y="432" width="612" height="30"></rect>
+                  <text class="svg-mono" x="46" y="451">CLEANROOM BOUNDARY: Zero DOM Form Text · Zero Credentials · Zero URLs · Local audit.html</text>
+                </g>
+
+                <!-- Inter-Layer Pipes -->
+                <path id="pipe-01-02" class="svg-pipe" d="M 110 328 L 110 296" marker-end="url(#arrow-neutral)"></path>
+                <text class="svg-label" x="118" y="316">POST /srv (4h ref)</text>
+
+                <path id="pipe-02-03" class="svg-pipe" d="M 325 222 L 355 222" marker-end="url(#arrow-neutral)"></path>
+
+                <path id="pipe-03-01" class="svg-pipe is-dashed" d="M 555 296 L 555 328" marker-end="url(#arrow-neutral)"></path>
+                <text class="svg-label" x="412" y="316">chrome.storage.managed</text>
+
+                <path id="pipe-04-02" class="svg-pipe" d="M 180 118 L 180 148" marker-end="url(#arrow-neutral)"></path>
+                <path id="pipe-04-03" class="svg-pipe" d="M 480 118 L 480 148" marker-end="url(#arrow-neutral)"></path>
+                <text class="svg-label" x="188" y="137">Stateless Fargate + PG 16</text>
+                <text class="svg-label" x="488" y="137">CMK Secrets / Signing Key</text>
+              </svg>
+            </div>
+
+            <div class="diagram-readout" id="diagram-readout">
+              <div class="readout-item">
+                <span class="label">Active Plane</span>
+                <span class="readout-val" id="ro-plane">Unified Circuit</span>
+              </div>
+              <div class="readout-item">
+                <span class="label">Primary Invariant</span>
+                <span class="readout-val" id="ro-invariant">Cleanroom Boundary</span>
+              </div>
+              <div class="readout-item">
+                <span class="label">Central Custody</span>
+                <span class="readout-val" id="ro-custody">Zero PII / Zero Raw IPs</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 04: Closed-Loop Attack & Containment Simulator -->
+    <section class="section-block" id="closed-loop" aria-labelledby="sim-heading">
+      <div class="section-head">
+        <span class="label">Section 04 · Closed-Loop Verification</span>
+        <h2 class="section-title" id="sim-heading">
+          Trace four real threat vectors <strong>across all four architectural layers.</strong>
+        </h2>
+        <p class="measure" style="color: var(--on-surface-variant);">
+          Select an adversarial or transport-failure scenario to inspect deterministic enforcement across DGF 01, DGF 02, DGF 03, and DGF 04—including rule-band isolation, HTTP status codes, SRV classifications, and custody guarantees.
+        </p>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Containment Scenarios">
+        <button type="button" class="tab-btn is-active" id="sim-tab-0" onclick="setScenario(0)" role="tab" aria-selected="true">01 · Unauthorized 3rd-Party Exfiltration</button>
+        <button type="button" class="tab-btn" id="sim-tab-1" onclick="setScenario(1)" role="tab" aria-selected="false">02 · AI-Agent Recon + Canary Trip</button>
+        <button type="button" class="tab-btn" id="sim-tab-2" onclick="setScenario(2)" role="tab" aria-selected="false">03 · Multi-IP Velocity Flood</button>
+        <button type="button" class="tab-btn" id="sim-tab-3" onclick="setScenario(3)" role="tab" aria-selected="false">04 · Compromised MDM Transport</button>
+      </div>
+
+      <div id="sim-summary" class="callout-strip">
+        <!-- Populated by setScenario() -->
+      </div>
+
+      <div class="sim-trace-grid" id="sim-trace-grid">
+        <!-- Populated by setScenario() -->
+      </div>
+
+      <div class="sim-telemetry-bar" id="sim-telemetry-bar">
+        <!-- Populated by setScenario() -->
+      </div>
+    </section>
+
+    <!-- Section 05: Scope Boundaries & Platform Handoffs -->
+    <section class="section-block" id="layer-matrix" aria-labelledby="matrix-heading">
+      <div class="section-head">
+        <span class="label">Section 05 · Explicit Scope Boundaries &amp; Handoffs</span>
+        <div class="section-head-row">
+          <h2 class="section-title" id="matrix-heading">
+            Strict architectural accountability: <strong>what each layer owns and explicitly refuses.</strong>
+          </h2>
+          <div class="btn-row" role="group" aria-label="Highlight Layer Filter">
+            <button type="button" class="btn btn-toggle is-active" id="mat-btn-all" onclick="filterMatrix('all')">All Layers</button>
+            <button type="button" class="btn btn-toggle" id="mat-btn-01" onclick="filterMatrix('01')">DGF 01</button>
+            <button type="button" class="btn btn-toggle" id="mat-btn-02" onclick="filterMatrix('02')">DGF 02</button>
+            <button type="button" class="btn btn-toggle" id="mat-btn-03" onclick="filterMatrix('03')">DGF 03</button>
+            <button type="button" class="btn btn-toggle" id="mat-btn-04" onclick="filterMatrix('04')">DGF 04</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Architectural Role</th>
+              <th>Owned Capabilities</th>
+              <th>Explicitly Outside Scope</th>
+              <th>Cryptographic / Protocol Anchor</th>
+              <th>Platform Handoffs</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <!-- Populated by filterMatrix() -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 06: DGF 04 AWS CDK v2 Control Plane & Hosting Boundary -->
+    <section class="section-block" id="cloud-control-plane" aria-labelledby="aws-heading">
+      <div class="section-head">
+        <span class="label">Section 06 · DGF 04 Enterprise AWS Cloud Control Plane</span>
+        <div class="section-head-row">
+          <h2 class="section-title" id="aws-heading">
+            Four-stack AWS CDK v2 topology: <strong>BYOC-ready governance without proxy bottlenecks.</strong>
+          </h2>
+          <div class="btn-row" role="group" aria-label="Deployment Stage Selector">
+            <button type="button" class="btn btn-toggle is-active" id="stage-btn-prod" onclick="setCdkStage('prod')">stage=prod (Accredited)</button>
+            <button type="button" class="btn btn-toggle" id="stage-btn-dev" onclick="setCdkStage('dev')">stage=dev (Validation)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cdk-layout">
+        <div class="stack-nav" role="tablist" aria-label="AWS CDK v2 Stacks">
+          <button type="button" class="stack-btn is-active" id="cdk-btn-0" onclick="selectCdkStack(0)" role="tab" aria-selected="true">
+            <span class="label">Stack 01</span>
+            <span class="stack-btn-title">DgfFoundationStack</span>
+            <span class="kpi-caption">KMS CMK, S3 Object Lock, CloudTrail, SNS</span>
+          </button>
+          <button type="button" class="stack-btn" id="cdk-btn-1" onclick="selectCdkStack(1)" role="tab" aria-selected="false">
+            <span class="label">Stack 02</span>
+            <span class="stack-btn-title">DgfNetworkStack</span>
+            <span class="kpi-caption">2-AZ VPC 10.40.0.0/16, 3-Tier Isolation</span>
+          </button>
+          <button type="button" class="stack-btn" id="cdk-btn-2" onclick="selectCdkStack(2)" role="tab" aria-selected="false">
+            <span class="label">Stack 03</span>
+            <span class="stack-btn-title">DgfDataStack</span>
+            <span class="kpi-caption">Graviton RDS PG 16 :5433, Secrets Manager</span>
+          </button>
+          <button type="button" class="stack-btn" id="cdk-btn-3" onclick="selectCdkStack(3)" role="tab" aria-selected="false">
+            <span class="label">Stack 04</span>
+            <span class="stack-btn-title">DgfComputeStack</span>
+            <span class="kpi-caption">WAFv2, Post-Quantum TLS ALB, ECS Fargate</span>
+          </button>
+        </div>
+
+        <div class="stack-detail" id="cdk-detail-panel">
+          <!-- Populated by renderCdkPanel() -->
+        </div>
+      </div>
+
+      <div class="split-5-7" style="margin-top: var(--space-xl);">
+        <div class="callout-strip is-positive">
+          <span class="label">Operational Governance</span>
+          <h3 class="subhead">Zero Static Human IAM Keys</h3>
+          <p class="kpi-caption" style="color: var(--on-surface);">
+            Cloud administration executes exclusively via temporary <strong>AWS STS</strong> credentials. Because DGF 04 is delivered 100% as Python AWS CDK v2 Infrastructure-as-Code, enterprises can deploy the entire control plane inside their own accredited AWS VPC (Bring Your Own Cloud), inheriting internal security boundaries and data residency controls.
+          </p>
+        </div>
+
+        <div class="callout-strip">
+          <span class="label">Production Hosting Boundary Transparency</span>
+          <h3 class="subhead">Accredited BYOC Plane vs. Live Soak Runtime</h3>
+          <p class="kpi-caption" style="color: var(--on-surface);">
+            The 4-stack AWS CDK repository provides the isolated, customer-deployable enterprise cloud control plane (<span class="mono-inline">control.dgflabs.com</span>, <span class="mono-inline">us-east-2</span>). Continuous day-to-day soak and perimeter telemetry run on an always-on Render web service and managed PostgreSQL instance executing the identical <span class="mono-inline">SCOUT</span> and <span class="mono-inline">Conduit</span> codebase.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared dgflabs.com Enterprise Footer -->
+  <footer class="wrap dgf-footer">
+    <div>
+      <strong>DGF Labs</strong> &middot; The Digital Governance Framework (DGF) &middot; U.S. Patent Pending
+    </div>
+    <div class="dgf-footer-links">
+      <a href="telemetry.html">Live Telemetry &amp; Proof</a>
+      <a href="briefing.html">Executive Briefing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Contact</a>
+      <a href="mailto:info@dgflabs.com">info@dgflabs.com</a>
+    </div>
+  </footer>
+
+  <script>
+    // ═══ DATA MODELS (Backtick literals throughout) ═══
+
+    const PHYSICS_DATA = {
+      static: {
+        title: `Static Data (At Rest) — State`,
+        summary: `Built to sit still and remain permanent (historical archives, stored database records). Value derives from completeness and structural truth.`,
+        cells: [
+          { k: `Represents`, v: `State — what an entity or record is at a point in time.` },
+          { k: `Primary Risks`, v: `Staleness, silent corruption, and unauthorized exfiltration.` },
+          { k: `Required Controls`, v: `Heavy encryption, strict access control, checksums, immutable storage.` },
+          { k: `Boundary Failure`, v: `Spilling static records into unguarded dynamic streams forfeits perimeter control.` }
+        ]
+      },
+      dynamic: {
+        title: `Dynamic Data (In Motion) — Change`,
+        summary: `Exist only in motion (live financial transactions, sensor readings, active browser sessions). Value derives from latency and ordering.`,
+        cells: [
+          { k: `Represents`, v: `Change — what is happening to state in real time.` },
+          { k: `Primary Risks`, v: `Tampering, injection, and out-of-order arrival breaking systems in milliseconds.` },
+          { k: `Required Controls`, v: `Ephemeral tunnels, cryptographic message signing, replay protection, strict edge validation.` },
+          { k: `Boundary Failure`, v: `Writing unvalidated dynamic data into static storage compromises store integrity.` }
+        ]
+      },
+      boundary: {
+        title: `The Boundary — Compounding Structural Debt`,
+        summary: `The sharpest vulnerability sits where dynamic motion meets static state. Unclean boundaries multiply flaws across downstream pipelines.`,
+        cells: [
+          { k: `Downstream Decay`, v: `Skewed analytics, corrupted AI models/feedback loops, and broken audit trails.` },
+          { k: `Shadow Leakage`, v: `Unsanitized fields leak shadow PII into places where strict access controls do not exist.` },
+          { k: `Economic Ratio`, v: `Stopping dirty data at the door costs a fraction of cleaning up debased state downstream.` },
+          { k: `Cleanroom Rule`, v: `Separate governance from bulk custody; never trust a transport channel on pedigree alone.` }
+        ]
+      }
+    };
+
+    const GEOMETRY_DATA = {
+      legacy: {
+        kicker: `LEGACY INWARD GEOMETRY`,
+        caption: `Traffic inspection, policy evaluation, and user PII roll inward into a centralized cloud proxy.`,
+        svg: `<svg class="arch-svg" viewBox="0 0 720 220" role="img" aria-label="Legacy Inward Security Geometry">
+          <rect class="svg-zone" x="14" y="24" width="180" height="172"></rect>
+          <text class="svg-label" x="28" y="46">ENTERPRISE ENDPOINTS</text>
+          <text class="svg-title" x="28" y="72">Managed Browsers</text>
+          <text class="svg-mono" x="28" y="92">Decrypted sessions</text>
+          <text class="svg-mono" x="28" y="108">Full URLs &amp; payloads</text>
+          <text class="svg-mono" x="28" y="124">Continuous cloud tether</text>
+
+          <path class="svg-pipe is-err" d="M 194 82 L 266 82" marker-end="url(#arrow-neutral)"></path>
+          <path class="svg-pipe is-err" d="M 194 114 L 266 114" marker-end="url(#arrow-neutral)"></path>
+          <path class="svg-pipe is-err" d="M 194 146 L 266 146" marker-end="url(#arrow-neutral)"></path>
+          <text class="svg-label" x="200" y="70">100% TRAFFIC HAUL</text>
+
+          <rect class="svg-zone" x="272" y="24" width="248" height="172" style="stroke: var(--error); stroke-width: 2;"></rect>
+          <text class="svg-label" x="288" y="46">CENTRALIZED INSPECTION PROXY</text>
+          <text class="svg-title" x="288" y="74">Concentrated Custody Risk</text>
+          <text class="svg-mono" x="288" y="96">• Per-seat proxy bottleneck</text>
+          <text class="svg-mono" x="288" y="114">• Stores PII, IPs, URLs</text>
+          <text class="svg-mono" x="288" y="132">• Implicit remote kill-switch</text>
+          <text class="svg-mono" x="288" y="150">• High-value breach target</text>
+
+          <path class="svg-pipe" d="M 520 110 L 574 110" marker-end="url(#arrow-neutral)"></path>
+          <rect class="svg-subbox" x="580" y="54" width="124" height="112"></rect>
+          <text class="svg-title" x="594" y="84">SaaS / Web</text>
+          <text class="svg-mono" x="594" y="106">Delayed policy</text>
+          <text class="svg-mono" x="594" y="122">Trusts channel</text>
+        </svg>`,
+        metrics: [
+          { k: `Traffic Path`, v: `Centralized Hairpin`, cls: `is-error` },
+          { k: `Central Custody`, v: `PII, IPs &amp; Browsing History`, cls: `is-error` },
+          { k: `Transport Trust`, v: `Trusted on Pedigree`, cls: `is-warning` },
+          { k: `Scale Bottleneck`, v: `Per-Seat Proxy Compute`, cls: `is-error` }
+        ]
+      },
+      dgf: {
+        kicker: `DGF OUTWARD CLEANROOM GEOMETRY`,
+        caption: `Governance stays lean at the center; signed directives push outward via MDM and verify locally at 0 bytes.`,
+        svg: `<svg class="arch-svg" viewBox="0 0 720 220" role="img" aria-label="DGF Outward Cleanroom Geometry">
+          <rect class="svg-zone is-highlighted" x="14" y="24" width="214" height="172"></rect>
+          <text class="svg-label" x="28" y="46">DGF 04 + 02 + 03 // CENTER</text>
+          <text class="svg-title" x="28" y="72">Lean Zero-PII Control</text>
+          <text class="svg-mono" x="28" y="94">• Stateless ECS Fargate</text>
+          <text class="svg-mono" x="28" y="112">• ES384 / Ed25519 signing</text>
+          <text class="svg-mono" x="28" y="130">• Zero PII / Raw IPs stored</text>
+          <text class="svg-mono" x="28" y="148">• Ephemeral 4h tokens</text>
+
+          <path class="svg-pipe is-active is-dashed" d="M 228 82 L 324 82" marker-end="url(#arrow-primary)"></path>
+          <text class="svg-label" x="234" y="70">UNTRUSTED MDM PIPE</text>
+          <path class="svg-pipe is-ok" d="M 324 146 L 228 146" marker-end="url(#arrow-ok)"></path>
+          <text class="svg-label" x="234" y="164">ANON SRV (4H REF)</text>
+
+          <rect class="svg-zone is-highlighted" x="330" y="24" width="234" height="172"></rect>
+          <text class="svg-label" x="344" y="46">DGF 01 // BROWSER-EDGE MEMBRANE</text>
+          <text class="svg-title" x="344" y="72">Local Machine-Speed Cleanroom</text>
+          <text class="svg-mono" x="344" y="94">• SubtleCrypto fail-closed gate</text>
+          <text class="svg-mono" x="344" y="112">• 0-byte DNR drop (Band 2000+)</text>
+          <text class="svg-mono" x="344" y="130">• defuser.js SaaS continuity</text>
+          <text class="svg-mono" x="344" y="148">• 48h offline auto-expiry</text>
+
+          <path class="svg-pipe" d="M 564 110 L 606 110" marker-end="url(#arrow-neutral)"></path>
+          <rect class="svg-subbox" x="612" y="54" width="94" height="112"></rect>
+          <text class="svg-title" x="624" y="84">3rd-Party</text>
+          <text class="svg-mono" x="624" y="106">Blocked at</text>
+          <text class="svg-mono" x="624" y="122">0 bytes</text>
+        </svg>`,
+        metrics: [
+          { k: `Traffic Path`, v: `Direct Local Membrane`, cls: `is-positive` },
+          { k: `Central Custody`, v: `Zero PII / Zero Histories`, cls: `is-positive` },
+          { k: `Transport Trust`, v: `Zero Trust (Web Crypto)`, cls: `is-positive` },
+          { k: `Cloud Compute`, v: `Stateless Governance Only`, cls: `is-positive` }
+        ]
+      }
+    };
+
+    const STEPS = [
+      {
+        kicker: `Beat 01 / 07 · First-Principles Foundation`,
+        title: `Cleanroom Boundaries Across Four Integrated Layers`,
+        body: `Instead of hauling decrypted browser sessions into a central proxy, DGF aligns four purpose-built layers around one invariant: validate dynamic motion at the edge, strip identity before telemetry crosses boundaries, and verify every directive mathematically.`,
+        bullets: [
+          `<strong>Edge validation:</strong> DGF 01 inspects mechanics, never user form text or credentials.`,
+          `<strong>Zero-PII ledger:</strong> DGF 02 and DGF 04 store normalized risk vectors, never raw IPs.`,
+          `<strong>Decoupled control:</strong> DGF 03 bridges detection to enforcement without browser polling.`
+        ],
+        plane: `Unified 4-Layer Circuit`,
+        invariant: `Cleanroom Boundary`,
+        custody: `Zero PII / Zero Raw IPs`,
+        highlightZones: [`rect-dgf01`, `rect-dgf02`, `rect-dgf03`, `rect-dgf04`],
+        activeSubs: [],
+        activePipes: [`pipe-01-02`, `pipe-02-03`, `pipe-03-01`, `pipe-04-02`, `pipe-04-03`]
+      },
+      {
+        kicker: `Beat 02 / 07 · Layer 1 — Browser-Edge Membrane`,
+        title: `DGF 01: Zero-Byte Containment Inside Standard Chrome`,
+        body: `DGF 01 deploys silently into standard managed Chromium browsers via existing OS MDM (Jamf Pro, Microsoft Intune HKLM, Chrome Enterprise Core). Unauthorized third-party requests drop at 0 bytes inside Chromium’s native C++ declarativeNetRequest engine before payloads download.`,
+        bullets: [
+          `<strong>Three static rulesets:</strong> <span class="mono-inline">dgf_core_rules</span>, <span class="mono-inline">dgf_broker_rules</span>, and <span class="mono-inline">dgf_script_rules</span> (<span class="mono-inline">||...^</span>).`,
+          `<strong>SaaS continuity:</strong> <span class="mono-inline">defuser.js</span> runs in <span class="mono-inline">MAIN</span> world at <span class="mono-inline">document_start</span>, returning safe stubs to <span class="mono-inline">fetch</span>, <span class="mono-inline">XHR</span>, <span class="mono-inline">sendBeacon</span>, and dynamic scripts.`,
+          `<strong>Rule-band isolation:</strong> Band <span class="mono-inline">1000–1999</span> holds permanent IT MDM policy; Band <span class="mono-inline">2000–2999</span> holds additive-only provisional directives.`
+        ],
+        plane: `DGF 01 (Browser Edge)`,
+        invariant: `0-Byte DNR + Band Isolation`,
+        custody: `Local audit.html Only`,
+        highlightZones: [`rect-dgf01`],
+        activeSubs: [`sub-dnr`, `sub-bands`, `sub-crypto`],
+        activePipes: []
+      },
+      {
+        kicker: `Beat 03 / 07 · Layer 2 — Three-Pass Continuity Gate`,
+        title: `DGF 02: Eliminating Static-Key Replay & Lateral Escalation`,
+        body: `Unpacked client bundles expose static API keys. DGF 02’s Three-Pass Continuity Gate structurally decouples anonymous device registration from live behavioral telemetry while locking administrative orchestration behind a separate operator key lane.`,
+        bullets: [
+          `<strong>Pass 1 &amp; 2:</strong> Client registers anonymous <span class="mono-inline">installation_uuid</span> via <span class="mono-inline">GET /license/{uuid}</span>, then exchanges pinned <span class="mono-inline">chrome-extension://</span> CORS + Bearer key at <span class="mono-inline">POST /continuity</span> for an ephemeral <strong>4-hour <span class="mono-inline">continuity_ref</span></strong>.`,
+          `<strong>Pass 3:</strong> <span class="mono-inline">POST /srv</span> and <span class="mono-inline">GET /check-state</span> accept only the 4-hour <span class="mono-inline">continuity_ref</span>.`,
+          `<strong>Two-Lane isolation:</strong> <span class="mono-inline">/conduit/*</span> and <span class="mono-inline">/scout/*</span> reject <span class="mono-inline">DGF_API_KEY</span> (<span class="mono-inline">401</span>), requiring private <span class="mono-inline">DGF_OPERATOR_API_KEY</span>.`
+        ],
+        plane: `DGF 02 (Continuity Gate)`,
+        invariant: `4h Ephemeral Token + 2-Lane Keys`,
+        custody: `Anonymous UUID + 4h Ref`,
+        highlightZones: [`rect-dgf02`],
+        activeSubs: [`sub-gate`],
+        activePipes: [`pipe-01-02`]
+      },
+      {
+        kicker: `Beat 04 / 07 · Layer 2 — SCOUT v2.1 Deception`,
+        title: `DGF 02: Passive Server-Edge Deception & Script Radar`,
+        body: `Implemented as in-process ASGI middleware (<span class="mono-inline">scout.py</span>) with zero Redis or heavy ML overhead, SCOUT v2.1 absorbs automated credential probes and AI-agent recon swarms while compressing database writes by over 95%.`,
+        bullets: [
+          `<strong>Synthetic decoys:</strong> Probes to <span class="mono-inline">/.env</span>, <span class="mono-inline">/.git/config</span>, <span class="mono-inline">/bedrock-credentials.json</span>, <span class="mono-inline">/.cursor/mcp.json</span>, or <span class="mono-inline">/.claude/settings.json</span> receive synthetic <span class="mono-inline">200 OK</span> decoys under salted <span class="mono-inline">scout_actor_*</span> IDs.`,
+          `<strong>Bounded containment:</strong> <span class="mono-inline">60 req / 60s</span> triggers 15-min <span class="mono-inline">429</span> (<span class="mono-inline">Class6</span>, <span class="mono-inline">0.85</span>); invoking <span class="mono-inline">/v1/scout-canary/invoke</span> escalates to 48-hour <span class="mono-inline">403</span> (<span class="mono-inline">Class5</span>, <span class="mono-inline">0.98</span>).`,
+          `<strong>Script Radar:</strong> <span class="mono-inline">POST /scout/scan-site</span> detects SHA-256 third-party script drift with protected-root exclusions.`
+        ],
+        plane: `DGF 02 (SCOUT v2.1)`,
+        invariant: `Non-Retaliatory Bounded Quarantine`,
+        custody: `Salted actor_ref (>95% Write Comp.)`,
+        highlightZones: [`rect-dgf02`],
+        activeSubs: [`sub-scout`, `sub-radar`],
+        activePipes: [`pipe-02-03`]
+      },
+      {
+        kicker: `Beat 05 / 07 · Layer 3 — The Bridged Spine (Bridge A)`,
+        title: `DGF 03: Separating Delivery from Cryptographic Authority`,
+        body: `Conventional agents poll vendor clouds continuously, creating tracking rails and remote kill-switches. Bridge A (<span class="mono-inline">conduit.py</span>) keeps the browser 100% zero-polling by treating enterprise MDM as an untrusted delivery pipe.`,
+        bullets: [
+          `<strong>Crypto-agile signing:</strong> <span class="mono-inline">mint_provisional_directive()</span> signs with active default CNSA 1.0 <strong>ECDSA P-384 (<span class="mono-inline">ES384</span>)</strong> or <strong>Ed25519</strong>, with drop-in <strong>NIST ML-DSA (FIPS 204)</strong> readiness.`,
+          `<strong>Fail-closed browser gate:</strong> Chromium <span class="mono-inline">SubtleCrypto</span> validates against build-time pinned public keys before compiling Band <span class="mono-inline">2000–2999</span> rules.`,
+          `<strong>Autonomous expiry &amp; revocation:</strong> Hard 48-hour TTL ceiling (<span class="mono-inline">DGF_PROVISIONAL_SWEEP</span>) runs offline, plus instant operator revocation via <span class="mono-inline">POST /conduit/provisional/{id}/revoke</span>.`
+        ],
+        plane: `DGF 03 (Bridge A Conduit)`,
+        invariant: `Untrusted Pipe + ES384 Fail-Closed`,
+        custody: `Zero Device UUIDs in Feed`,
+        highlightZones: [`rect-dgf03`, `rect-dgf01`],
+        activeSubs: [`sub-conduit`, `sub-mdm`, `sub-feed`, `sub-crypto`, `sub-bands`],
+        activePipes: [`pipe-02-03`, `pipe-03-01`]
+      },
+      {
+        kicker: `Beat 06 / 07 · Layer 4 — AWS Cloud Control Plane`,
+        title: `DGF 04: 4-Stack AWS CDK v2 Governance Without Proxy Bottlenecks`,
+        body: `Codified 100% as Python AWS CDK v2 Infrastructure-as-Code across 2 Availability Zones in <span class="mono-inline">us-east-2</span>, DGF 04 pairs stateless ECS Fargate compute with an isolated PostgreSQL 16 zero-PII ledger—deployable directly inside an enterprise’s own accredited AWS VPC (BYOC).`,
+        bullets: [
+          `<strong>Cryptographic root:</strong> Customer-managed AWS KMS key with annual rotation, S3 Object Lock audit buckets (<span class="mono-inline">stage=prod</span>), and CloudTrail integrity validation.`,
+          `<strong>3-Tier VPC (<span class="mono-inline">10.40.0.0/16</span>):</strong> <span class="mono-inline">PublicIngress</span>, <span class="mono-inline">AppPrivateEgress</span> (no public IP), and <span class="mono-inline">DataIsolated</span> (Graviton RDS PG 16 on port <span class="mono-inline">5433</span>, <span class="mono-inline">rds.force_ssl=1</span>, zero internet route).`,
+          `<strong>Hardened ingress:</strong> AWS WAFv2, Post-Quantum TLS (<span class="mono-inline">ELBSecurityPolicy-TLS13-1-2-PQ-2025-09</span>), and non-root (<span class="mono-inline">10001:10001</span>) read-only ECS Fargate.`
+        ],
+        plane: `DGF 04 (AWS CDK Control Plane)`,
+        invariant: `Stateless Compute + Isolated Ledger`,
+        custody: `Secrets Manager (CMK) · No .env`,
+        highlightZones: [`rect-dgf04`],
+        activeSubs: [`sub-foundation`, `sub-network`, `sub-data`, `sub-compute`],
+        activePipes: [`pipe-04-02`, `pipe-04-03`]
+      },
+      {
+        kicker: `Beat 07 / 07 · Closed-Loop Synthesis`,
+        title: `One Self-Healing Enterprise Boundary`,
+        body: `When SCOUT v2.1 detects third-party script drift on an enterprise property, Bridge A signs a 48-hour provisional directive under KMS-backed keys inside DGF 04, OS MDM delivers it over an untrusted pipe, and DGF 01 mathematically verifies and drops the threat at 0 bytes—without a single byte of employee PII ever leaving the endpoint.`,
+        bullets: [
+          `<strong>Zero surveillance:</strong> No DOM inspection, no credential capture, no browsing history collection.`,
+          `<strong>Zero central chokepoint:</strong> Browser enforcement runs locally at C++ network speed.`,
+          `<strong>Zero implicit trust:</strong> Every channel—browser, API edge, and MDM transport—enforces cryptographic or structural bounds.`
+        ],
+        plane: `Full Closed-Loop Circuit`,
+        invariant: `Outward Enforcement · Lean Center`,
+        custody: `100% Zero-PII Platform Posture`,
+        highlightZones: [`rect-dgf01`, `rect-dgf02`, `rect-dgf03`, `rect-dgf04`],
+        activeSubs: [`sub-dnr`, `sub-bands`, `sub-crypto`, `sub-gate`, `sub-scout`, `sub-radar`, `sub-conduit`, `sub-mdm`, `sub-feed`, `sub-foundation`, `sub-network`, `sub-data`, `sub-compute`],
+        activePipes: [`pipe-01-02`, `pipe-02-03`, `pipe-03-01`, `pipe-04-02`, `pipe-04-03`]
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        headline: `Scenario 01: Unauthorized Third-Party Exfiltration Script Detected on Enterprise SaaS`,
+        summary: `A third-party analytics tag drifts to exfiltrate session tokens cross-origin. DGF 01 neutralizes immediate exfiltration locally, while DGF 02 and DGF 03 propagate a cryptographically signed 48-hour Band 2000–2999 containment directive across the managed fleet.`,
+        bannerClass: `callout-strip`,
+        stages: [
+          {
+            layer: `DGF 01 · Browser Edge`,
+            badge: `0-Byte Drop + Stub`,
+            badgeCls: `tag-blue`,
+            cardCls: `is-triggered`,
+            detail: `Static rulesets drop matched third-party hosts at 0 bytes. <span class="mono-inline">defuser.js</span> intercepts <span class="mono-inline">sendBeacon</span>/<span class="mono-inline">fetch</span> in MAIN world so the SaaS app continues running cleanly. Emits anonymous <span class="mono-inline">Class1_DataExfiltration</span> SRV via 4h <span class="mono-inline">continuity_ref</span>.`
+          },
+          {
+            layer: `DGF 02 · SCOUT & Gate`,
+            badge: `SHA-256 Drift Confirmed`,
+            badgeCls: `tag-blue`,
+            cardCls: `is-triggered`,
+            detail: `Three-Pass Gate validates the 4h <span class="mono-inline">continuity_ref</span>. <span class="mono-inline">POST /scout/scan-site</span> compares third-party script hashes against baseline, verifies cross-origin exfiltration heuristics, and checks protected-root exclusions.`
+          },
+          {
+            layer: `DGF 03 · Bridge A Conduit`,
+            badge: `ES384 Signed (48h TTL)`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `<span class="mono-inline">mint_provisional_directive()</span> validates the domain, caps TTL at 48 hours, signs with <span class="mono-inline">ES384</span>, and publishes via <span class="mono-inline">GET /conduit/provisional</span>. OS MDM pushes to <span class="mono-inline">chrome.storage.managed</span>; fleet browsers verify via <span class="mono-inline">SubtleCrypto</span> into Band <span class="mono-inline">2000–2999</span>.`
+          },
+          {
+            layer: `DGF 04 · AWS Control Plane`,
+            badge: `KMS CMK + PG 16 Ledger`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `Signing key (<span class="mono-inline">DGF_CONDUIT_PRIVATE_KEY</span>) stays isolated in Foundation CMK-encrypted Secrets Manager. Directive and zero-PII SRV commit to <span class="mono-inline">DataIsolated</span> RDS PG 16 over SSL port <span class="mono-inline">5433</span>.`
+          }
+        ],
+        telemetry: [
+          { k: `SRV Classification`, v: `Class1_DataExfiltration` },
+          { k: `DNR Rule Band`, v: `Band 2000–2999 (Additive)` },
+          { k: `Browser Polling`, v: `0 Requests` },
+          { k: `PII / URLs Retained`, v: `0 Bytes` }
+        ]
+      },
+      {
+        headline: `Scenario 02: Automated AI-Agent Credential Probe Invokes Synthetic Canary`,
+        summary: `An automated reconnaissance swarm probes for AI-agent configuration secrets, parses a passive synthetic decoy, and invokes the hidden canary route—proving active exploitation intent without touching production secrets.`,
+        bannerClass: `callout-strip is-error`,
+        stages: [
+          {
+            layer: `DGF 01 · Browser Edge`,
+            badge: `Unaffected / Isolated`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `Server-edge perimeter attack never touches managed employee browsers. Static rulesets and IT Band <span class="mono-inline">1000–1999</span> remain undisturbed.`
+          },
+          {
+            layer: `DGF 02 · SCOUT v2.1`,
+            badge: `403 Quarantine (48h)`,
+            badgeCls: `tag-err`,
+            cardCls: `is-blocked`,
+            detail: `Probe to <span class="mono-inline">/.cursor/mcp.json</span> or <span class="mono-inline">/bedrock-credentials.json</span> receives a synthetic <span class="mono-inline">200 OK</span> decoy (<span class="mono-inline">ai_agent_recon</span>). Actor parses decoy and calls <span class="mono-inline">/v1/scout-canary/invoke</span>—triggering immediate <span class="mono-inline">403 Forbidden</span> bounded 48-hour quarantine.`
+          },
+          {
+            layer: `DGF 03 · Bridge A Conduit`,
+            badge: `Operator-Gated`,
+            badgeCls: `tag-blue`,
+            cardCls: `is-triggered`,
+            detail: `Operators inspect live posture on <span class="mono-inline">/scout/ledger</span> using private <span class="mono-inline">DGF_OPERATOR_API_KEY</span> and can release early via <span class="mono-inline">/scout/quarantine/{actor_ref}/release</span> or mint containment if a third-party domain is implicated.`
+          },
+          {
+            layer: `DGF 04 · AWS Control Plane`,
+            badge: `Restart-Proof Hydration`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `Active quarantine persists in PostgreSQL 16 under salted <span class="mono-inline">scout_actor_*</span> pseudonym and auto-hydrates on Fargate container restart (<span class="mono-inline">[SCOUT HYDRATE]</span>).`
+          }
+        ],
+        telemetry: [
+          { k: `SRV Classification`, v: `Class5_FinancialIdentityExploitation (0.98)` },
+          { k: `Containment Action`, v: `403 Forbidden · 48h Bounded` },
+          { k: `Retaliatory Action`, v: `Zero (Strictly Defensive)` },
+          { k: `Raw IPs Stored`, v: `0 (Salted actor_ref Only)` }
+        ]
+      },
+      {
+        headline: `Scenario 03: High-Velocity Multi-IP Reconnaissance Flood Hits API Edge`,
+        summary: `A distributed scanner exceeds 60 requests in 60 seconds across perimeter endpoints. SCOUT v2.1 enforces bounded rate containment while in-memory write suppression prevents database exhaustion.`,
+        bannerClass: `callout-strip is-warning`,
+        stages: [
+          {
+            layer: `DGF 01 · Browser Edge`,
+            badge: `4h Token Unaffected`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `Legitimate managed browsers carrying valid <span class="mono-inline">continuity_ref</span> tokens on <span class="mono-inline">POST /srv</span> continue undisturbed.`
+          },
+          {
+            layer: `DGF 02 · SCOUT v2.1`,
+            badge: `429 Flood Block (15m)`,
+            badgeCls: `tag-warn`,
+            cardCls: `is-blocked`,
+            detail: `60-second sliding window detects <span class="mono-inline">&gt;60 req / 60s</span>. In <span class="mono-inline">SCOUT_MODE=enforce</span>, returns bounded 15-minute <span class="mono-inline">429 Too Many Requests</span> (<span class="mono-inline">reason=velocity_flood</span>). In-memory write cooldowns compress swarm noise by <strong>&gt;95%</strong>.`
+          },
+          {
+            layer: `DGF 03 · Bridge A Conduit`,
+            badge: `Two-Lane Blocked`,
+            badgeCls: `tag-blue`,
+            cardCls: `is-triggered`,
+            detail: `Any lateral attempt against <span class="mono-inline">/conduit/*</span> or <span class="mono-inline">/scout/*</span> using a scraped client <span class="mono-inline">DGF_API_KEY</span> fails immediately with <span class="mono-inline">401 Invalid operator API key</span>.`
+          },
+          {
+            layer: `DGF 04 · AWS Control Plane`,
+            badge: `WAFv2 + Stateless Fargate`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `AWS WAFv2 rate limits at the ALB before non-root ECS Fargate tasks even process the flood, protecting RDS PostgreSQL 16 storage and IOPS.`
+          }
+        ],
+        telemetry: [
+          { k: `SRV Classification`, v: `Class6_InfrastructureDestabilization (0.85)` },
+          { k: `Containment Action`, v: `429 Too Many Requests · 15m` },
+          { k: `Ledger Write Reduction`, v: `>95% Compressed` },
+          { k: `External Redis Needed`, v: `None (In-Process ASGI)` }
+        ]
+      },
+      {
+        headline: `Scenario 04: Compromised MDM Delivery Pipe Injects Forged or Tampered Directive`,
+        summary: `An attacker tampers with the enterprise MDM payload in transit—attempting to inject an allowlist override or malicious block rule into managed endpoints. Bridge A’s trust boundary fails closed with zero rules compiled.`,
+        bannerClass: `callout-strip is-error`,
+        stages: [
+          {
+            layer: `DGF 01 · Browser Edge`,
+            badge: `Fail-Closed (0 Rules)`,
+            badgeCls: `tag-err`,
+            cardCls: `is-blocked`,
+            detail: `Chromium’s native <span class="mono-inline">SubtleCrypto</span> verifies the payload signature against build-time pinned <span class="mono-inline">ES384</span>/<span class="mono-inline">Ed25519</span> public keys. Verification fails closed: <strong>0 provisional rules</strong> are applied. Band <span class="mono-inline">1000–1999</span> IT blocklists and static rulesets remain intact.`
+          },
+          {
+            layer: `DGF 02 · SCOUT & Gate`,
+            badge: `Operator Lane Protected`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `Because <span class="mono-inline">GET /conduit/provisional</span> is read-only and signing requires <span class="mono-inline">DGF_OPERATOR_API_KEY</span> + KMS-protected private key, MDM relays hold zero write or signing authority.`
+          },
+          {
+            layer: `DGF 03 · Bridge A Conduit`,
+            badge: `Trust Split Enforced`,
+            badgeCls: `tag-ok`,
+            cardCls: `is-verified`,
+            detail: `Demonstrates Bridge A’s core invariant: delivery pipe (MDM) is structurally separated from cryptographic authority (pinned key signature). Even a valid signature cannot create allowlist overrides or overwrite Band <span class="mono-inline">1000–1999</span>.`
+          },
+          {
+            layer: `DGF 04 · AWS Control Plane`,
+            badge: `Audit & Alert Trail`,
+            badgeCls: `tag-blue`,
+            cardCls: `is-triggered`,
+            detail: `Canonical signing key remains locked in AWS Secrets Manager under customer-managed KMS encryption with CloudTrail integrity validation and CloudWatch structured JSON logs.`
+          }
+        ],
+        telemetry: [
+          { k: `Verification Result`, v: `Fail-Closed (0 Rules Applied)` },
+          { k: `IT Policy (1000–1999)`, v: `100% Preserved & Isolated` },
+          { k: `Allowlist Override Risk`, v: `Structurally Impossible` },
+          { k: `Transport Assumption`, v: `Untrusted by Design` }
+        ]
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      {
+        id: `01`,
+        href: `dgf-01-browser-edge.html`,
+        layer: `DGF 01 · Browser-Edge Membrane`,
+        role: `Governs dynamic data in motion locally inside standard managed Chromium (MV3).`,
+        owned: `0-byte C++ <span class="mono-inline">declarativeNetRequest</span> (<span class="mono-inline">dgf_core_rules</span>, <span class="mono-inline">dgf_broker_rules</span>, <span class="mono-inline">dgf_script_rules</span>); <span class="mono-inline">defuser.js</span> MAIN-world SaaS continuity stubs; MDM <span class="mono-inline">chrome.storage.managed</span> ingestion (Jamf, Intune HKLM, Chrome Enterprise Core); local Web Crypto verification; offline 48h sweep.`,
+        outside: `Does not replace endpoint disk/binary EDR; does not govern data at rest inside enterprise databases; does not cover unmanaged public visitors or first-party self-hosted scripts.`,
+        anchor: `<span class="mono-inline">SubtleCrypto</span> (<span class="mono-inline">ES384</span> / <span class="mono-inline">Ed25519</span>), Band <span class="mono-inline">1000–1999</span> vs. <span class="mono-inline">2000–2999</span>, <span class="mono-inline">DGF_PROVISIONAL_SWEEP</span>`,
+        handoffs: `Emits zero-PII <span class="mono-inline">Class1</span> SRVs to DGF 02 (<span class="mono-inline">did:web:dgf-edge-proxy</span>); receives signed directives from DGF 03; anchors to DGF 04.`
+      },
+      {
+        id: `02`,
+        href: `dgf-02-scout-continuity.html`,
+        layer: `DGF 02 · SCOUT v2.1 &amp; Continuity Gate`,
+        role: `Secures the server edge as a cleanroom triage boundary and telemetry authenticator.`,
+        owned: `3-Pass Continuity Gate (<span class="mono-inline">/license/{uuid}</span>, <span class="mono-inline">POST /continuity</span>, <span class="mono-inline">POST /srv</span>); Two-Lane key isolation; passive classic &amp; AI-agent decoys; 60r/60s <span class="mono-inline">429</span> velocity containment; deterministic <span class="mono-inline">/v1/scout-canary/invoke</span> <span class="mono-inline">403</span> quarantine; <span class="mono-inline">POST /scout/scan-site</span>; &gt;95% write suppression.`,
+        outside: `Strictly non-retaliatory: zero outbound offensive action, zero permanent automated bans, zero raw IP or user PII retention.`,
+        anchor: `4h <span class="mono-inline">continuity_ref</span>, <span class="mono-inline">DGF_OPERATOR_API_KEY</span>, <span class="mono-inline">did:web:dgf-scout-v2</span>, <span class="mono-inline">[SCOUT HYDRATE]</span>`,
+        handoffs: `Authenticates telemetry from DGF 01; feeds confirmed third-party script threats to DGF 03; runs inside DGF 04 and the soak runtime.`
+      },
+      {
+        id: `03`,
+        href: `dgf-03-bridged-spine.html`,
+        layer: `DGF 03 · The Bridged Spine (Bridge A)`,
+        role: `Couples server-edge detection to browser-edge enforcement with zero browser polling.`,
+        owned: `Canonical <span class="mono-inline">mint_provisional_directive()</span> signing; crypto-agile <span class="mono-inline">"alg"</span> envelope; read-only <span class="mono-inline">GET /conduit/provisional</span> feed; instant operator revocation; untrusted MDM delivery split; 48h TTL ceiling (Sub-Protocols 4.6.4 / 4.6.5).`,
+        outside: `No browser-to-cloud polling rail; no remote kill-switch over permanent IT policy; no allowlist override capability; no device UUIDs in feed.`,
+        anchor: `<span class="mono-inline">DGF_CONDUIT_SIGNING_ALG=ES384</span> (CNSA 1.0) + <span class="mono-inline">Ed25519</span> + drop-in NIST <span class="mono-inline">ML-DSA</span> (FIPS 204)`,
+        handoffs: `Bridges DGF 02 threat discoveries into DGF 01 Band <span class="mono-inline">2000–2999</span>; private signing key secured in DGF 04 KMS/Secrets Manager.`
+      },
+      {
+        id: `04`,
+        href: `dgf-04-cloud-control-plane.html`,
+        layer: `DGF 04 · AWS Cloud Control Plane`,
+        role: `Provides lean, customer-deployable (BYOC) governance and zero-PII ledger persistence.`,
+        owned: `4-stack Python AWS CDK v2 (<span class="mono-inline">us-east-2</span>, 2-AZ); Foundation CMK &amp; S3 Object Lock; 3-tier VPC (<span class="mono-inline">10.40.0.0/16</span>); Graviton RDS PostgreSQL 16 (<span class="mono-inline">:5433</span>, SSL); Secrets Manager exact-ARN injection; WAFv2 + PQ TLS ALB + non-root (<span class="mono-inline">10001:10001</span>) read-only ECS Fargate.`,
+        outside: `Zero per-seat proxy or session state in compute; zero static human IAM keys; zero PII, credentials, raw IPs, or browsing histories in RDS.`,
+        anchor: `<span class="mono-inline">ELBSecurityPolicy-TLS13-1-2-PQ-2025-09</span>, <span class="mono-inline">rds.force_ssl=1</span>, AWS STS, <span class="mono-inline">RUNBOOK.md</span>`,
+        handoffs: `Anchors DGF 01, DGF 02, and DGF 03 into one BYOC-ready enterprise control plane (<span class="mono-inline">control.dgflabs.com</span>).`
+      }
+    ];
+
+    const CDK_STACKS = [
+      {
+        name: `DgfFoundationStack`,
+        subtitle: `Cryptography & Immutable Audit Root`,
+        invariant: `Every downstream bucket, secret, log group, and alert topic inherits encryption from a single customer-managed AWS KMS key.`,
+        prodSpecs: [
+          { k: `Key Management`, v: `Customer-managed AWS KMS CMK with automatic annual key rotation enabled.` },
+          { k: `Audit Storage`, v: `KMS-encrypted Amazon S3 audit and access-log buckets with S3 Object Lock (WORM) enabled automatically.` },
+          { k: `Control Plane Trail`, v: `Multi-region AWS CloudTrail with log-file integrity validation shipping to CloudWatch Logs.` },
+          { k: `Alerting`, v: `KMS-encrypted Amazon SNS security alert topics.` }
+        ],
+        devSpecs: [
+          { k: `Key Management`, v: `Customer-managed AWS KMS CMK with automatic annual key rotation enabled.` },
+          { k: `Audit Storage`, v: `KMS-encrypted Amazon S3 audit and access-log buckets (Object Lock relaxed for ephemeral dev teardown).` },
+          { k: `Control Plane Trail`, v: `Multi-region AWS CloudTrail with log-file integrity validation shipping to CloudWatch Logs.` },
+          { k: `Alerting`, v: `KMS-encrypted Amazon SNS security alert topics.` }
+        ]
+      },
+      {
+        name: `DgfNetworkStack`,
+        subtitle: `Strict 3-Tier 2-AZ VPC Isolation (10.40.0.0/16)`,
+        invariant: `Database storage sits in DataIsolated subnets with zero route to the internet or NAT Gateways.`,
+        prodSpecs: [
+          { k: `PublicIngress Tier`, v: `2-AZ internet-facing ALB + redundant NAT Gateways for high availability.` },
+          { k: `AppPrivateEgress Tier`, v: `ECS Fargate tasks running with AssignPublicIp: DISABLED behind private routing.` },
+          { k: `DataIsolated Tier`, v: `Amazon RDS PostgreSQL 16 with zero internet gateway or NAT route.` },
+          { k: `Perimeter Hygiene`, v: `Stripped default security group and KMS-encrypted VPC Flow Logs.` }
+        ],
+        devSpecs: [
+          { k: `PublicIngress Tier`, v: `2-AZ VPC topology (10.40.0.0/16) with ALB + NAT Gateway.` },
+          { k: `AppPrivateEgress Tier`, v: `ECS Fargate tasks running with AssignPublicIp: DISABLED.` },
+          { k: `DataIsolated Tier`, v: `Amazon RDS PostgreSQL 16 with zero internet or NAT route (identical isolation invariant).` },
+          { k: `Perimeter Hygiene`, v: `Stripped default security group and KMS-encrypted VPC Flow Logs.` }
+        ]
+      },
+      {
+        name: `DgfDataStack`,
+        subtitle: `Isolated Zero-PII Ledger & Secret Custody`,
+        invariant: `Zero plaintext .env files; secrets inject exclusively via exact-ARN IAM task execution roles.`,
+        prodSpecs: [
+          { k: `Database Engine`, v: `Graviton ARM64 Amazon RDS for PostgreSQL 16 on non-default port 5433 with rds.force_ssl = 1.` },
+          { k: `Resilience & Encryption`, v: `Multi-AZ deployment, deletion protection enabled, KMS storage encryption, automated encrypted backups.` },
+          { k: `Secret Isolation`, v: `AWS Secrets Manager (Foundation CMK) isolating DGF_CONDUIT_PRIVATE_KEY, DGF_API_KEY, DGF_OPERATOR_API_KEY, and RDS credentials.` },
+          { k: `Ledger Content`, v: `Zero personal identifiers, zero credentials, zero raw IP addresses, zero browsing histories.` }
+        ],
+        devSpecs: [
+          { k: `Database Engine`, v: `Graviton ARM64 Amazon RDS for PostgreSQL 16 on non-default port 5433 with rds.force_ssl = 1.` },
+          { k: `Resilience & Encryption`, v: `Single-AZ validation instance with KMS storage encryption and automated encrypted backups.` },
+          { k: `Secret Isolation`, v: `AWS Secrets Manager (Foundation CMK) with exact-ARN IAM task execution role injection.` },
+          { k: `Ledger Content`, v: `Identical zero-PII schema and SCOUT/Conduit state tables.` }
+        ]
+      },
+      {
+        name: `DgfComputeStack`,
+        subtitle: `Hardened Ingress & Stateless Fargate Runtime`,
+        invariant: `Stateless compute tier carries zero per-seat proxy or session state while enforcing Post-Quantum TLS.`,
+        prodSpecs: [
+          { k: `WAF & TLS Ingress`, v: `AWS WAFv2 (rate limiting + AWS Managed Rules) -> ALB enforcing 301 HTTPS redirect and ELBSecurityPolicy-TLS13-1-2-PQ-2025-09.` },
+          { k: `Container Hardening`, v: `Non-root ECS Fargate (10001:10001), read-only root filesystem, /healthz readiness probing.` },
+          { k: `Supply Chain & Rollback`, v: `Amazon ECR scan-on-push and ECS Deployment Circuit Breaker automatic rollback.` },
+          { k: `Telemetry & Ops`, v: `Structured JSON CloudWatch logging (dgf.enterprise) paired with operational RUNBOOK.md.` }
+        ],
+        devSpecs: [
+          { k: `WAF & TLS Ingress`, v: `Identical WAFv2 + ALB 301 redirect + Post-Quantum TLS policy (ELBSecurityPolicy-TLS13-1-2-PQ-2025-09).` },
+          { k: `Container Hardening`, v: `Non-root ECS Fargate (10001:10001), read-only root filesystem, /healthz probing.` },
+          { k: `Supply Chain & Rollback`, v: `Amazon ECR scan-on-push and ECS Deployment Circuit Breaker automatic rollback.` },
+          { k: `Telemetry & Ops`, v: `Structured JSON CloudWatch logging (dgf.enterprise) for pre-production verification.` }
+        ]
+      }
+    ];
+
+    // ═══ STATE & INTERACTIVE HANDLERS ═══
+
+    let currentCdkStack = 0;
+    let currentCdkStage = `prod`;
+
+    function setPhysicsMode(mode) {
+      const modes = [`static`, `dynamic`, `boundary`];
+      modes.forEach(function (m) {
+        const btn = document.getElementById(`phys-btn-${m}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, m === mode);
+          btn.setAttribute(`aria-selected`, m === mode ? `true` : `false`);
+        }
+      });
+      const data = PHYSICS_DATA[mode] || PHYSICS_DATA.static;
+      const container = document.getElementById(`physics-detail`);
+      if (!container) return;
+      const cellsHtml = data.cells.map(function (c) {
+        return `<div class="physics-cell"><span class="label">${c.k}</span><div style="font-size: 0.9375rem;">${c.v}</div></div>`;
+      }).join(``);
+      container.innerHTML = `<div style="display: grid; gap: var(--space-sm);"><h3 class="subhead">${data.title}</h3><p style="font-size: 0.9375rem; color: var(--on-surface-variant);">${data.summary}</p><div class="physics-grid">${cellsHtml}</div></div>`;
+    }
+
+    function setGeometryMode(mode) {
+      const modes = [`legacy`, `dgf`];
+      modes.forEach(function (m) {
+        const btn = document.getElementById(`geom-btn-${m}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, m === mode);
+          btn.setAttribute(`aria-selected`, m === mode ? `true` : `false`);
+        }
+      });
+      const data = GEOMETRY_DATA[mode] || GEOMETRY_DATA.dgf;
+      const diagWrap = document.getElementById(`geometry-diagram-container`);
+      const metricsWrap = document.getElementById(`geometry-metrics`);
+      if (diagWrap) {
+        diagWrap.innerHTML = `<div style="display: grid; gap: var(--space-sm);"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);"><span class="label">${data.kicker}</span><span class="kpi-caption">${data.caption}</span></div>${data.svg}</div>`;
+      }
+      if (metricsWrap) {
+        metricsWrap.innerHTML = data.metrics.map(function (m) {
+          return `<div class="callout-strip ${m.cls}"><span class="label">${m.k}</span><div style="font-weight: 600; font-size: 0.9375rem;">${m.v}</div></div>`;
+        }).join(``);
+      }
+    }
+
+    function renderGraphic(i) {
+      const beat = STEPS[i] || STEPS[0];
+      const kickerEl = document.getElementById(`diag-kicker`);
+      const planeEl = document.getElementById(`ro-plane`);
+      const invEl = document.getElementById(`ro-invariant`);
+      const custEl = document.getElementById(`ro-custody`);
+
+      if (kickerEl) kickerEl.textContent = beat.kicker;
+      if (planeEl) planeEl.textContent = beat.plane;
+      if (invEl) invEl.textContent = beat.invariant;
+      if (custEl) custEl.textContent = beat.custody;
+
+      const allZones = [`rect-dgf01`, `rect-dgf02`, `rect-dgf03`, `rect-dgf04`];
+      allZones.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const hit = beat.highlightZones.indexOf(id) !== -1;
+        el.classList.toggle(`is-highlighted`, hit);
+        el.classList.toggle(`is-dimmed`, !hit);
+      });
+
+      const allSubs = [
+        `sub-dnr`, `sub-bands`, `sub-crypto`,
+        `sub-gate`, `sub-scout`, `sub-radar`,
+        `sub-conduit`, `sub-mdm`, `sub-feed`,
+        `sub-foundation`, `sub-network`, `sub-data`, `sub-compute`
+      ];
+      allSubs.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle(`is-highlighted`, beat.activeSubs.indexOf(id) !== -1);
+      });
+
+      const allPipes = [`pipe-01-02`, `pipe-02-03`, `pipe-03-01`, `pipe-04-02`, `pipe-04-03`];
+      allPipes.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const active = beat.activePipes.indexOf(id) !== -1;
+        el.classList.toggle(`is-active`, active);
+        el.setAttribute(`marker-end`, active ? `url(#arrow-primary)` : `url(#arrow-neutral)`);
+      });
+
+      const pillBtns = document.querySelectorAll(`.beat-btn`);
+      pillBtns.forEach(function (btn, idx) {
+        btn.classList.toggle(`is-active`, idx === i);
+      });
+    }
+
+    function jumpToBeat(i) {
+      const targetStep = document.querySelector(`.scrolly .step[data-step="${i}"]`);
+      if (targetStep) {
+        targetStep.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+      activateStep(i);
+    }
+
+    function setScenario(idx) {
+      const sc = SCENARIOS[idx] || SCENARIOS[0];
+      SCENARIOS.forEach(function (_, i) {
+        const tab = document.getElementById(`sim-tab-${i}`);
+        if (tab) {
+          tab.classList.toggle(`is-active`, i === idx);
+          tab.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        }
+      });
+
+      const summaryEl = document.getElementById(`sim-summary`);
+      if (summaryEl) {
+        summaryEl.className = sc.bannerClass;
+        summaryEl.innerHTML = `<span class="label">Execution Trace</span><h3 class="subhead">${sc.headline}</h3><p style="font-size: 0.9375rem; color: var(--on-surface);">${sc.summary}</p>`;
+      }
+
+      const gridEl = document.getElementById(`sim-trace-grid`);
+      if (gridEl) {
+        gridEl.innerHTML = sc.stages.map(function (st) {
+          return `<article class="sim-stage-card ${st.cardCls}"><span class="label">${st.layer}</span><span class="sim-status-tag ${st.badgeCls}">${st.badge}</span><p style="font-size: 0.875rem; color: var(--on-surface-variant);">${st.detail}</p></article>`;
+        }).join(``);
+      }
+
+      const telEl = document.getElementById(`sim-telemetry-bar`);
+      if (telEl) {
+        telEl.innerHTML = sc.telemetry.map(function (t) {
+          return `<div class="readout-item"><span class="label">${t.k}</span><span class="readout-val">${t.v}</span></div>`;
+        }).join(``);
+      }
+    }
+
+    function filterMatrix(layerId) {
+      const keys = [`all`, `01`, `02`, `03`, `04`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`mat-btn-${k}`);
+        if (btn) btn.classList.toggle(`is-active`, k === layerId);
+      });
+
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+      const rows = layerId === `all` ? MATRIX_ROWS : MATRIX_ROWS.filter(function (r) { return r.id === layerId; });
+      tbody.innerHTML = rows.map(function (r) {
+        const cls = layerId !== `all` && r.id === layerId ? `is-selected` : ``;
+        return `<tr class="${cls}"><td class="mono-cell"><a class="layer-link" href="${r.href}">${r.layer} &rarr;</a></td><td>${r.role}</td><td>${r.owned}</td><td>${r.outside}</td><td>${r.anchor}</td><td>${r.handoffs}</td></tr>`;
+      }).join(``);
+    }
+
+    function selectCdkStack(idx) {
+      currentCdkStack = idx;
+      CDK_STACKS.forEach(function (_, i) {
+        const btn = document.getElementById(`cdk-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === idx);
+          btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        }
+      });
+      renderCdkPanel();
+    }
+
+    function setCdkStage(stage) {
+      currentCdkStage = stage;
+      [`prod`, `dev`].forEach(function (s) {
+        const btn = document.getElementById(`stage-btn-${s}`);
+        if (btn) btn.classList.toggle(`is-active`, s === stage);
+      });
+      renderCdkPanel();
+    }
+
+    function renderCdkPanel() {
+      const stack = CDK_STACKS[currentCdkStack] || CDK_STACKS[0];
+      const specs = currentCdkStage === `prod` ? stack.prodSpecs : stack.devSpecs;
+      const stageBadge = currentCdkStage === `prod`
+        ? `<span class="sim-status-tag tag-ok">stage=prod · S3 Object Lock + Multi-AZ</span>`
+        : `<span class="sim-status-tag tag-blue">stage=dev · Identical Security Invariants</span>`;
+
+      const panel = document.getElementById(`cdk-detail-panel`);
+      if (!panel) return;
+      const specCards = specs.map(function (sp) {
+        return `<div class="physics-cell"><span class="label">${sp.k}</span><div style="font-size: 0.9375rem;">${sp.v}</div></div>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="label">AWS CDK v2 Python Stack</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">${stack.name} — ${stack.subtitle}</h3>
+          </div>
+          ${stageBadge}
+        </div>
+        <div class="callout-strip">
+          <span class="label">Security Invariant</span>
+          <div style="font-size: 0.9375rem;">${stack.invariant}</div>
+        </div>
+        <div class="stack-spec-grid">${specCards}</div>
+      `;
+    }
+
+    // ═══ SCROLLYTELLING ENGINE ═══
+    const stepsEl = document.getElementById(`steps`);
+    const pillsEl = document.getElementById(`beat-pills`);
+    if (stepsEl && pillsEl) {
+      STEPS.forEach(function (s, i) {
+        const bulletList = s.bullets.map(function (b) { return `<li>${b}</li>`; }).join(``);
+        stepsEl.insertAdjacentHTML(`beforeend`,
+          `<div class="step" data-step="${i}"><div class="step-card">` +
+          `<span class="label">${s.kicker}</span>` +
+          `<h3>${s.title}</h3>` +
+          `<p>${s.body}</p>` +
+          `<ul class="step-bullets">${bulletList}</ul>` +
+          `</div></div>`);
+        pillsEl.insertAdjacentHTML(`beforeend`,
+          `<button type="button" class="beat-btn" onclick="jumpToBeat(${i})" aria-label="Show beat ${i + 1}">0${i + 1}</button>`);
+      });
+    }
+
+    const stepNodes = document.querySelectorAll(`.scrolly .step`);
+    function activateStep(i) {
+      stepNodes.forEach(function (n) { n.classList.remove(`is-active`); });
+      if (stepNodes[i]) stepNodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+
+    // Initial renders (safe even without scrollama)
+    setPhysicsMode(`static`);
+    setGeometryMode(`dgf`);
+    activateStep(0);
+    setScenario(0);
+    filterMatrix(`all`);
+    renderCdkPanel();
+
+    if (window.scrollama && stepNodes.length > 0) {
+      const sc = scrollama();
+      sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(function (resp) {
+        activateStep(resp.index);
+      });
+      window.addEventListener(`resize`, sc.resize);
+    } else if (`IntersectionObserver` in window && stepNodes.length > 0) {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            activateStep(Number(e.target.getAttribute(`data-step`)));
+          }
+        });
+      }, { rootMargin: `-45% 0px -45% 0px`, threshold: 0 });
+      stepNodes.forEach(function (n) { io.observe(n); });
+    }
+  </script>
+</body>
+</html>

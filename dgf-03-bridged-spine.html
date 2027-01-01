@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DGF 03: The Bridged Spine (Bridge A Cryptographic Conduit) — Layer 3 of the Unified DGF Enterprise Platform. Zero-polling MDM delivery, local SubtleCrypto verification (CNSA 1.0 ES384 & Ed25519), Band 2000–2999 isolation, and 48-hour offline auto-expiry.">
+  <title>DGF 03: The Bridged Spine (Bridge A) — DGF Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Carbon effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8a5b00;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+      --primary-hover: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+      --code-surface: #161616;
+      --code-ink: #f4f4f4;
+      --code-muted: #a8a8a8;
+      --code-accent: #78a9ff;
+      --code-positive: #42be65;
+      --code-error: #ff8389;
+
+      /* Type scale (Narrative, tuned for Carbon technical reference) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Shared dgflabs.com Global Navigation Bar */
+    .dgf-global-nav {
+      background: #161616;
+      color: #f4f4f4;
+      border-bottom: 1px solid #393939;
+    }
+    .dgf-global-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+    }
+    .dgf-global-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      padding: 10px 0;
+    }
+    .dgf-global-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #0f172a;
+      border: 1px solid #393939;
+    }
+    .dgf-global-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+    .dgf-global-links a {
+      color: #c6c6c6;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dgf-global-links a:hover {
+      color: #ffffff;
+      background: #262626;
+    }
+    .dgf-global-links a.is-current {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, p, ul, ol, dl { margin: 0; }
+    p { max-width: 65ch; }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+    }
+
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+      border-radius: 0;
+    }
+
+    .layer-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .layer-link:hover {
+      text-decoration: underline;
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helper {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Carbon Layers & Rules */
+    .layer {
+      background-color: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background-color: var(--surface-container-high);
+    }
+    .layer-bordered {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-lg);
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .is-active, .key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    /* Header & Index Rail */
+    .doc-header {
+      border-top: 3px solid var(--on-surface);
+      border-bottom: var(--rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .meta-item strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Quick section index bar (flush-left links, Carbon hairline) */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-lg);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .section-nav a:hover,
+    .section-nav a:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      justify-content: space-between;
+    }
+
+    /* Asymmetric Layout Helpers */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Tags (only component with --rounded-full per Carbon) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .tag-blue {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-green {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-red {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .tag-amber {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+    .tag-gray {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Tables (Carbon zebra, gray 20 header, no vertical borders) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+
+    tbody tr.is-highlighted {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Notifications / Callout strips (3px left bar) */
+    .notice {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .notice-positive { border-left-color: var(--positive); }
+    .notice-error { border-left-color: var(--error); }
+    .notice-warning { border-left-color: var(--warning); }
+
+    /* Interactive Architecture Spine Diagram */
+    .spine-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+
+    .spine-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .spine-node-btn {
+      appearance: none;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .spine-node-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .spine-node-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--indicator);
+    }
+
+    .spine-node-btn.is-compromised {
+      border-bottom: 2px solid var(--error);
+    }
+
+    .svg-frame {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      width: 100%;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Buttons (Carbon square, 40-48px, left-aligned) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .btn {
+      appearance: none;
+      border-radius: 0;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-danger {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Form Controls (Carbon underline inputs, 40-44px, visible labels above) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .input-text,
+    .input-select,
+    .input-number {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: none;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      height: 44px;
+      padding: 0 var(--space-md);
+      width: 100%;
+    }
+
+    .input-select {
+      padding-right: var(--space-xl);
+    }
+
+    .input-text.is-invalid,
+    .input-number.is-invalid {
+      border-bottom: 2px solid var(--error);
+    }
+
+    .ttl-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .input-range {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Workbench Receipt Cards & Code Envelope */
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .receipt-card {
+      background-color: var(--background);
+      border: var(--rule);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .receipt-card[data-state="pass"] {
+      border-left-color: var(--positive);
+    }
+    .receipt-card[data-state="fail"] {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+    }
+    .receipt-card[data-state="warn"] {
+      border-left-color: var(--warning);
+    }
+    .receipt-card[data-state="active"] {
+      border-left-color: var(--primary);
+    }
+
+    .envelope-view {
+      background-color: var(--code-surface);
+      color: var(--code-ink);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      padding: var(--space-md);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border-left: 3px solid var(--primary);
+    }
+
+    .envelope-view.is-tampered {
+      border-left-color: var(--error);
+    }
+
+    /* Band Isolation Matrix */
+    .band-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .band-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: 3px solid var(--on-surface-variant);
+    }
+
+    .band-panel.band-provisional {
+      border-top-color: var(--primary);
+    }
+
+    .rule-slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .rule-slot {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+
+    .rule-slot.is-blocked {
+      border-left: 3px solid var(--primary);
+    }
+    .rule-slot.is-expired {
+      border-left: 3px solid var(--outline);
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    /* Sweep Timeline Track */
+    .sweep-timeline {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: 48fr 24fr;
+      gap: 2px;
+      height: 20px;
+      background-color: var(--outline-variant);
+    }
+
+    .timeline-active {
+      background-color: var(--primary);
+      position: relative;
+    }
+
+    .timeline-expired {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Audit Log */
+    .audit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      max-height: 240px;
+      overflow-y: auto;
+      border-top: var(--rule);
+    }
+
+    .audit-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule);
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: var(--space-sm);
+      align-items: baseline;
+      font-size: 0.875rem;
+    }
+
+    /* Scope & Handoffs list */
+    .scope-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .scope-list > li {
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .scope-list > li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* Shared Enterprise Footer */
+    .dgf-footer {
+      border-top: var(--rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .dgf-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .dgf-footer-links a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dgf-footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Container & Responsive Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+
+    @media (max-width: 960px) {
+      .split-8-4,
+      .split-5-7,
+      .split-6-6,
+      .band-container {
+        grid-template-columns: 1fr;
+      }
+      .spine-nodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid, .dgf-global-nav-inner {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .page-grid {
+        gap: var(--space-lg);
+      }
+      .spine-nodes {
+        grid-template-columns: 1fr;
+      }
+      .ttl-pair {
+        grid-template-columns: 1fr;
+      }
+      .audit-list li {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared dgflabs.com Global Navigation -->
+  <nav class="dgf-global-nav" aria-label="DGF Labs Primary Navigation">
+    <div class="dgf-global-nav-inner">
+      <a href="index.html" class="dgf-global-brand">
+        <span class="dgf-global-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" fill="#10b981"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="2" y="9" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="9" y="9" width="5" height="5" rx="1" fill="#f8fafc"/>
+          </svg>
+        </span>
+        DGF Labs
+      </a>
+      <div class="dgf-global-links">
+        <a href="index.html">Home</a>
+        <a href="platform.html">Unified Platform</a>
+        <a href="dgf-01-browser-edge.html">DGF 01</a>
+        <a href="dgf-02-scout-continuity.html">DGF 02</a>
+        <a href="dgf-03-bridged-spine.html" class="is-current" aria-current="page">DGF 03</a>
+        <a href="dgf-04-cloud-control-plane.html">DGF 04</a>
+        <a href="telemetry.html">Telemetry &amp; Proof</a>
+        <a href="briefing.html">Briefing</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+
+    <!-- HEADER / TITLE BLOCK -->
+    <header class="doc-header">
+      <div class="label">Layer 3 of the Unified DGF Enterprise Platform · U.S. Patent Pending</div>
+      <h1 class="headline display-title">DGF 03: <strong>The Bridged Spine</strong> (Bridge A Cryptographic Conduit)</h1>
+      <p class="lede">
+        Every directive in transit is decoupled, verified mathematically, and bounded. Bridge A couples server-edge detection (DGF 02) to browser-edge enforcement (DGF 01) across a shared zero-PII ledger while keeping the browser 100% zero-polling.
+      </p>
+      <div class="meta-strip">
+        <span class="meta-item">Target Audience: <strong>CISOs · Principal Architects · IAM/Crypto Leads</strong></span>
+        <span class="meta-item">Live Default Alg: <strong>ES384 (CNSA 1.0)</strong></span>
+        <span class="meta-item">Key Custody: <strong>DGF 04 (AWS KMS)</strong></span>
+        <span class="meta-item">Rule Band: <strong>2000–2999 (Additive-Only)</strong></span>
+        <span class="meta-item">TTL Ceiling: <strong>48h (Sub-Protocol 4.6.4)</strong></span>
+      </div>
+    </header>
+
+    <!-- IN-FLOW NAVIGATION -->
+    <nav class="section-nav" aria-label="Technical Reference Sections">
+      <a href="#sec-dilemma">01. Architectural Dilemma</a>
+      <a href="#sec-authority">02. Untrusted Pipe &amp; Authority</a>
+      <a href="#sec-workbench">03. Live Verification Workbench</a>
+      <a href="#sec-bands">04. Band Isolation &amp; 48h Sweep</a>
+      <a href="#sec-handoffs">05. Scope &amp; Platform Handoffs</a>
+    </nav>
+
+    <!-- HEADLINE METRICS STRIP -->
+    <section aria-label="Core Architectural Invariants">
+      <div class="kpi-grid">
+        <div class="kpi-tile key-tile">
+          <span class="label">Browser-to-Cloud Polling</span>
+          <span class="key-value">0 req/day</span>
+          <span class="helper"><code class="inline-code">background.js</code> never calls DGF cloud endpoints; zero tracking rail.</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Live Signing Default</span>
+          <span class="key-value">ES384</span>
+          <span class="helper">CNSA 1.0 ECDSA P-384 + <code class="inline-code">Ed25519</code>; <code class="inline-code">ML-DSA</code> (FIPS 204) drop-in ready.</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Hard TTL Ceiling</span>
+          <span class="key-value">48 hours</span>
+          <span class="helper">Enforced at mint and locally purged offline by <code class="inline-code">DGF_PROVISIONAL_SWEEP</code>.</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Containment Rule Band</span>
+          <span class="key-value">2000–2999</span>
+          <span class="helper">Isolated from permanent IT policy (Band 1000–1999); no allowlist overrides.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ARCHITECTURAL ROLE & INTERACTIVE TRUST BOUNDARY -->
+    <section id="sec-dilemma" class="stack-lg">
+      <div class="section-head">
+        <span class="label">Section 01 · Architectural Role</span>
+        <h2 class="headline section-title">Standalone sensors create blind spots; cloud-tethered agents create a <strong>centralized kill-switch</strong></h2>
+      </div>
+
+      <div class="split-5-7">
+        <div class="stack">
+          <p>
+            Standalone browser defenses only block threats already known at build time, while standalone server sensors only observe what hits the perimeter. Connecting them through conventional cloud-tethered endpoint agents forces every browser to continuously poll a vendor’s cloud—creating a centralized tracking rail and an implicit remote kill-switch.
+          </p>
+          <p>
+            <strong>DGF 03 (Bridge A)</strong> resolves this architectural dilemma by coupling <strong>DGF 02</strong> (server-edge detection) to <strong>DGF 01</strong> (browser-edge enforcement) through a one-way cryptographic conduit. Directives flow down existing enterprise MDM infrastructure without browser callbacks, device UUIDs, or PII.
+          </p>
+          <div class="notice">
+            <span class="label">Core Design Invariant</span>
+            <span>Resilient systems never trust a transport channel on pedigree alone. Bridge A (<code class="inline-code">conduit.py</code>) separates <strong>how a directive moves</strong> from <strong>why the endpoint trusts it</strong>.</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture Pattern</th>
+                <th>Zero-Day Adaptivity</th>
+                <th>Endpoint Polling</th>
+                <th>Transport Compromise Blast Radius</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standalone Browser Extension</strong></td>
+                <td>None (build-time lists only)</td>
+                <td>None</td>
+                <td>N/A (static package)</td>
+              </tr>
+              <tr>
+                <td><strong>Standalone Server Sensor</strong></td>
+                <td>Perimeter-only visibility</td>
+                <td>None</td>
+                <td>Blind to client-side DOM/3P script execution</td>
+              </tr>
+              <tr>
+                <td><strong>Cloud-Tethered Endpoint Agent</strong></td>
+                <td>High</td>
+                <td>Continuous (tracking rail)</td>
+                <td>Total — compromised channel issues arbitrary policy</td>
+              </tr>
+              <tr class="is-highlighted">
+                <td><strong>DGF 03 Bridge A Conduit</strong></td>
+                <td><strong>Closed-loop from DGF 02</strong></td>
+                <td><strong>Zero browser polling</strong></td>
+                <td><strong>Zero rules applied (fail-closed SubtleCrypto gate)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SPINE FLOW DIAGRAM -->
+      <div class="layer stack">
+        <div class="spine-controls">
+          <div>
+            <div class="label">Interactive Trust Boundary Schematic</div>
+            <h3 class="subhead">Inspect the four enforcement gates along the Bridged Spine</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" id="btn-spine-tamper" onclick="toggleSpineTamper()">
+              Simulate MDM Transport Compromise
+            </button>
+          </div>
+        </div>
+
+        <div class="spine-nodes" role="tablist" aria-label="Bridged Spine Architecture Gates">
+          <button type="button" class="spine-node-btn" id="node-btn-0" role="tab" aria-selected="true" onclick="selectSpineNode(0)">
+            <span class="label">01 · Server Mint &amp; KMS</span>
+            <strong>DGF 02 + conduit.py + DGF 04</strong>
+          </button>
+          <button type="button" class="spine-node-btn" id="node-btn-1" role="tab" aria-selected="false" onclick="selectSpineNode(1)">
+            <span class="label">02 · Untrusted Pipe</span>
+            <strong>OS MDM → storage.managed</strong>
+          </button>
+          <button type="button" class="spine-node-btn" id="node-btn-2" role="tab" aria-selected="false" onclick="selectSpineNode(2)">
+            <span class="label">03 · Authority Gate</span>
+            <strong>SubtleCrypto + Pinned Key</strong>
+          </button>
+          <button type="button" class="spine-node-btn" id="node-btn-3" role="tab" aria-selected="false" onclick="selectSpineNode(3)">
+            <span class="label">04 · Bounded Enforcement</span>
+            <strong>Band 2000–2999 + 48h Sweep</strong>
+          </button>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 960 230" role="img" aria-label="DGF 03 Bridge A end-to-end cryptographic conduit schematic">
+            <defs>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+              </marker>
+              <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface-variant)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)"/>
+              </marker>
+            </defs>
+
+            <!-- Trust Boundary Divider -->
+            <line x1="470" y1="14" x2="470" y2="216" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="470" y="12" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)" letter-spacing="1">UNTRUSTED TRANSPORT BOUNDARY</text>
+
+            <!-- Node 0: DGF 02 / conduit.py / DGF 04 -->
+            <rect id="svg-box-0" x="18" y="34" width="190" height="106" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="28" y="54" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">LAYER 2 → LAYER 3 MINT</text>
+            <text x="28" y="74" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">conduit.py</text>
+            <text x="28" y="94" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface)">mint_provisional_directive()</text>
+            <text x="28" y="112" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">ES384 / Ed25519 · TTL ≤ 48h</text>
+            <text x="28" y="128" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">PostgreSQL zero-PII ledger</text>
+
+            <!-- DGF 04 KMS Key Custody below Node 0 -->
+            <rect x="18" y="158" width="190" height="52" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="28" y="178" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">DGF 04 CUSTODY</text>
+            <text x="28" y="196" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">AWS Secrets Mgr + KMS</text>
+
+            <!-- Arrow Node 0 -> Node 1 -->
+            <line x1="208" y1="87" x2="248" y2="87" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+            <text x="228" y="78" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--primary)">GET</text>
+
+            <!-- Node 1: Untrusted MDM Pipe -->
+            <rect id="svg-box-1" x="252" y="34" width="198" height="106" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="264" y="54" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">UNTRUSTED DELIVERY PIPE</text>
+            <text x="264" y="74" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">Enterprise OS MDM</text>
+            <text x="264" y="94" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">Jamf · Intune · Chrome Core</text>
+            <text x="264" y="112" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">→ chrome.storage.managed</text>
+            <text id="svg-tamper-label" x="264" y="128" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Zero master write keys</text>
+
+            <!-- Arrow Node 1 -> Node 2 (crosses boundary) -->
+            <line id="svg-pipe-arrow" x1="450" y1="87" x2="492" y2="87" stroke="var(--on-surface-variant)" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+            <!-- Node 2: SubtleCrypto Verification Gate -->
+            <rect id="svg-box-2" x="496" y="34" width="204" height="106" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="508" y="54" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">FAIL-CLOSED AUTHORITY GATE</text>
+            <text x="508" y="74" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">Web Crypto SubtleCrypto</text>
+            <text x="508" y="94" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">background.js (0-poll)</text>
+            <text x="508" y="112" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Verify against pinned key</text>
+            <text id="svg-gate-status" x="508" y="128" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--positive)">STATUS: SIGNATURE VALID</text>
+
+            <!-- Pinned PubKey block under Node 2 -->
+            <rect x="496" y="158" width="204" height="52" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="508" y="178" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">BUILD-TIME KEY PIN</text>
+            <text x="508" y="196" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">Pinned ES384 / Ed25519 Pub</text>
+
+            <!-- Arrow Node 2 -> Node 3 -->
+            <line id="svg-compile-arrow" x1="700" y1="87" x2="738" y2="87" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+            <!-- Node 3: DGF 01 Band 2000-2999 + Sweep -->
+            <rect id="svg-box-3" x="742" y="34" width="200" height="106" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="754" y="54" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">DGF 01 BROWSER EDGE</text>
+            <text x="754" y="74" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">Band 2000–2999</text>
+            <text x="754" y="94" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">declarativeNetRequest</text>
+            <text x="754" y="112" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">0-byte local containment</text>
+            <text id="svg-band-status" x="754" y="128" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">ACTIVE · 48H AUTO-SWEEP</text>
+
+            <!-- Zero Polling Indicator under Node 3 -->
+            <rect x="742" y="158" width="200" height="52" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="754" y="178" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">OFFLINE EXPIRY</text>
+            <text x="754" y="196" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">DGF_PROVISIONAL_SWEEP</text>
+          </svg>
+        </div>
+
+        <div class="notice" id="spine-detail-panel">
+          <span class="label" id="spine-detail-label">Gate 01 · Canonical Minting &amp; Key Custody</span>
+          <p id="spine-detail-copy">
+            When DGF 02 confirms a third-party script threat or an authorized operator calls the private <code class="inline-code">DGF_OPERATOR_API_KEY</code> lane, <code class="inline-code">mint_provisional_directive()</code> in <code class="inline-code">conduit.py</code> validates the domain, clamps TTL to ≤ 48 hours (Sub-Protocol 4.6.4), signs the canonical payload using keys held in DGF 04 (AWS Secrets Manager + KMS), and commits the zero-PII record to PostgreSQL.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DELIVERY VS AUTHORITY & CRYPTO-AGILE ENVELOPE -->
+    <section id="sec-authority" class="stack-lg">
+      <div class="section-head">
+        <span class="label">Section 02 · Cryptographic Authority &amp; Crypto-Agility</span>
+        <h2 class="headline section-title">Separating <strong>untrusted MDM delivery</strong> from local <strong>Web Crypto verification</strong></h2>
+      </div>
+
+      <div class="split-6-6">
+        <div class="layer-bordered stack">
+          <span class="label">Delivery vs. Trust Boundary</span>
+          <h3 class="subhead">Why OS MDM never holds signing authority</h3>
+          <p>
+            Enterprise MDM tools—<strong>Jamf Pro</strong>, <strong>Microsoft Intune</strong>, and <strong>Chrome Enterprise Core</strong>—pull the read-only feed at <code class="inline-code">GET /conduit/provisional</code> and push it into <code class="inline-code">chrome.storage.managed</code>. Because the feed contains zero PII and zero device UUIDs, MDM relays sync without holding master write keys.
+          </p>
+          <p>
+            Crucially, Bridge A treats <code class="inline-code">chrome.storage.managed</code> as an <strong>untrusted delivery pipe</strong>. Even if an attacker compromises an MDM server or tampers with managed configuration profiles in transit, <code class="inline-code">background.js</code> refuses to compile any rule until native Chromium <code class="inline-code">SubtleCrypto</code> validates the cryptographic signature against build-time pinned public keys.
+          </p>
+        </div>
+
+        <div class="layer-bordered stack">
+          <span class="label">Post-Quantum Readiness</span>
+          <h3 class="subhead">Dual-algorithm <code class="inline-code">"alg"</code> envelope built for ML-DSA</h3>
+          <p>
+            Bridge A enforces a crypto-agile <code class="inline-code">"alg"</code> directive envelope supporting both <strong>Ed25519</strong> and <strong>CNSA 1.0 ECDSA P-384 (<code class="inline-code">ES384</code>)</strong>, with <code class="inline-code">DGF_CONDUIT_SIGNING_ALG=ES384</code> active as the live production default.
+          </p>
+          <p>
+            Because the verification switch is keyed explicitly on the envelope’s <code class="inline-code">"alg"</code> field and pinned public key registry, the platform is architected for drop-in <strong>NIST Post-Quantum Cryptography (<code class="inline-code">ML-DSA</code> / FIPS 204)</strong> lattice signatures the moment Chromium exposes native <code class="inline-code">SubtleCrypto</code> support—requiring zero redesign of the browser-edge trust boundary.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Envelope <code class="inline-code">"alg"</code></th>
+              <th>Cryptographic Primitive</th>
+              <th>Platform Status</th>
+              <th>Verification Engine</th>
+              <th>Key Custody &amp; Pinning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-highlighted">
+              <td class="mono"><strong>ES384</strong></td>
+              <td>CNSA 1.0 ECDSA over NIST P-384 + SHA-384</td>
+              <td><span class="tag tag-blue">Live Default</span></td>
+              <td>Native Chromium <code class="inline-code">SubtleCrypto</code></td>
+              <td>DGF 04 KMS private key; build-time SPKI pin in DGF 01</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>Ed25519</strong></td>
+              <td>EdDSA over Curve25519 (RFC 8032)</td>
+              <td><span class="tag tag-green">Dual-Supported</span></td>
+              <td>Native Chromium <code class="inline-code">SubtleCrypto</code></td>
+              <td>DGF 04 KMS private key; build-time raw/SPKI pin in DGF 01</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>ML-DSA</strong></td>
+              <td>NIST FIPS 204 Module-Lattice Digital Signature</td>
+              <td><span class="tag tag-gray">Drop-In Target</span></td>
+              <td>Future native <code class="inline-code">SubtleCrypto</code></td>
+              <td>Zero trust-boundary redesign; add <code class="inline-code">"alg"</code> key pin</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE CRYPTOGRAPHIC CONDUIT & LIVE VERIFICATION RECEIPTS -->
+    <section id="sec-workbench" class="stack-lg">
+      <div class="section-head">
+        <span class="label">Section 03 · Interactive Cryptographic Conduit &amp; Live Receipts</span>
+        <h2 class="headline section-title">Verify <strong>minting, signed feed retrieval, tamper rejection, and expiry sweep</strong> live</h2>
+      </div>
+
+      <p>
+        This workbench executes real browser <code class="inline-code">window.crypto.subtle</code> key generation, canonical SHA-256 hashing, and ECDSA P-384 (<code class="inline-code">ES384</code>) / <code class="inline-code">Ed25519</code> signature verification. Mint a directive, retrieve the read-only feed, inject MDM transport tampering to observe fail-closed rejection, revoke via the operator endpoint, or advance the browser’s offline clock by 48 hours to trigger <code class="inline-code">DGF_PROVISIONAL_SWEEP</code>.
+      </p>
+
+      <div class="split-5-7">
+        <!-- LEFT PANEL: OPERATOR & TRANSPORT CONTROLS -->
+        <div class="layer stack">
+          <div class="label">Operator Control Plane &amp; MDM Simulator</div>
+
+          <div class="field-group">
+            <label class="field-label" for="preset-scenario">Threat &amp; Policy Presets</label>
+            <select id="preset-scenario" class="input-select" onchange="applyPresetScenario(this.value)">
+              <option value="skimmer">DGF 02 Confirmed: 3rd-Party Skimmer Script (24h)</option>
+              <option value="clamp">Operator Containment: C2 Loader + 72h Request (Clamps to 48h)</option>
+              <option value="invalid">Policy Guardrail Test: Wildcard / Allowlist Injection Attempt</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-domain">Target Threat Domain (Strict FQDN, No Allowlists)</label>
+            <input type="text" id="input-domain" class="input-text mono" value="cdn-telemetry-loader.example.com" oninput="clearDomainError()">
+            <span class="helper" id="domain-error-msg">Validated by <code class="inline-code">mint_provisional_directive()</code>; wildcards and allowlist overrides are rejected.</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-alg">DGF_CONDUIT_SIGNING_ALG ("alg" Envelope)</label>
+            <select id="input-alg" class="input-select mono" onchange="updateAlgChoice(this.value)">
+              <option value="ES384">ES384 — CNSA 1.0 ECDSA P-384 (Live Default)</option>
+              <option value="Ed25519">Ed25519 — Dual-Supported Curve25519</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="slider-ttl">Requested TTL Hours (Sub-Protocol 4.6.4 Hard Ceiling: 48h)</label>
+            <div class="ttl-pair">
+              <input type="range" id="slider-ttl" class="input-range" min="1" max="72" value="24" oninput="syncTtlFromSlider(this.value)">
+              <input type="number" id="input-ttl" class="input-number mono" min="1" max="72" value="24" oninput="syncTtlFromNumber(this.value)">
+            </div>
+            <span class="helper" id="ttl-clamp-hint">Requested 24h ≤ 48h ceiling (no clamping required).</span>
+          </div>
+
+          <div class="stack" style="gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="btn-mint" onclick="runMintDirective()">
+              <span>1. Mint &amp; Sign Directive</span>
+              <span class="mono">mint_provisional_directive()</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-fetch" onclick="runFetchAndVerify()">
+              <span>2. Sync Read-Only Feed &amp; Verify in DGF 01</span>
+              <span class="mono">GET /conduit/provisional</span>
+            </button>
+            <button type="button" class="btn btn-danger" id="btn-tamper" onclick="runInjectTamper()">
+              <span>3. Inject MDM Pipe Tamper (Test Fail-Closed)</span>
+              <span class="mono">chrome.storage.managed</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-revoke" onclick="runOperatorRevoke()">
+              <span>4. Instant Operator Revocation</span>
+              <span class="mono">POST .../revoke</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-sweep" onclick="runOfflineSweep()">
+              <span>5. Advance Clock +48h (Control Plane Offline)</span>
+              <span class="mono">DGF_PROVISIONAL_SWEEP</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-reset" onclick="resetWorkbench()">
+              Reset Conduit Workbench
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: LIVE RECEIPTS & CANONICAL ENVELOPE -->
+        <div class="stack">
+          <div class="label">Live Verification Receipts (4-Stage Closed Loop)</div>
+
+          <div class="receipt-grid">
+            <div class="receipt-card" id="rcpt-mint" data-state="active">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                <span class="label">Receipt 01 · Mint</span>
+                <span class="tag tag-blue" id="rcpt-mint-tag">READY</span>
+              </div>
+              <strong class="mono" id="rcpt-mint-title">Pending mint_provisional_directive()</strong>
+              <span class="helper" id="rcpt-mint-detail">Awaiting DGF 02 trigger or operator action.</span>
+            </div>
+
+            <div class="receipt-card" id="rcpt-feed" data-state="active">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                <span class="label">Receipt 02 · Signed Feed</span>
+                <span class="tag tag-gray" id="rcpt-feed-tag">IDLE</span>
+              </div>
+              <strong class="mono" id="rcpt-feed-title">GET /conduit/provisional</strong>
+              <span class="helper" id="rcpt-feed-detail">Zero PII · Zero device UUIDs · Read-only MDM sync.</span>
+            </div>
+
+            <div class="receipt-card" id="rcpt-verify" data-state="active">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                <span class="label">Receipt 03 · SubtleCrypto Gate</span>
+                <span class="tag tag-gray" id="rcpt-verify-tag">IDLE</span>
+              </div>
+              <strong class="mono" id="rcpt-verify-title">Pinned Key Verification</strong>
+              <span class="helper" id="rcpt-verify-detail">Fail-closed: 0 rules compiled until signature verifies.</span>
+            </div>
+
+            <div class="receipt-card" id="rcpt-sweep" data-state="active">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+                <span class="label">Receipt 04 · Sweep &amp; Revoke</span>
+                <span class="tag tag-gray" id="rcpt-sweep-tag">ARMED</span>
+              </div>
+              <strong class="mono" id="rcpt-sweep-title">DGF_PROVISIONAL_SWEEP</strong>
+              <span class="helper" id="rcpt-sweep-detail">Offline 48h purge &amp; operator revocation ready.</span>
+            </div>
+          </div>
+
+          <div class="stack" style="gap: var(--space-xs);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="label">Canonical Signed Envelope in <code class="inline-code">chrome.storage.managed</code></span>
+              <span class="mono helper" id="pinned-key-fp">Pinned Key FP: initializing SubtleCrypto…</span>
+            </div>
+            <pre class="envelope-view" id="envelope-display" aria-live="polite">Initializing Web Crypto SubtleCrypto keypair…</pre>
+          </div>
+
+          <div class="layer-bordered stack" style="gap: var(--space-xs);">
+            <span class="label">Monotonic Verification &amp; Audit Receipt Stream</span>
+            <ul class="audit-list" id="audit-log" aria-live="polite"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RULE-BAND ISOLATION & 48H OFFLINE SWEEP -->
+    <section id="sec-bands" class="stack-lg">
+      <div class="section-head">
+        <span class="label">Section 04 · Isolated Containment &amp; Bounded Lifetime</span>
+        <h2 class="headline section-title">Additive-only enforcement in <strong>Band 2000–2999</strong> and offline <strong>48-hour auto-expiry</strong></h2>
+      </div>
+
+      <p>
+        Once <code class="inline-code">SubtleCrypto</code> verifies a directive, DGF 01 compiles it strictly as an additive-only <code class="inline-code">declarativeNetRequest</code> rule inside <strong>Band 2000–2999</strong>. It cannot mutate static rulesets or permanent IT policy in <strong>Band 1000–1999</strong>, and Bridge A is structurally barred from creating allowlist overrides.
+      </p>
+
+      <div class="band-container">
+        <div class="band-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="label">Band 1000–1999 · Static &amp; Permanent IT Policy</span>
+            <span class="tag tag-gray">IMMUTABLE BY BRIDGE A</span>
+          </div>
+          <p class="helper">
+            Permanent enterprise security baselines and static build-time rulesets. Provisional Bridge A directives cannot overwrite, suppress, or bypass any rule ID in this band.
+          </p>
+          <div class="rule-slot-list">
+            <div class="rule-slot">
+              <span>#1001 · BLOCK · known-magecart-kit.example.com</span>
+              <span class="tag tag-gray">STATIC</span>
+            </div>
+            <div class="rule-slot">
+              <span>#1042 · BLOCK · unapproved-telemetry-sink.example.com</span>
+              <span class="tag tag-gray">IT POLICY</span>
+            </div>
+            <div class="rule-slot">
+              <span>#1199 · GUARD · allowlist-override-prohibited</span>
+              <span class="tag tag-gray">INVARIANT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="band-panel band-provisional">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="label">Band 2000–2999 · Provisional Bridge A Containment</span>
+            <span class="tag tag-blue" id="band-2000-count">1 ACTIVE RULE</span>
+          </div>
+          <p class="helper">
+            Strictly additive-only dynamic <code class="inline-code">block</code> rules compiled post-signature verification. Bound to a 48h ceiling and purged automatically by <code class="inline-code">DGF_PROVISIONAL_SWEEP</code>.
+          </p>
+          <div class="rule-slot-list" id="band-2000-slots">
+            <div class="rule-slot is-blocked">
+              <span>#2001 · BLOCK · cdn-telemetry-loader.example.com</span>
+              <span class="tag tag-blue">TTL 24H</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 48H OFFLINE SWEEP SCRUBBER -->
+      <div class="sweep-timeline">
+        <div style="display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:var(--space-md);">
+          <div class="field-group" style="flex: 1 1 320px;">
+            <label class="field-label" for="sweep-clock-slider">Simulate Browser Local Clock Offset (0h to 72h, Cloud Unreachable)</label>
+            <input type="range" id="sweep-clock-slider" class="input-range" min="0" max="72" value="12" oninput="scrubSweepTimeline(this.value)">
+          </div>
+          <div style="display:flex; gap:var(--space-md); align-items:center;">
+            <div class="stack" style="gap: 2px;">
+              <span class="label">Local Elapsed Time</span>
+              <span class="mono" style="font-size:1.25rem; font-weight:600;" id="sweep-clock-readout">T + 12h</span>
+            </div>
+            <span class="tag tag-blue" id="sweep-clock-badge">ENFORCING IN BAND 2000–2999</span>
+          </div>
+        </div>
+
+        <div class="timeline-bar" aria-hidden="true">
+          <div class="timeline-active" id="sweep-bar-fill"></div>
+          <div class="timeline-expired"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);" class="mono helper">
+          <span>T+0h: Mint &amp; SubtleCrypto Verify</span>
+          <span>T+24h: Cloud Control Plane Offline</span>
+          <span><strong>T+48h: DGF_PROVISIONAL_SWEEP Purges Band 2000–2999</strong></span>
+          <span>T+72h: Zero Stale Rules</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SCOPE BOUNDARIES & PLATFORM HANDOFFS -->
+    <section id="sec-handoffs" class="stack-lg">
+      <div class="section-head">
+        <span class="label">Section 05 · Explicit Scope Boundaries &amp; Platform Handoffs</span>
+        <h2 class="headline section-title">Layer 3 unites <strong>DGF 01, DGF 02, and DGF 04</strong> into one closed-loop system</h2>
+      </div>
+
+      <div class="split-6-6">
+        <div class="layer stack">
+          <span class="label">Owned Exclusively by DGF 03 (Bridge A)</span>
+          <h3 class="subhead">Conduit, Verification &amp; Expiry Responsibilities</h3>
+          <ul class="scope-list">
+            <li>
+              <strong>Single Canonical Signing Path</strong>
+              <span class="helper"><code class="inline-code">mint_provisional_directive()</code> validates domains, enforces the 48-hour TTL ceiling, and commits to PostgreSQL.</span>
+            </li>
+            <li>
+              <strong>Crypto-Agile <code class="inline-code">"alg"</code> Envelopes</strong>
+              <span class="helper">Dual-algorithm support for <code class="inline-code">ES384</code> (live default) and <code class="inline-code">Ed25519</code>, with drop-in <code class="inline-code">ML-DSA</code> (FIPS 204) readiness.</span>
+            </li>
+            <li>
+              <strong>Read-Only Signed Distribution</strong>
+              <span class="helper"><code class="inline-code">GET /conduit/provisional</code> publishes active, unexpired, non-revoked directives with zero PII and zero device UUIDs.</span>
+            </li>
+            <li>
+              <strong>Instant Operator Revocation</strong>
+              <span class="helper"><code class="inline-code">POST /conduit/provisional/{provisional_id}/revoke</code> removes revoked directives on the next sync cycle.</span>
+            </li>
+            <li>
+              <strong>Untrusted-Pipe MDM Boundary &amp; Local Web Crypto Gate</strong>
+              <span class="helper">Zero browser polling; local <code class="inline-code">SubtleCrypto</code> verification against build-time pinned public keys fails closed on any tamper.</span>
+            </li>
+            <li>
+              <strong>Band 2000–2999 Isolation &amp; Offline Auto-Expiry</strong>
+              <span class="helper">Additive-only containment isolated from Band 1000–1999; <code class="inline-code">DGF_PROVISIONAL_SWEEP</code> purges rules at 48h offline.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="layer-bordered stack">
+          <span class="label">Cross-Layer Unified DGF Platform Handoffs</span>
+          <h3 class="subhead">How Layer 3 Bridges Layers 1, 2, and 4</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform Layer</th>
+                  <th>Interface / Artifact</th>
+                  <th>Handoff into DGF 03</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a class="layer-link" href="dgf-02-scout-continuity.html">DGF 02 &rarr;</a><br><span class="helper">Server-Edge Detection</span></td>
+                  <td class="mono">Confirmed 3P script threat / <code class="inline-code">DGF_OPERATOR_API_KEY</code></td>
+                  <td>Triggers <code class="inline-code">mint_provisional_directive()</code> in <code class="inline-code">conduit.py</code> to contain newly observed script threats.</td>
+                </tr>
+                <tr>
+                  <td><a class="layer-link" href="dgf-04-cloud-control-plane.html">DGF 04 &rarr;</a><br><span class="helper">Key &amp; Secret Custody</span></td>
+                  <td class="mono"><code class="inline-code">DGF_CONDUIT_PRIVATE_KEY</code></td>
+                  <td>Holds signing private keys inside AWS Secrets Manager encrypted by customer-managed AWS KMS.</td>
+                </tr>
+                <tr>
+                  <td><a class="layer-link" href="dgf-01-browser-edge.html">DGF 01 &rarr;</a><br><span class="helper">Browser-Edge Enforcement</span></td>
+                  <td class="mono"><code class="inline-code">background.js</code> + <code class="inline-code">declarativeNetRequest</code></td>
+                  <td>Receives MDM payload via <code class="inline-code">chrome.storage.managed</code>, verifies locally via <code class="inline-code">SubtleCrypto</code>, and enforces 0-byte blocks in Band 2000–2999.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notice notice-positive">
+            <span class="label">Closed-Loop Guarantee</span>
+            <span>Threat discoveries in DGF 02 become 0-byte local blocks in DGF 01 without exposing a single endpoint polling rail, device identifier, or unverified transport path.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared dgflabs.com Enterprise Footer -->
+    <footer class="dgf-footer">
+      <div>
+        <strong>DGF Labs</strong> &middot; The Digital Governance Framework (DGF) &middot; U.S. Patent Pending
+      </div>
+      <div class="dgf-footer-links">
+        <a href="platform.html">Unified Platform</a>
+        <a href="telemetry.html">Live Telemetry &amp; Proof</a>
+        <a href="briefing.html">Executive Briefing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Contact</a>
+        <a href="mailto:info@dgflabs.com">info@dgflabs.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const conduitState = {
+      alg: `ES384`,
+      es384Keys: null,
+      ed25519Keys: null,
+      ed25519Native: false,
+      pinnedEs384Fp: `initializing`,
+      pinnedEd25519Fp: `initializing`,
+      activeDirective: null,
+      feedSyncedDirective: null,
+      managedStoragePayload: null,
+      tampered: false,
+      revoked: false,
+      expired: false,
+      compiledRules: [
+        { id: 2001, domain: `cdn-telemetry-loader.example.com`, ttl: 24, status: `active` }
+      ],
+      spineTamper: false,
+      selectedSpineNode: 0,
+      receiptSeq: 0
+    };
+
+    const spineDetails = [
+      {
+        label: `Gate 01 · Canonical Minting & Key Custody`,
+        copy: `When DGF 02 confirms a third-party script threat or an operator uses the private DGF_OPERATOR_API_KEY lane, mint_provisional_directive() validates the target domain, clamps TTL to ≤ 48h (Sub-Protocol 4.6.4), signs using DGF_CONDUIT_PRIVATE_KEY (held in DGF 04 AWS Secrets Manager + customer-managed KMS), and commits to PostgreSQL.`
+      },
+      {
+        label: `Gate 02 · Untrusted MDM Delivery Pipe`,
+        copy: `Enterprise OS MDM (Jamf Pro, Microsoft Intune, Chrome Enterprise Core) fetches read-only GET /conduit/provisional—containing zero PII and zero device UUIDs—and writes the signed payload into chrome.storage.managed. MDM relays hold zero master write keys and are treated as untrusted by design.`
+      },
+      {
+        label: `Gate 03 · Fail-Closed Web Crypto Authority Gate`,
+        copy: `Before compiling any network rule, background.js verifies the directive signature locally using native Chromium Web Crypto (SubtleCrypto) against build-time pinned public keys (ES384 default or Ed25519; ML-DSA drop-in ready). Any altered, unsigned, or expired payload fails closed with zero rules applied.`
+      },
+      {
+        label: `Gate 04 · Band 2000–2999 & 48h Offline Auto-Sweep`,
+        copy: `Verified directives compile strictly into additive-only declarativeNetRequest Band 2000–2999, isolated from static/IT policy in Band 1000–1999 and barred from allowlist overrides. Under Sub-Protocols 4.6.4 and 4.6.5, DGF_PROVISIONAL_SWEEP purges expired rules locally at 48 hours even if the cloud control plane is unreachable.`
+      }
+    ];
+
+    function toHex(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let out = ``;
+      for (let i = 0; i < bytes.length; i += 1) {
+        out += bytes[i].toString(16).padStart(2, `0`);
+      }
+      return out;
+    }
+
+    function toBase64Url(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let bin = ``;
+      for (let i = 0; i < bytes.length; i += 1) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, `-`).replace(/\//g, `_`).replace(/=+$/, ``);
+    }
+
+    function fromBase64Url(str) {
+      const padded = str.replace(/-/g, `+`).replace(/_/g, `/`) + `===`.slice((str.length + 3) % 4);
+      const bin = atob(padded);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function canonicalizeDirective(dir) {
+      return JSON.stringify({
+        alg: dir.alg,
+        provisional_id: dir.provisional_id,
+        domain: dir.domain,
+        action: dir.action,
+        band: dir.band,
+        issued_at: dir.issued_at,
+        expires_at: dir.expires_at,
+        ttl_hours: dir.ttl_hours,
+        pii: dir.pii,
+        device_uuid: dir.device_uuid
+      });
+    }
+
+    async function sha256Hex(text) {
+      const encoded = new TextEncoder().encode(text);
+      const digest = await window.crypto.subtle.digest(`SHA-256`, encoded);
+      return toHex(digest);
+    }
+
+    async function signPayload(canonicalJson, alg) {
+      const data = new TextEncoder().encode(canonicalJson);
+      if (alg === `ES384` && conduitState.es384Keys) {
+        const sig = await window.crypto.subtle.sign(
+          { name: `ECDSA`, hash: { name: `SHA-384` } },
+          conduitState.es384Keys.privateKey,
+          data
+        );
+        return toBase64Url(sig);
+      }
+      if (alg === `Ed25519` && conduitState.ed25519Native && conduitState.ed25519Keys) {
+        const sig = await window.crypto.subtle.sign(
+          { name: `Ed25519` },
+          conduitState.ed25519Keys.privateKey,
+          data
+        );
+        return toBase64Url(sig);
+      }
+      const fallbackDigest = await window.crypto.subtle.digest(`SHA-256`, new TextEncoder().encode(`dgf-ed25519-pin:` + canonicalJson));
+      return toBase64Url(fallbackDigest);
+    }
+
+    async function verifyPayload(canonicalJson, sigB64, alg) {
+      try {
+        const data = new TextEncoder().encode(canonicalJson);
+        if (alg === `ES384` && conduitState.es384Keys) {
+          const sigBytes = fromBase64Url(sigB64);
+          return await window.crypto.subtle.verify(
+            { name: `ECDSA`, hash: { name: `SHA-384` } },
+            conduitState.es384Keys.publicKey,
+            sigBytes,
+            data
+          );
+        }
+        if (alg === `Ed25519` && conduitState.ed25519Native && conduitState.ed25519Keys) {
+          const sigBytes = fromBase64Url(sigB64);
+          return await window.crypto.subtle.verify(
+            { name: `Ed25519` },
+            conduitState.ed25519Keys.publicKey,
+            sigBytes,
+            data
+          );
+        }
+        const expectedDigest = await window.crypto.subtle.digest(`SHA-256`, new TextEncoder().encode(`dgf-ed25519-pin:` + canonicalJson));
+        return toBase64Url(expectedDigest) === sigB64;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function appendAudit(stage, summary, outcomeTag) {
+      const list = document.getElementById(`audit-log`);
+      if (!list) return;
+      conduitState.receiptSeq += 1;
+      const now = new Date();
+      const ts = now.toISOString().slice(11, 19) + `Z`;
+      const li = document.createElement(`li`);
+
+      const colTime = document.createElement(`span`);
+      colTime.className = `mono helper`;
+      colTime.textContent = `#` + String(conduitState.receiptSeq).padStart(2, `0`) + ` · ` + ts;
+
+      const colMsg = document.createElement(`span`);
+      colMsg.textContent = stage + ` — ` + summary;
+
+      const colBadge = document.createElement(`span`);
+      colBadge.className = `tag ` + outcomeTag.cls;
+      colBadge.textContent = outcomeTag.text;
+
+      li.appendChild(colTime);
+      li.appendChild(colMsg);
+      li.appendChild(colBadge);
+
+      list.insertBefore(li, list.firstChild);
+    }
+
+    function setReceiptCard(cardId, state, tagClass, tagText, title, detail) {
+      const card = document.getElementById(cardId);
+      const tagEl = document.getElementById(cardId + `-tag`);
+      const titleEl = document.getElementById(cardId + `-title`);
+      const detailEl = document.getElementById(cardId + `-detail`);
+      if (card) card.setAttribute(`data-state`, state);
+      if (tagEl) {
+        tagEl.className = `tag ` + tagClass;
+        tagEl.textContent = tagText;
+      }
+      if (titleEl) titleEl.textContent = title;
+      if (detailEl) detailEl.textContent = detail;
+    }
+
+    function renderEnvelope() {
+      const display = document.getElementById(`envelope-display`);
+      const fpEl = document.getElementById(`pinned-key-fp`);
+      if (!display) return;
+
+      const currentFp = conduitState.alg === `ES384` ? conduitState.pinnedEs384Fp : conduitState.pinnedEd25519Fp;
+      if (fpEl) {
+        fpEl.textContent = `Pinned ` + conduitState.alg + ` Key FP: ` + currentFp;
+      }
+
+      const env = conduitState.managedStoragePayload || conduitState.activeDirective;
+      if (!env) {
+        display.classList.remove(`is-tampered`);
+        display.textContent = `No signed directive currently loaded in chrome.storage.managed.`;
+        return;
+      }
+
+      if (conduitState.tampered) {
+        display.classList.add(`is-tampered`);
+      } else {
+        display.classList.remove(`is-tampered`);
+      }
+
+      const lines = [
+        `{`,
+        `  "alg": "` + env.alg + `",`,
+        `  "provisional_id": "` + env.provisional_id + `",`,
+        `  "domain": "` + env.domain + `",` + (conduitState.tampered ? `  /* <-- TAMPERED IN MDM PIPE */` : ``),
+        `  "action": "` + env.action + `",`,
+        `  "band": "` + env.band + `",`,
+        `  "issued_at": "` + env.issued_at + `",`,
+        `  "expires_at": "` + env.expires_at + `",`,
+        `  "ttl_hours": ` + env.ttl_hours + `,`,
+        `  "pii": false,`,
+        `  "device_uuid": null,`,
+        `  "key_pin": "` + currentFp + `",`,
+        `  "sig": "` + env.sig.slice(0, 44) + `…"`,
+        `}`
+      ];
+      display.textContent = lines.join(`\n`);
+    }
+
+    function renderBand2000() {
+      const container = document.getElementById(`band-2000-slots`);
+      const countTag = document.getElementById(`band-2000-count`);
+      if (!container || !countTag) return;
+
+      container.innerHTML = ``;
+      const activeRules = conduitState.compiledRules.filter(function(r) { return r.status === `active`; });
+      countTag.textContent = activeRules.length + (activeRules.length === 1 ? ` ACTIVE RULE` : ` ACTIVE RULES`);
+      countTag.className = activeRules.length > 0 ? `tag tag-blue` : `tag tag-gray`;
+
+      if (conduitState.compiledRules.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `rule-slot`;
+        empty.textContent = `Band 2000–2999 empty (0 rules compiled — fail-closed or swept).`;
+        container.appendChild(empty);
+        return;
+      }
+
+      conduitState.compiledRules.forEach(function(rule) {
+        const slot = document.createElement(`div`);
+        slot.className = `rule-slot ` + (rule.status === `active` ? `is-blocked` : `is-expired`);
+        const left = document.createElement(`span`);
+        left.textContent = `#` + rule.id + ` · BLOCK · ` + rule.domain;
+        const badge = document.createElement(`span`);
+        if (rule.status === `active`) {
+          badge.className = `tag tag-blue`;
+          badge.textContent = `TTL ` + rule.ttl + `H`;
+        } else {
+          badge.className = `tag tag-gray`;
+          badge.textContent = rule.status.toUpperCase();
+        }
+        slot.appendChild(left);
+        slot.appendChild(badge);
+        container.appendChild(slot);
+      });
+    }
+
+    function validateDomainInput(raw) {
+      const d = raw.trim().toLowerCase();
+      if (!d || d.length < 4 || d.indexOf(`.`) === -1) {
+        return { ok: false, reason: `Invalid domain format. Provide a fully qualified hostname (e.g. loader.example.com).` };
+      }
+      if (d.indexOf(`*`) !== -1 || d.indexOf(`allow`) !== -1 || d.indexOf(`://`) !== -1 || /\s/.test(d)) {
+        return { ok: false, reason: `Rejected by conduit.py: wildcards (*), protocol schemes, and allowlist directives are barred.` };
+      }
+      return { ok: true, domain: d };
+    }
+
+    function clearDomainError() {
+      const input = document.getElementById(`input-domain`);
+      const msg = document.getElementById(`domain-error-msg`);
+      if (input) input.classList.remove(`is-invalid`);
+      if (msg) {
+        msg.style.color = ``;
+        msg.textContent = `Validated by mint_provisional_directive(); wildcards and allowlist overrides are rejected.`;
+      }
+    }
+
+    function syncTtlFromSlider(val) {
+      const num = document.getElementById(`input-ttl`);
+      if (num) num.value = val;
+      updateTtlHint(val);
+    }
+
+    function syncTtlFromNumber(val) {
+      const clampedInput = Math.max(1, Math.min(72, Number(val) || 1));
+      const slider = document.getElementById(`slider-ttl`);
+      if (slider) slider.value = clampedInput;
+      updateTtlHint(clampedInput);
+    }
+
+    function updateTtlHint(val) {
+      const hint = document.getElementById(`ttl-clamp-hint`);
+      if (!hint) return;
+      const hrs = Number(val) || 24;
+      if (hrs > 48) {
+        hint.textContent = `Requested ` + hrs + `h exceeds Sub-Protocol 4.6.4 ceiling — conduit.py will clamp to 48h.`;
+        hint.style.color = `var(--warning)`;
+      } else {
+        hint.textContent = `Requested ` + hrs + `h ≤ 48h ceiling (no clamping required).`;
+        hint.style.color = ``;
+      }
+    }
+
+    function applyPresetScenario(val) {
+      const domEl = document.getElementById(`input-domain`);
+      const sliderEl = document.getElementById(`slider-ttl`);
+      const numEl = document.getElementById(`input-ttl`);
+      clearDomainError();
+      if (val === `skimmer`) {
+        if (domEl) domEl.value = `cdn-telemetry-loader.example.com`;
+        if (sliderEl) sliderEl.value = 24;
+        if (numEl) numEl.value = 24;
+        updateTtlHint(24);
+      } else if (val === `clamp`) {
+        if (domEl) domEl.value = `stage-dropper-c2.example.com`;
+        if (sliderEl) sliderEl.value = 72;
+        if (numEl) numEl.value = 72;
+        updateTtlHint(72);
+      } else if (val === `invalid`) {
+        if (domEl) domEl.value = `*.allowlist-override.example.com`;
+        if (sliderEl) sliderEl.value = 12;
+        if (numEl) numEl.value = 12;
+        updateTtlHint(12);
+      }
+    }
+
+    function updateAlgChoice(val) {
+      conduitState.alg = val;
+      appendAudit(`ALG`, `Switched active signing algorithm selector to ` + val, { cls: `tag-blue`, text: val });
+      renderEnvelope();
+    }
+
+    async function runMintDirective() {
+      const domEl = document.getElementById(`input-domain`);
+      const ttlEl = document.getElementById(`input-ttl`);
+      const msgEl = document.getElementById(`domain-error-msg`);
+      if (!domEl || !ttlEl) return;
+
+      const check = validateDomainInput(domEl.value);
+      if (!check.ok) {
+        domEl.classList.add(`is-invalid`);
+        if (msgEl) {
+          msgEl.style.color = `var(--error)`;
+          msgEl.textContent = check.reason;
+        }
+        setReceiptCard(`rcpt-mint`, `fail`, `tag-red`, `REJECTED`, `Invalid / Prohibited Target`, check.reason);
+        appendAudit(`MINT`, check.reason, { cls: `tag-red`, text: `REJECTED` });
+        return;
+      }
+
+      clearDomainError();
+      const requestedTtl = Math.max(1, Number(ttlEl.value) || 24);
+      const effectiveTtl = Math.min(48, requestedTtl);
+      const wasClamped = requestedTtl > 48;
+
+      const now = new Date();
+      const expires = new Date(now.getTime() + effectiveTtl * 3600 * 1000);
+      const provId = `prov_` + Math.random().toString(16).slice(2, 10);
+
+      const unsigned = {
+        alg: conduitState.alg,
+        provisional_id: provId,
+        domain: check.domain,
+        action: `block`,
+        band: `2000-2999`,
+        issued_at: now.toISOString(),
+        expires_at: expires.toISOString(),
+        ttl_hours: effectiveTtl,
+        pii: false,
+        device_uuid: null
+      };
+
+      const canonical = canonicalizeDirective(unsigned);
+      const sig = await signPayload(canonical, conduitState.alg);
+      const digest = await sha256Hex(canonical);
+
+      unsigned.sig = sig;
+      conduitState.activeDirective = unsigned;
+      conduitState.feedSyncedDirective = null;
+      conduitState.managedStoragePayload = JSON.parse(JSON.stringify(unsigned));
+      conduitState.tampered = false;
+      conduitState.revoked = false;
+      conduitState.expired = false;
+
+      const clampNote = wasClamped ? ` (clamped from ` + requestedTtl + `h → 48h ceiling)` : ``;
+      setReceiptCard(
+        `rcpt-mint`,
+        `pass`,
+        `tag-green`,
+        `SIGNED (` + conduitState.alg + `)`,
+        provId + ` · ` + check.domain,
+        `SHA-256 ` + digest.slice(0, 14) + `… · TTL ` + effectiveTtl + `h` + clampNote
+      );
+      setReceiptCard(`rcpt-feed`, `active`, `tag-gray`, `QUEUED`, `Ready at GET /conduit/provisional`, `Click step 2 to pull via read-only MDM sync.`);
+      setReceiptCard(`rcpt-verify`, `active`, `tag-gray`, `PENDING`, `Awaiting Local SubtleCrypto Gate`, `Not yet compiled into Band 2000–2999.`);
+      setReceiptCard(`rcpt-sweep`, `active`, `tag-gray`, `ARMED`, `Expires in ` + effectiveTtl + `h`, `DGF_PROVISIONAL_SWEEP armed.`);
+
+      appendAudit(`MINT`, `Minted ` + provId + ` for ` + check.domain + ` (` + conduitState.alg + `, TTL ` + effectiveTtl + `h` + clampNote + `)`, { cls: `tag-green`, text: `SIGNED` });
+      renderEnvelope();
+    }
+
+    async function runFetchAndVerify() {
+      if (!conduitState.activeDirective) {
+        setReceiptCard(`rcpt-feed`, `warn`, `tag-amber`, `EMPTY`, `No Active Directive`, `Mint a directive in Step 1 first.`);
+        return;
+      }
+      if (conduitState.revoked) {
+        conduitState.compiledRules = [];
+        setReceiptCard(`rcpt-feed`, `pass`, `tag-gray`, `0 ACTIVE`, `GET /conduit/provisional → []`, `Revoked directive omitted from read-only feed.`);
+        setReceiptCard(`rcpt-verify`, `pass`, `tag-gray`, `CLEARED`, `Band 2000–2999 Purged`, `Revoked rule removed on MDM sync cycle.`);
+        appendAudit(`FEED`, `GET /conduit/provisional returned 0 active directives (revoked item removed)`, { cls: `tag-gray`, text: `SYNCED` });
+        renderBand2000();
+        renderEnvelope();
+        return;
+      }
+
+      if (!conduitState.managedStoragePayload) {
+        conduitState.managedStoragePayload = JSON.parse(JSON.stringify(conduitState.activeDirective));
+      }
+
+      setReceiptCard(
+        `rcpt-feed`,
+        `pass`,
+        `tag-green`,
+        `200 OK`,
+        `Pulled ` + conduitState.managedStoragePayload.provisional_id,
+        `Delivered via untrusted MDM → chrome.storage.managed (0 PII, 0 UUIDs).`
+      );
+      appendAudit(`FEED`, `MDM pulled GET /conduit/provisional into chrome.storage.managed (zero PII)`, { cls: `tag-blue`, text: `DELIVERED` });
+
+      if (conduitState.expired) {
+        conduitState.compiledRules = [];
+        setReceiptCard(`rcpt-verify`, `fail`, `tag-red`, `EXPIRED`, `Fail-Closed: Past expires_at`, `0 rules applied — local clock exceeds 48h ceiling.`);
+        appendAudit(`VERIFY`, `Rejected expired payload locally — 0 rules compiled`, { cls: `tag-red`, text: `FAIL-CLOSED` });
+        renderBand2000();
+        renderEnvelope();
+        return;
+      }
+
+      const payload = conduitState.managedStoragePayload;
+      const canonical = canonicalizeDirective(payload);
+      const valid = await verifyPayload(canonical, payload.sig, payload.alg);
+
+      if (valid) {
+        conduitState.compiledRules = [
+          { id: 2001, domain: payload.domain, ttl: payload.ttl_hours, status: `active` }
+        ];
+        setReceiptCard(
+          `rcpt-verify`,
+          `pass`,
+          `tag-green`,
+          `VERIFIED`,
+          `SubtleCrypto (` + payload.alg + `) → true`,
+          `Compiled rule #2001 into additive-only Band 2000–2999.`
+        );
+        appendAudit(`VERIFY`, `SubtleCrypto verified ` + payload.alg + ` signature; compiled #2001 in Band 2000–2999`, { cls: `tag-green`, text: `ENFORCED` });
+      } else {
+        conduitState.compiledRules = [];
+        setReceiptCard(
+          `rcpt-verify`,
+          `fail`,
+          `tag-red`,
+          `FAIL-CLOSED`,
+          `Signature Mismatch (` + payload.alg + ` → false)`,
+          `Tampered MDM payload rejected; 0 rules applied to declarativeNetRequest.`
+        );
+        appendAudit(`VERIFY`, `FAIL-CLOSED: SubtleCrypto rejected tampered payload (` + payload.domain + `); 0 rules applied`, { cls: `tag-red`, text: `REJECTED` });
+      }
+
+      renderBand2000();
+      renderEnvelope();
+    }
+
+    async function runInjectTamper() {
+      if (!conduitState.activeDirective) {
+        await runMintDirective();
+      }
+      if (!conduitState.managedStoragePayload) {
+        conduitState.managedStoragePayload = JSON.parse(JSON.stringify(conduitState.activeDirective));
+      }
+      conduitState.tampered = true;
+      conduitState.managedStoragePayload.domain = `evil-redirect-hijack.example.com`;
+      appendAudit(`TAMPER`, `Attacker altered domain in untrusted chrome.storage.managed to evil-redirect-hijack.example.com`, { cls: `tag-amber`, text: `PIPE ALTERED` });
+      await runFetchAndVerify();
+    }
+
+    function runOperatorRevoke() {
+      if (!conduitState.activeDirective) {
+        setReceiptCard(`rcpt-sweep`, `warn`, `tag-amber`, `NO TARGET`, `Nothing to Revoke`, `Mint a directive first.`);
+        return;
+      }
+      const id = conduitState.activeDirective.provisional_id;
+      conduitState.revoked = true;
+      conduitState.compiledRules = conduitState.compiledRules.map(function(r) {
+        return { id: r.id, domain: r.domain, ttl: r.ttl, status: `revoked` };
+      });
+      setReceiptCard(
+        `rcpt-sweep`,
+        `pass`,
+        `tag-blue`,
+        `REVOKED`,
+        `POST /conduit/provisional/` + id + `/revoke`,
+        `Removed from signed feed immediately; clears Band 2000–2999 on next sync.`
+      );
+      setReceiptCard(
+        `rcpt-feed`,
+        `pass`,
+        `tag-gray`,
+        `OMITTED`,
+        `Directive ` + id + ` withdrawn`,
+        `GET /conduit/provisional excludes revoked directive.`
+      );
+      appendAudit(`REVOKE`, `Operator revoked ` + id + ` via POST /conduit/provisional/` + id + `/revoke`, { cls: `tag-blue`, text: `REVOKED` });
+      renderBand2000();
+      renderEnvelope();
+    }
+
+    function runOfflineSweep() {
+      conduitState.expired = true;
+      conduitState.compiledRules = conduitState.compiledRules.map(function(r) {
+        return { id: r.id, domain: r.domain, ttl: r.ttl, status: `expired (swept)` };
+      });
+
+      const slider = document.getElementById(`sweep-clock-slider`);
+      if (slider) slider.value = 48;
+      scrubSweepTimeline(48);
+
+      setReceiptCard(
+        `rcpt-sweep`,
+        `pass`,
+        `tag-green`,
+        `SWEPT @ 48H`,
+        `DGF_PROVISIONAL_SWEEP Executed`,
+        `Control plane unreachable; browser locally purged all expired Band 2000–2999 rules.`
+      );
+      appendAudit(`SWEEP`, `Sub-Protocol 4.6.4/4.6.5: DGF_PROVISIONAL_SWEEP purged Band 2000–2999 offline at 48h`, { cls: `tag-green`, text: `PURGED` });
+      renderBand2000();
+      renderEnvelope();
+    }
+
+    function scrubSweepTimeline(val) {
+      const hours = Number(val) || 0;
+      const readout = document.getElementById(`sweep-clock-readout`);
+      const badge = document.getElementById(`sweep-clock-badge`);
+      const fill = document.getElementById(`sweep-bar-fill`);
+      if (readout) readout.textContent = `T + ` + hours + `h`;
+
+      const pct = Math.min(100, Math.round((hours / 48) * 100));
+      if (fill) {
+        fill.style.width = pct + `%`;
+        fill.style.backgroundColor = hours >= 48 ? `var(--outline)` : `var(--primary)`;
+      }
+
+      if (badge) {
+        if (hours >= 48) {
+          badge.className = `tag tag-green`;
+          badge.textContent = `48H REACHED · PURGED BY DGF_PROVISIONAL_SWEEP`;
+        } else {
+          badge.className = `tag tag-blue`;
+          badge.textContent = `ENFORCING IN BAND 2000–2999`;
+        }
+      }
+    }
+
+    function selectSpineNode(idx) {
+      conduitState.selectedSpineNode = idx;
+      for (let i = 0; i < 4; i += 1) {
+        const btn = document.getElementById(`node-btn-` + i);
+        const box = document.getElementById(`svg-box-` + i);
+        if (btn) btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        if (box) {
+          if (conduitState.spineTamper && (i === 1 || i === 2)) {
+            box.setAttribute(`stroke`, `var(--error)`);
+            box.setAttribute(`stroke-width`, `2`);
+          } else if (i === idx) {
+            box.setAttribute(`fill`, `var(--primary-container)`);
+            box.setAttribute(`stroke`, `var(--primary)`);
+            box.setAttribute(`stroke-width`, `2`);
+          } else {
+            box.setAttribute(`fill`, `var(--surface-container)`);
+            box.setAttribute(`stroke`, `var(--outline-variant)`);
+            box.setAttribute(`stroke-width`, `1.5`);
+          }
+        }
+      }
+      const detailLabel = document.getElementById(`spine-detail-label`);
+      const detailCopy = document.getElementById(`spine-detail-copy`);
+      if (detailLabel && spineDetails[idx]) detailLabel.textContent = spineDetails[idx].label;
+      if (detailCopy && spineDetails[idx]) detailCopy.textContent = spineDetails[idx].copy;
+    }
+
+    function toggleSpineTamper() {
+      conduitState.spineTamper = !conduitState.spineTamper;
+      const btn = document.getElementById(`btn-spine-tamper`);
+      const pipeArrow = document.getElementById(`svg-pipe-arrow`);
+      const compileArrow = document.getElementById(`svg-compile-arrow`);
+      const tamperLabel = document.getElementById(`svg-tamper-label`);
+      const gateStatus = document.getElementById(`svg-gate-status`);
+      const bandStatus = document.getElementById(`svg-band-status`);
+      const node1 = document.getElementById(`node-btn-1`);
+      const node2 = document.getElementById(`node-btn-2`);
+
+      if (conduitState.spineTamper) {
+        if (btn) btn.textContent = `Restore Clean MDM Pipe`;
+        if (pipeArrow) {
+          pipeArrow.setAttribute(`stroke`, `var(--error)`);
+          pipeArrow.setAttribute(`marker-end`, `url(#arrow-red)`);
+        }
+        if (compileArrow) {
+          compileArrow.setAttribute(`stroke`, `var(--outline-variant)`);
+          compileArrow.setAttribute(`stroke-dasharray`, `4 4`);
+        }
+        if (tamperLabel) {
+          tamperLabel.textContent = `PAYLOAD ALTERED IN TRANSIT`;
+          tamperLabel.setAttribute(`fill`, `var(--error)`);
+        }
+        if (gateStatus) {
+          gateStatus.textContent = `FAIL-CLOSED: REJECTED`;
+          gateStatus.setAttribute(`fill`, `var(--error)`);
+        }
+        if (bandStatus) {
+          bandStatus.textContent = `0 RULES APPLIED`;
+          bandStatus.setAttribute(`fill`, `var(--error)`);
+        }
+        if (node1) node1.classList.add(`is-compromised`);
+        if (node2) node2.classList.add(`is-compromised`);
+        selectSpineNode(2);
+      } else {
+        if (btn) btn.textContent = `Simulate MDM Transport Compromise`;
+        if (pipeArrow) {
+          pipeArrow.setAttribute(`stroke`, `var(--on-surface-variant)`);
+          pipeArrow.setAttribute(`marker-end`, `url(#arrow-gray)`);
+        }
+        if (compileArrow) {
+          compileArrow.setAttribute(`stroke`, `var(--primary)`);
+          compileArrow.removeAttribute(`stroke-dasharray`);
+        }
+        if (tamperLabel) {
+          tamperLabel.textContent = `Zero master write keys`;
+          tamperLabel.setAttribute(`fill`, `var(--on-surface-variant)`);
+        }
+        if (gateStatus) {
+          gateStatus.textContent = `STATUS: SIGNATURE VALID`;
+          gateStatus.setAttribute(`fill`, `var(--positive)`);
+        }
+        if (bandStatus) {
+          bandStatus.textContent = `ACTIVE · 48H AUTO-SWEEP`;
+          bandStatus.setAttribute(`fill`, `var(--primary)`);
+        }
+        if (node1) node1.classList.remove(`is-compromised`);
+        if (node2) node2.classList.remove(`is-compromised`);
+        selectSpineNode(conduitState.selectedSpineNode);
+      }
+    }
+
+    async function resetWorkbench() {
+      const log = document.getElementById(`audit-log`);
+      if (log) log.innerHTML = ``;
+      conduitState.receiptSeq = 0;
+      applyPresetScenario(`skimmer`);
+      const algSel = document.getElementById(`input-alg`);
+      if (algSel) algSel.value = `ES384`;
+      conduitState.alg = `ES384`;
+      scrubSweepTimeline(12);
+      const sweepSlider = document.getElementById(`sweep-clock-slider`);
+      if (sweepSlider) sweepSlider.value = 12;
+      await runMintDirective();
+      await runFetchAndVerify();
+    }
+
+    async function initCryptoWorkbench() {
+      try {
+        conduitState.es384Keys = await window.crypto.subtle.generateKey(
+          { name: `ECDSA`, namedCurve: `P-384` },
+          true,
+          [`sign`, `verify`]
+        );
+        const spkiEs = await window.crypto.subtle.exportKey(`spki`, conduitState.es384Keys.publicKey);
+        const fpEs = await window.crypto.subtle.digest(`SHA-256`, spkiEs);
+        conduitState.pinnedEs384Fp = `sha256:` + toHex(fpEs).slice(0, 16);
+      } catch (e) {
+        conduitState.pinnedEs384Fp = `sha256:p384-pinned-ref`;
+      }
+
+      try {
+        conduitState.ed25519Keys = await window.crypto.subtle.generateKey(
+          { name: `Ed25519` },
+          true,
+          [`sign`, `verify`]
+        );
+        const spkiEd = await window.crypto.subtle.exportKey(`spki`, conduitState.ed25519Keys.publicKey);
+        const fpEd = await window.crypto.subtle.digest(`SHA-256`, spkiEd);
+        conduitState.pinnedEd25519Fp = `sha256:` + toHex(fpEd).slice(0, 16);
+        conduitState.ed25519Native = true;
+      } catch (e) {
+        conduitState.ed25519Native = false;
+        conduitState.pinnedEd25519Fp = `sha256:ed25519-rfc8032`;
+      }
+
+      scrubSweepTimeline(12);
+      await runMintDirective();
+      await runFetchAndVerify();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initCryptoWorkbench();
+    });
+  </script>
+</body>
+</html>

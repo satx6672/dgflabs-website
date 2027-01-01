@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DGF 04: Enterprise AWS Cloud Control Plane — Layer 4 of the Unified DGF Enterprise Platform. 4-stack Python AWS CDK v2 architecture in us-east-2, 3-tier VPC isolation, Post-Quantum TLS, 94% Security Hub FSBP, 0 cdk-nag findings, and 3/3 Game Day drills.">
+  <title>DGF 04: Enterprise AWS Cloud Control Plane — DGF Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Carbon Page and Surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Semantic & Focus */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-tertiary: 3px solid var(--tertiary);
+      --indicator-error: 3px solid var(--error);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Shared dgflabs.com Global Navigation Bar */
+    .dgf-global-nav {
+      background: #161616;
+      color: #f4f4f4;
+      border-bottom: 1px solid #393939;
+    }
+    .dgf-global-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+    }
+    .dgf-global-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      padding: 10px 0;
+    }
+    .dgf-global-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #0f172a;
+      border: 1px solid #393939;
+    }
+    .dgf-global-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+    .dgf-global-links a {
+      color: #c6c6c6;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dgf-global-links a:hover {
+      color: #ffffff;
+      background: #262626;
+    }
+    .dgf-global-links a.is-current {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    /* Page layout */
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography helpers */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.1rem 0.35rem;
+    }
+    .layer-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .layer-link:hover {
+      text-decoration: underline;
+    }
+    .headline-split {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline-split strong {
+      font-weight: 600;
+    }
+    .display-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Section framing */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Masthead / Hero */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+    }
+    .masthead-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 0.625rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    /* Quick Jump Index Bar */
+    .index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .index-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .index-link:hover {
+      text-decoration: underline;
+    }
+
+    /* KPI / Assurance Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.is-indicated {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2.125rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Flat gray layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    /* Notification strips */
+    .notice-strip {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+      align-items: start;
+    }
+    .notice-strip.is-positive {
+      border-left: var(--indicator-tertiary);
+    }
+    .notice-strip.is-warning {
+      border-left: 3px solid var(--warning);
+    }
+    .notice-icon {
+      color: var(--primary);
+      margin-top: 2px;
+      display: inline-flex;
+    }
+    .notice-strip.is-positive .notice-icon { color: var(--tertiary); }
+    .notice-strip.is-warning .notice-icon { color: var(--warning); }
+
+    /* Buttons (Carbon square corners, left-aligned label, 44px+ touch target) */
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tab / Switcher Strips */
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Asymmetric 2-column grids */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Section 1: Platform Synthesis (DGF 01-04) */
+    .platform-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .platform-node {
+      background: var(--surface-container);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .platform-node:hover {
+      background: var(--surface-container-high);
+    }
+    .platform-node.is-active {
+      background: var(--surface-container);
+      border-bottom: var(--indicator);
+    }
+    .platform-node-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .platform-node-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Section 2: CDK Toolbar & Interactive SVG Architecture */
+    .cdk-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .segmented-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Diagram Container */
+    .arch-diagram-wrap {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .svg-zone {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-zone:hover rect.zone-box {
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .svg-zone.is-selected rect.zone-box {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .svg-zone.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Detail List Rows */
+    .detail-list {
+      display: grid;
+      gap: 0;
+    }
+    .detail-row {
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .detail-row:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* Tables (Carbon: zebra gray 10, gray 20 header, no vertical lines) */
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+    .carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    .carbon-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+    .carbon-table tbody tr {
+      border-bottom: var(--rule);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .carbon-table tbody tr.is-clickable {
+      cursor: pointer;
+    }
+    .carbon-table tbody tr.is-clickable:hover {
+      background: var(--surface-container-high);
+    }
+    .carbon-table tbody tr.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .carbon-table td {
+      padding: 0.75rem var(--space-md);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .td-mono {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+    .td-right {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+
+    /* Checklist (Section 6) */
+    .checklist-grid {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule);
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item.is-checked {
+      background: var(--surface-container);
+    }
+    .check-box-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      margin: -0.5rem 0 -0.5rem -0.5rem;
+    }
+    .check-input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Inline status message */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      min-height: 1.25rem;
+    }
+
+    /* Shared Enterprise Footer */
+    .dgf-footer {
+      border-top: var(--rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .dgf-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .dgf-footer-links a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dgf-footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .split-8-4,
+      .split-5-7,
+      .split-equal {
+        grid-template-columns: 1fr;
+      }
+      .platform-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell, .dgf-global-nav-inner {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .page-shell {
+        gap: var(--space-xl);
+      }
+      .platform-rail {
+        grid-template-columns: 1fr;
+      }
+      .check-item {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .check-tag-col {
+        grid-column: 2;
+      }
+      .layer {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared dgflabs.com Global Navigation -->
+  <nav class="dgf-global-nav" aria-label="DGF Labs Primary Navigation">
+    <div class="dgf-global-nav-inner">
+      <a href="index.html" class="dgf-global-brand">
+        <span class="dgf-global-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" fill="#10b981"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="2" y="9" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="9" y="9" width="5" height="5" rx="1" fill="#f8fafc"/>
+          </svg>
+        </span>
+        DGF Labs
+      </a>
+      <div class="dgf-global-links">
+        <a href="index.html">Home</a>
+        <a href="platform.html">Unified Platform</a>
+        <a href="dgf-01-browser-edge.html">DGF 01</a>
+        <a href="dgf-02-scout-continuity.html">DGF 02</a>
+        <a href="dgf-03-bridged-spine.html">DGF 03</a>
+        <a href="dgf-04-cloud-control-plane.html" class="is-current" aria-current="page">DGF 04</a>
+        <a href="telemetry.html">Telemetry &amp; Proof</a>
+        <a href="briefing.html">Briefing</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-meta-row">
+        <span class="mono-label">LAYER 4 · UNIFIED DGF ENTERPRISE PLATFORM · U.S. PATENT PENDING</span>
+        <span class="tag">AWS CDK v2 · Python IaC</span>
+        <span class="tag tag-neutral">Region: us-east-2 · 2 AZs</span>
+        <span class="tag tag-positive">Zero-PII Control Plane</span>
+      </div>
+
+      <div>
+        <h1 class="headline-split display-title">
+          Cloud Infrastructure Architecture &amp; <strong>Compliance Assurance</strong>
+        </h1>
+        <p class="prose">
+          <strong>DGF 04 (Enterprise AWS Cloud Control Plane)</strong> anchors the Unified DGF Enterprise Platform as a lean, customer-deployable governance and signaling plane. Built 100% as Infrastructure-as-Code in a 4-stack Python AWS CDK v2 repository, it eliminates per-seat cloud proxy bottlenecks and central PII custody—pushing enforcement to the browser edge while keeping cloud infrastructure reproducibly hardened.
+        </p>
+      </div>
+
+      <nav class="index-nav" aria-label="Document sections">
+        <a class="index-link" href="#sec-inversion">01 · Architectural Inversion</a>
+        <a class="index-link" href="#sec-topology">02 · 4-Stack CDK &amp; 3-Tier VPC</a>
+        <a class="index-link" href="#sec-controls">03 · Zero-Trust Controls</a>
+        <a class="index-link" href="#sec-assurance">04 · Assurance Receipts</a>
+        <a class="index-link" href="#sec-boundary">05 · Hosting Boundary &amp; GA Scope</a>
+        <a class="index-link" href="#sec-readiness">06 · BYOC Readiness Audit</a>
+      </nav>
+
+      <!-- Headline Assurance Metrics -->
+      <section aria-label="Verified Assurance Summary">
+        <div class="kpi-grid">
+          <div class="kpi-tile is-indicated">
+            <span class="mono-label">Static IaC Policy Gate</span>
+            <div class="kpi-value">0</div>
+            <div class="kpi-sub"><strong>cdk-nag production findings</strong> across all four synthesized CloudFormation stacks.</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="mono-label">AWS Security Hub FSBP v1.0.0</span>
+            <div class="kpi-value">94%</div>
+            <div class="kpi-sub">Verified posture score with <strong>0 Critical</strong> and <strong>0 High</strong> findings.</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="mono-label">Live AWS Game Day Drills</span>
+            <div class="kpi-value">3 / 3</div>
+            <div class="kpi-sub">Resilience, failover, and operational runbook drills executed and passed.</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="mono-label">Cloud Data Custody</span>
+            <div class="kpi-value">0 PII</div>
+            <div class="kpi-sub">Zero employee identifiers, zero credentials, zero raw IPs, zero browsing histories.</div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION 1: ARCHITECTURAL INVERSION & PLATFORM SYNTHESIS -->
+    <section id="sec-inversion" class="section-block">
+      <div class="section-head">
+        <span class="mono-label">01 · ARCHITECTURAL THESIS</span>
+        <h2 class="headline-split section-title">Reversing legacy cloud proxy geometry keeps governance <strong>lean and zero-custody</strong></h2>
+        <p class="prose-muted">
+          Legacy cybersecurity architectures roll policy governance, live traffic inspection, and user data inward into a centralized cloud store—concentrating breach blast radius and creating per-seat proxy bottlenecks. DGF 04 inverts that geometry across a four-layer platform.
+        </p>
+      </div>
+
+      <div class="split-equal">
+        <div class="layer">
+          <span class="mono-label">Stateless Compute Tier</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">ECS Fargate carries zero session or proxy state</h3>
+          <p class="prose-muted">
+            Container tasks run non-root (<span class="mono-code">10001:10001</span>) with a read-only root filesystem and zero per-seat proxy buffers. Horizontal scaling serves signaling and policy distribution without routing employee web payloads through central cloud memory.
+          </p>
+        </div>
+        <div class="layer">
+          <span class="mono-label">Stateful Zero-PII Ledger</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">PostgreSQL 16 holds cryptographic ledger state only</h3>
+          <p class="prose-muted">
+            The isolated Graviton RDS PostgreSQL 16 database is structurally zero-PII: it stores zero personal identifiers, zero user credentials, zero raw IP addresses, and zero browsing histories—eliminating the primary target of enterprise cloud data breaches.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="mono-label">Interactive Platform Synthesis — Select a Layer to Inspect Boundary</span>
+          <span class="mono-label" id="platform-boundary-badge">Active Layer: DGF 04</span>
+        </div>
+        <div class="platform-rail" role="tablist" aria-label="Unified DGF Enterprise Platform Layers">
+          <button type="button" class="platform-node" role="tab" aria-selected="false" data-layer="dgf01" onclick="selectPlatformLayer('dgf01')">
+            <span class="mono-label">Layer 1</span>
+            <span class="platform-node-title">DGF 01</span>
+            <span class="platform-node-role">Browser-Edge Membrane</span>
+          </button>
+          <button type="button" class="platform-node" role="tab" aria-selected="false" data-layer="dgf02" onclick="selectPlatformLayer('dgf02')">
+            <span class="mono-label">Layer 2</span>
+            <span class="platform-node-title">DGF 02</span>
+            <span class="platform-node-role">SCOUT v2.1 &amp; Three-Pass Continuity Gate</span>
+          </button>
+          <button type="button" class="platform-node" role="tab" aria-selected="false" data-layer="dgf03" onclick="selectPlatformLayer('dgf03')">
+            <span class="mono-label">Layer 3</span>
+            <span class="platform-node-title">DGF 03</span>
+            <span class="platform-node-role">Bridge A Cryptographic Conduit</span>
+          </button>
+          <button type="button" class="platform-node is-active" role="tab" aria-selected="true" data-layer="dgf04" onclick="selectPlatformLayer('dgf04')">
+            <span class="mono-label">Layer 4</span>
+            <span class="platform-node-title">DGF 04</span>
+            <span class="platform-node-role">Enterprise AWS Cloud Control Plane</span>
+          </button>
+        </div>
+
+        <div class="layer" id="platform-detail-panel" style="margin-top: var(--space-sm);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 4-STACK CDK v2 & 3-TIER VPC TOPOLOGY EXPLORER -->
+    <section id="sec-topology" class="section-block">
+      <div class="section-head">
+        <span class="mono-label">02 · INFRASTRUCTURE-AS-CODE TOPOLOGY</span>
+        <h2 class="headline-split section-title">Four-stack Python AWS CDK v2 architecture with <strong>strict 3-tier VPC isolation</strong></h2>
+        <p class="prose-muted">
+          Deployed in <span class="mono-code">us-east-2</span> across two Availability Zones (<span class="mono-code">10.40.0.0/16</span>), DGF 04 supports <span class="mono-code">stage=dev</span> and <span class="mono-code">stage=prod</span> deployment topologies while preserving identical cryptographic, network, and container security invariants across every stack.
+        </p>
+      </div>
+
+      <div class="cdk-toolbar">
+        <div class="control-group">
+          <span class="mono-label">Select CDK Stack Scope</span>
+          <div class="segmented-row" role="group" aria-label="CDK Stack Selector">
+            <button type="button" class="seg-btn is-active" data-stack="all" onclick="selectCdkStack('all')">All 4 Stacks</button>
+            <button type="button" class="seg-btn" data-stack="foundation" onclick="selectCdkStack('foundation')">01 · Foundation</button>
+            <button type="button" class="seg-btn" data-stack="network" onclick="selectCdkStack('network')">02 · Network</button>
+            <button type="button" class="seg-btn" data-stack="data" onclick="selectCdkStack('data')">03 · Data</button>
+            <button type="button" class="seg-btn" data-stack="compute" onclick="selectCdkStack('compute')">04 · Compute</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="mono-label">Deployment Stage Topology</span>
+          <div class="segmented-row" role="group" aria-label="Deployment Stage Toggle">
+            <button type="button" class="seg-btn is-active" data-stage="prod" onclick="selectStage('prod')">stage=prod</button>
+            <button type="button" class="seg-btn" data-stage="dev" onclick="selectStage('dev')">stage=dev</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-8-4">
+        <!-- Interactive Vector Topology Schematic -->
+        <div class="arch-diagram-wrap">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="mono-label">Interactive VPC &amp; Stack Schematic — Click Any Stack or Tier</span>
+            <span class="mono-label" id="svg-stage-readout">TOPOLOGY: STAGE=PROD · OBJECT LOCK &amp; MULTI-AZ ACTIVE</span>
+          </div>
+
+          <svg class="arch-svg" viewBox="0 0 820 470" role="img" aria-label="DGF 04 Four-Stack AWS CDK v2 and 3-Tier VPC Isolation Diagram">
+            <!-- Outer Cloud Region Frame -->
+            <rect x="12" y="12" width="796" height="446" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="24" y="32" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" letter-spacing="1">AWS REGION: US-EAST-2 (OHIO) · 2 AVAILABILITY ZONES · PYTHON AWS CDK V2</text>
+
+            <!-- STACK 1: DgfFoundationStack (Top Rail) -->
+            <g class="svg-zone" id="zone-foundation" data-zone="foundation" tabindex="0" role="button" aria-label="Inspect DgfFoundationStack" onclick="selectCdkStack('foundation')" onkeydown="handleZoneKey(event, 'foundation')">
+              <rect class="zone-box" x="24" y="44" width="772" height="86" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+              <text x="36" y="62" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">STACK 01 · DgfFoundationStack (CRYPTOGRAPHY &amp; IMMUTABLE AUDIT)</text>
+
+              <rect x="36" y="72" width="176" height="46" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="46" y="90" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">AWS KMS CMK</text>
+              <text x="46" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">Annual auto-rotation</text>
+
+              <rect x="224" y="72" width="186" height="46" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="234" y="90" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">S3 Audit &amp; Access Logs</text>
+              <text id="svg-s3-lock" x="234" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--tertiary)">S3 Object Lock: ENFORCED</text>
+
+              <rect x="422" y="72" width="182" height="46" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="432" y="90" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Multi-Region CloudTrail</text>
+              <text x="432" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">Log validation → CW Logs</text>
+
+              <rect x="616" y="72" width="168" height="46" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="626" y="90" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">SNS Security Alerts</text>
+              <text x="626" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">KMS-encrypted topics</text>
+            </g>
+
+            <!-- STACK 2: DgfNetworkStack (3-Tier VPC Frame) -->
+            <g class="svg-zone" id="zone-network" data-zone="network" tabindex="0" role="button" aria-label="Inspect DgfNetworkStack" onclick="selectCdkStack('network')" onkeydown="handleZoneKey(event, 'network')">
+              <rect class="zone-box" x="24" y="144" width="772" height="302" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text x="36" y="164" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">STACK 02 · DgfNetworkStack · VPC 10.40.0.0/16 (2 AZs · STRIPPED DEFAULT SG · KMS VPC FLOW LOGS)</text>
+
+              <!-- Tier 1: PublicIngress -->
+              <rect x="36" y="178" width="224" height="254" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="46" y="196" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--on-surface)">TIER 1 · PublicIngress</text>
+              <text x="46" y="210" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Internet-Facing ALB + NAT GW</text>
+
+              <!-- Tier 2: AppPrivateEgress -->
+              <rect x="272" y="178" width="256" height="254" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="282" y="196" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--on-surface)">TIER 2 · AppPrivateEgress</text>
+              <text x="282" y="210" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">AssignPublicIp: DISABLED · Private</text>
+
+              <!-- Tier 3: DataIsolated -->
+              <rect x="540" y="178" width="244" height="254" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="550" y="196" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--on-surface)">TIER 3 · DataIsolated</text>
+              <text x="550" y="210" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--error)">Zero Internet · Zero NAT Route</text>
+            </g>
+
+            <!-- STACK 4: DgfComputeStack (spans Tier 1 & Tier 2 inside VPC) -->
+            <g class="svg-zone" id="zone-compute" data-zone="compute" tabindex="0" role="button" aria-label="Inspect DgfComputeStack" onclick="selectCdkStack('compute')" onkeydown="handleZoneKey(event, 'compute')">
+              <rect class="zone-box" x="46" y="224" width="472" height="196" fill="transparent" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 3" />
+              <text x="56" y="240" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--primary)">STACK 04 · DgfComputeStack</text>
+
+              <!-- WAFv2 -->
+              <rect x="56" y="252" width="192" height="58" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="66" y="270" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">AWS WAFv2 Perimeter</text>
+              <text x="66" y="286" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Rate limit + AWS Managed Rules</text>
+              <text x="66" y="300" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Blocks hostile ingress pre-ALB</text>
+
+              <!-- ALB -->
+              <rect x="56" y="324" width="192" height="84" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="66" y="342" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Application Load Balancer</text>
+              <text x="66" y="358" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">HTTP → HTTPS 301 Redirect</text>
+              <text x="66" y="373" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--primary)">Post-Quantum TLS via ACM:</text>
+              <text x="66" y="387" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--on-surface)">TLS13-1-2-PQ-2025-09</text>
+
+              <!-- Flow Arrow WAF -> ALB -->
+              <line x1="152" y1="310" x2="152" y2="324" stroke="var(--primary)" stroke-width="1.5" />
+
+              <!-- ECS Fargate -->
+              <rect x="282" y="252" width="226" height="156" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="294" y="272" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--on-surface)">ECS Fargate (Stateless)</text>
+              <text x="294" y="290" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">UID/GID: 10001:10001 (non-root)</text>
+              <text x="294" y="306" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Root FS: Read-Only · /healthz</text>
+              <text x="294" y="322" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">ECR Scan-on-Push + Circuit Breaker</text>
+              <text x="294" y="338" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">JSON Logs: dgf.enterprise</text>
+              <rect x="294" y="354" width="202" height="40" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="304" y="371" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="var(--on-surface)">Zero Per-Seat Proxy State</text>
+              <text x="304" y="385" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--on-surface-variant)">Governance &amp; signaling only</text>
+
+              <!-- Flow Arrow ALB -> ECS -->
+              <line x1="248" y1="362" x2="282" y2="362" stroke="var(--primary)" stroke-width="1.5" />
+            </g>
+
+            <!-- STACK 3: DgfDataStack (Tier 3 DataIsolated) -->
+            <g class="svg-zone" id="zone-data" data-zone="data" tabindex="0" role="button" aria-label="Inspect DgfDataStack" onclick="selectCdkStack('data')" onkeydown="handleZoneKey(event, 'data')">
+              <rect class="zone-box" x="550" y="224" width="224" height="196" fill="transparent" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3" />
+              <text x="560" y="240" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--tertiary)">STACK 03 · DgfDataStack</text>
+
+              <!-- RDS PostgreSQL 16 -->
+              <rect x="560" y="252" width="204" height="92" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="570" y="270" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Graviton RDS PostgreSQL 16</text>
+              <text x="570" y="286" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">Port 5433 · rds.force_ssl = 1</text>
+              <text x="570" y="301" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--on-surface-variant)">KMS Encrypted · Auto Backups</text>
+              <text id="svg-rds-ha" x="570" y="316" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--tertiary)">Multi-AZ + DelProt: ENFORCED</text>
+              <text x="570" y="332" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="var(--on-surface)">Zero-PII Ledger Schema</text>
+
+              <!-- Secrets Manager -->
+              <rect x="560" y="354" width="204" height="56" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="570" y="372" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">AWS Secrets Manager</text>
+              <text x="570" y="388" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--on-surface-variant)">CMK Encrypted · Exact-ARN IAM</text>
+              <text x="570" y="401" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--on-surface-variant)">Zero plaintext .env files</text>
+
+              <!-- Flow Arrow ECS -> RDS (Port 5433 TLS) -->
+              <line x1="508" y1="298" x2="560" y2="298" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="515" y="292" font-family="IBM Plex Mono, monospace" font-size="8" fill="var(--tertiary)">5433/TLS</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adjacent Stack Specification Drawer -->
+        <aside class="layer" aria-live="polite" id="cdk-spec-panel">
+          <!-- Populated dynamically -->
+        </aside>
+      </div>
+
+      <!-- Zero-Custody Storage Boundary Table -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">Zero-Custody Data &amp; State Boundary</h3>
+        <div class="table-scroll">
+          <table class="carbon-table">
+            <thead>
+              <tr>
+                <th>Platform Tier</th>
+                <th>State Model</th>
+                <th>Permitted Artifacts</th>
+                <th>Structurally Excluded (Zero Custody)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ECS Fargate Compute</strong><br><span class="mono-label">AppPrivateEgress</span></td>
+                <td class="td-mono">Stateless</td>
+                <td>Ephemeral policy signaling, cryptographic conduit coordination, <span class="mono-code">/healthz</span> probes, structured JSON telemetry (<span class="mono-code">dgf.enterprise</span>).</td>
+                <td>Per-seat proxy buffers, user session caches, local writable state (read-only root filesystem), plaintext <span class="mono-code">.env</span> secrets.</td>
+              </tr>
+              <tr>
+                <td><strong>Graviton RDS PostgreSQL 16</strong><br><span class="mono-label">DataIsolated · Port 5433</span></td>
+                <td class="td-mono">Stateful (Zero-PII)</td>
+                <td>Cryptographic ledger records, tenant control metadata, policy state hashes encrypted at rest via Foundation KMS CMK.</td>
+                <td>Personal identifiers (PII), user credentials, raw employee IP addresses, and employee browsing histories.</td>
+              </tr>
+              <tr>
+                <td><strong>Foundation Audit Buckets</strong><br><span class="mono-label">DgfFoundationStack</span></td>
+                <td class="td-mono">Immutable Audit</td>
+                <td>Multi-region CloudTrail integrity logs, ALB/S3 access logs, KMS-encrypted VPC Flow Logs (Object Lock in <span class="mono-code">stage=prod</span>).</td>
+                <td>Unencrypted logs, mutable production audit trails, employee traffic payloads.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ZERO-TRUST CONTROLS MATRIX -->
+    <section id="sec-controls" class="section-block">
+      <div class="section-head">
+        <span class="mono-label">03 · DEFENSE-IN-DEPTH CONTROLS</span>
+        <h2 class="headline-split section-title">Hardened zero-trust invariants enforced from <strong>WAFv2 perimeter to PostgreSQL 16</strong></h2>
+        <p class="prose-muted">
+          Filter by control plane domain and select any control row to inspect its exact CDK enforcement specification, the attack vector mitigated, and how it is verified.
+        </p>
+      </div>
+
+      <div class="tab-strip" role="tablist" aria-label="Control Domain Filter">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-filter="all" onclick="filterControls('all')">All Controls (8)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="perimeter" onclick="filterControls('perimeter')">Perimeter &amp; PQ-TLS</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="compute" onclick="filterControls('compute')">Compute &amp; Container</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="data" onclick="filterControls('data')">Data &amp; Secret Custody</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="audit" onclick="filterControls('audit')">Crypto, Network &amp; IAM</button>
+      </div>
+
+      <div class="split-8-4">
+        <div class="table-scroll">
+          <table class="carbon-table" aria-label="Zero-Trust Controls Matrix">
+            <thead>
+              <tr>
+                <th>Control ID</th>
+                <th>Hardened Component</th>
+                <th>Stack</th>
+                <th>Enforced Invariant</th>
+              </tr>
+            </thead>
+            <tbody id="controls-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="layer" id="control-inspector" aria-live="polite">
+          <!-- Populated dynamically -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VERIFIED ASSURANCE RECEIPTS -->
+    <section id="sec-assurance" class="section-block">
+      <div class="section-head">
+        <span class="mono-label">04 · COMPLIANCE &amp; RESILIENCE RECEIPTS</span>
+        <h2 class="headline-split section-title">Verifiable assurance telemetry across <strong>static synthesis, cloud posture, and live failover</strong></h2>
+        <p class="prose-muted">
+          DGF 04 pairs static Infrastructure-as-Code verification with live AWS posture scoring and executed failure drills—eliminating unverified security claims and static human access keys.
+        </p>
+      </div>
+
+      <div class="split-5-7">
+        <div class="layer" style="display: grid; gap: var(--space-sm);">
+          <div>
+            <h3 class="subhead">Verified Assurance Gate Attainment</h3>
+            <span class="mono-label">Percent Passing / Compliance Attainment Across 4 Controls</span>
+          </div>
+          <div class="chart-box" style="min-height: 300px;">
+            <canvas id="assuranceChart" aria-label="Verified Assurance Gate Attainment Chart"></canvas>
+          </div>
+          <p class="prose-muted" style="font-size: 0.8125rem;">
+            Source: DGF 04 CDK synthesis gate, AWS Security Hub FSBP v1.0.0 telemetry, live AWS Game Day operational records, and IAM credential audit.
+          </p>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="tab-strip" role="tablist" aria-label="Assurance Receipt Details">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-receipt="nag" onclick="selectReceipt('nag')">cdk-nag (0)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-receipt="fspb" onclick="selectReceipt('fspb')">Security Hub (94%)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-receipt="gameday" onclick="selectReceipt('gameday')">Game Day (3/3)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-receipt="sts" onclick="selectReceipt('sts')">STS Admin (0 Keys)</button>
+          </div>
+
+          <div class="layer" id="receipt-detail-panel" aria-live="polite">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OPERATIONAL HOSTING BOUNDARY, BYOC & SCOPED GA MILESTONES -->
+    <section id="sec-boundary" class="section-block">
+      <div class="section-head">
+        <span class="mono-label">05 · HOSTING BOUNDARY &amp; GA TRANSPARENCY</span>
+        <h2 class="headline-split section-title">Transparent separation between <strong>current verified posture and scoped GA milestones</strong></h2>
+        <p class="prose-muted">
+          Enterprise buyers require unambiguous clarity on where workloads execute today versus customer-dedicated Bring Your Own Cloud (BYOC) GA milestones.
+        </p>
+      </div>
+
+      <div class="notice-strip">
+        <span class="notice-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+        <div>
+          <h3 class="subhead">Production Hosting Boundary &amp; BYOC Deployment Model</h3>
+          <p class="prose-muted">
+            The 4-stack Python AWS CDK v2 repository defines the isolated, customer-deployable enterprise cloud control plane (<span class="mono-code">control.dgflabs.com</span>). Because it is clean Infrastructure-as-Code, enterprises can deploy the entire control plane directly inside their own accredited AWS VPC (BYOC), inheriting their existing cloud security boundary and data residency controls. Concurrently, continuous day-to-day soak and perimeter telemetry currently execute on an always-on Render web service and managed PostgreSQL instance running the identical <span class="mono-code">SCOUT</span> and <span class="mono-code">Conduit</span> codebase.
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+        <span class="mono-label">Filter Scope Matrix</span>
+        <div class="segmented-row" role="group" aria-label="Scope Matrix Filter">
+          <button type="button" class="seg-btn is-active" data-scope="all" onclick="filterScope('all')">All Domains</button>
+          <button type="button" class="seg-btn" data-scope="current" onclick="filterScope('current')">Current Verified Posture</button>
+          <button type="button" class="seg-btn" data-scope="ga" onclick="filterScope('ga')">Scoped GA Milestones</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="carbon-table" aria-label="Current Production Posture versus Scoped GA Milestones">
+          <thead>
+            <tr>
+              <th>Operational Domain</th>
+              <th>Current Verified Posture</th>
+              <th>Scoped GA Milestone</th>
+            </tr>
+          </thead>
+          <tbody id="scope-tbody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CISO & ARCHITECT BYOC READINESS CHECKLIST -->
+    <section id="sec-readiness" class="section-block">
+      <div class="section-head">
+        <span class="mono-label">06 · CISO &amp; INFRASTRUCTURE LEAD PRE-DEPLOYMENT AUDIT</span>
+        <h2 class="headline-split section-title">Interactive BYOC verification checklist for <strong>accredited AWS VPC deployment</strong></h2>
+        <p class="prose-muted">
+          Track architectural sign-off items ahead of deploying DGF 04 into your enterprise AWS account. Progress persists locally across browser sessions.
+        </p>
+      </div>
+
+      <div class="layer" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <span class="mono-label">BYOC Pre-Flight Completion</span>
+          <div style="display: flex; align-items: baseline; gap: var(--space-md); margin-top: var(--space-xs);">
+            <span class="kpi-value" style="margin: 0;" id="checklist-score">0 / 6</span>
+            <span class="tag tag-neutral" id="checklist-status-tag">Pending Review</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="exportAssuranceSummary()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Export Assurance Summary (.txt)</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-checklist-btn" onclick="resetChecklist(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reset Checklist</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="inline-status" id="checklist-feedback" aria-live="polite">
+        Select any verification gate below to record CISO or AWS Infrastructure Lead sign-off.
+      </div>
+
+      <div class="checklist-grid" id="checklist-container">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Shared dgflabs.com Enterprise Footer -->
+    <footer class="dgf-footer">
+      <div>
+        <strong>DGF Labs</strong> &middot; The Digital Governance Framework (DGF) &middot; U.S. Patent Pending
+      </div>
+      <div class="dgf-footer-links">
+        <a href="platform.html">Unified Platform</a>
+        <a href="telemetry.html">Live Telemetry &amp; Proof</a>
+        <a href="briefing.html">Executive Briefing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Contact</a>
+        <a href="mailto:info@dgflabs.com">info@dgflabs.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       DATA MODELS
+       ========================================================================= */
+    const STORAGE_KEY = `dgf_04_byoc_audit_v1`;
+
+    const platformLayers = {
+      dgf01: {
+        code: `DGF 01`,
+        href: `dgf-01-browser-edge.html`,
+        title: `Browser-Edge Membrane`,
+        custody: `Edge-Local Enforcement`,
+        summary: `Executes enforcement directly at the browser edge where user interactions occur, eliminating the need to backhaul raw browsing streams or session cookies through a central cloud proxy.`,
+        boundaryToL4: `Receives lean policy signaling and configuration state from DGF 04 without shipping employee browsing histories, credentials, or raw IPs upstream.`
+      },
+      dgf02: {
+        code: `DGF 02`,
+        href: `dgf-02-scout-continuity.html`,
+        title: `SCOUT v2.1 & Three-Pass Continuity Gate`,
+        custody: `Deterministic Inspection Engine`,
+        summary: `Runs the Three-Pass Continuity Gate locally and deterministically. The identical SCOUT codebase operates both within the AWS CDK control plane architecture and the always-on Render soak telemetry service.`,
+        boundaryToL4: `Emits privacy-preserving continuity verification and structural telemetry while preserving zero PII custody inside Layer 4.`
+      },
+      dgf03: {
+        code: `DGF 03`,
+        href: `dgf-03-bridged-spine.html`,
+        title: `Bridge A Cryptographic Conduit`,
+        custody: `Cryptographic Transport & Attestation`,
+        summary: `Establishes authenticated cryptographic signaling between edge membranes and the Layer 4 control plane using keys isolated in AWS Secrets Manager (DGF_CONDUIT_PRIVATE_KEY).`,
+        boundaryToL4: `Terminates Post-Quantum TLS at the DGF 04 ALB (ELBSecurityPolicy-TLS13-1-2-PQ-2025-09) and validates conduit signatures without exposing employee identities.`
+      },
+      dgf04: {
+        code: `DGF 04`,
+        href: null,
+        title: `Enterprise AWS Cloud Control Plane`,
+        custody: `Stateless Compute · Zero-PII Stateful Ledger`,
+        summary: `Anchors Layers 01–03 from a 4-stack Python AWS CDK v2 deployment in us-east-2 (2 AZs). Stateless ECS Fargate containers coordinate signaling, while Graviton RDS PostgreSQL 16 maintains an isolated zero-PII ledger.`,
+        boundaryToL4: `Strictly rejects custody of PII, user credentials, raw IP addresses, and browsing histories—delivering BYOC-ready governance inside the customer's accredited AWS VPC.`
+      }
+    };
+
+    const cdkStacks = {
+      all: {
+        code: `4-STACK OVERVIEW`,
+        title: `Unified DGF 04 Repository (us-east-2 · 2 AZs)`,
+        invariants: [
+          `100% Python AWS CDK v2 Infrastructure-as-Code with 0 cdk-nag production findings.`,
+          `Identical security invariants enforced across stage=dev and stage=prod topologies.`,
+          `3-tier VPC (10.40.0.0/16): PublicIngress, AppPrivateEgress, and DataIsolated.`,
+          `Zero static human IAM keys; all cloud administration runs through temporary AWS STS credentials.`
+        ],
+        stageProdNote: `In stage=prod, S3 Object Lock on audit/access-log buckets and RDS Multi-AZ + deletion protection activate automatically.`,
+        stageDevNote: `In stage=dev, S3 Object Lock and RDS Multi-AZ/deletion protection relax for iterative teardown while keeping KMS CMK, 3-tier isolation, WAFv2, PQ-TLS, and non-root Fargate identical.`
+      },
+      foundation: {
+        code: `STACK 01`,
+        title: `DgfFoundationStack — Cryptography & Immutable Audit`,
+        invariants: [
+          `Customer-managed AWS KMS key (CMK) with automatic annual rotation encrypting storage, logs, secrets, and SNS alerts.`,
+          `KMS-encrypted Amazon S3 audit and access-log buckets.`,
+          `Multi-region AWS CloudTrail with log-file integrity validation shipping directly to CloudWatch Logs.`,
+          `KMS-encrypted Amazon SNS security alert topics.`
+        ],
+        stageProdNote: `stage=prod automatically enables S3 Object Lock on audit and access-log buckets for WORM immutability.`,
+        stageDevNote: `stage=dev preserves KMS CMK encryption, CloudTrail integrity validation, and SNS alert encryption without Object Lock retention lock-in.`
+      },
+      network: {
+        code: `STACK 02`,
+        title: `DgfNetworkStack — Strict 3-Tier VPC Isolation`,
+        invariants: [
+          `Dedicated 2-Availability-Zone VPC (10.40.0.0/16) in us-east-2.`,
+          `PublicIngress tier: internet-facing ALB and NAT Gateways only.`,
+          `AppPrivateEgress tier: ECS Fargate tasks with AssignPublicIp: DISABLED.`,
+          `DataIsolated tier: RDS PostgreSQL with zero internet or NAT route.`,
+          `Stripped default security group and KMS-encrypted VPC Flow Logs.`
+        ],
+        stageProdNote: `stage=prod enforces strict 2-AZ high-availability subnet distribution across PublicIngress, AppPrivateEgress, and DataIsolated.`,
+        stageDevNote: `stage=dev maintains the exact 3-tier subnet segmentation, stripped default security group, and KMS VPC Flow Logs.`
+      },
+      data: {
+        code: `STACK 03`,
+        title: `DgfDataStack — Isolated Zero-PII Ledger & Secret Custody`,
+        invariants: [
+          `Graviton ARM64 Amazon RDS for PostgreSQL 16 on non-default port 5433.`,
+          `rds.force_ssl = 1 enforced at parameter group level, with KMS storage encryption and automated encrypted backups.`,
+          `AWS Secrets Manager (Foundation CMK-encrypted) isolating DGF_CONDUIT_PRIVATE_KEY, DGF_API_KEY, DGF_OPERATOR_API_KEY, and RDS credentials.`,
+          `Exact-ARN IAM task execution role injection—zero plaintext .env files anywhere.`
+        ],
+        stageProdNote: `stage=prod activates Multi-AZ synchronous replication and RDS deletion protection.`,
+        stageDevNote: `stage=dev keeps port 5433, rds.force_ssl = 1, KMS encryption, and exact-ARN Secrets Manager injection while using single-AZ without deletion lock.`
+      },
+      compute: {
+        code: `STACK 04`,
+        title: `DgfComputeStack — Hardened Ingress & Resilient Compute`,
+        invariants: [
+          `AWS WAFv2 perimeter protection (rate limiting + AWS Managed Rules) fronting internet-facing ALB.`,
+          `ALB enforces strict HTTP-to-HTTPS 301 redirects and Post-Quantum TLS (ELBSecurityPolicy-TLS13-1-2-PQ-2025-09) via ACM.`,
+          `Non-root ECS Fargate containers (10001:10001, read-only root filesystem, /healthz readiness probing).`,
+          `Amazon ECR scan-on-push, ECS Deployment Circuit Breaker automatic rollback, structured JSON CloudWatch logging (dgf.enterprise), and operational RUNBOOK.md.`
+        ],
+        stageProdNote: `stage=prod scales resilient stateless Fargate tasks across 2 AZs behind WAFv2 + PQ-TLS ALB with automatic circuit-breaker rollback.`,
+        stageDevNote: `stage=dev preserves identical WAFv2 rules, PQ-TLS policy, non-root read-only container posture, and circuit breaker rollback.`
+      }
+    };
+
+    const zeroTrustControls = [
+      {
+        id: `ZT-01`,
+        domain: `audit`,
+        component: `Customer-Managed AWS KMS CMK`,
+        stack: `DgfFoundationStack`,
+        invariant: `Annual auto-rotation; encrypts S3, CW Logs, CloudTrail, RDS, SNS, Secrets`,
+        vector: `Prevents plaintext exposure from snapshot theft, log exfiltration, or unencrypted multi-service storage.`,
+        verification: `Verified via cdk-nag production synthesis (0 findings) and KMS key policy audit.`
+      },
+      {
+        id: `ZT-02`,
+        domain: `audit`,
+        component: `Immutable Audit & VPC Flow Logs`,
+        stack: `DgfFoundationStack / Network`,
+        invariant: `Multi-region CloudTrail + integrity validation; S3 Object Lock (prod); stripped default SG`,
+        vector: `Blocks audit trail tampering after compromise and eliminates implicit default VPC security group lateral paths.`,
+        verification: `CloudTrail log digest validation and AWS Security Hub FSBP v1.0.0 control evaluation.`
+      },
+      {
+        id: `ZT-03`,
+        domain: `perimeter`,
+        component: `AWS WAFv2 Perimeter Protection`,
+        stack: `DgfComputeStack`,
+        invariant: `Rate limiting + AWS Managed Rules fronting internet-facing ALB`,
+        vector: `Mitigates L7 volumetric floods, automated scanner abuse, and common exploit payloads before compute ingress.`,
+        verification: `Active WAFv2 WebACL association verified in CloudFormation synthesis and soak telemetry.`
+      },
+      {
+        id: `ZT-04`,
+        domain: `perimeter`,
+        component: `ALB Post-Quantum TLS Policy`,
+        stack: `DgfComputeStack`,
+        invariant: `HTTP→HTTPS 301 redirect; ELBSecurityPolicy-TLS13-1-2-PQ-2025-09 via ACM`,
+        vector: `Eliminates cleartext downgrade and protects control-plane signaling against harvest-now-decrypt-later quantum attacks.`,
+        verification: `ALB listener policy verification and FSBP TLS compliance check.`
+      },
+      {
+        id: `ZT-05`,
+        domain: `compute`,
+        component: `Hardened Non-Root ECS Fargate`,
+        stack: `DgfComputeStack`,
+        invariant: `UID/GID 10001:10001; read-only rootfs; AssignPublicIp: DISABLED; /healthz`,
+        vector: `Neutralizes container root escalation, runtime filesystem persistence/webshell drops, and direct public IP exposure.`,
+        verification: `Task definition security audit + ECR scan-on-push + Game Day resilience verification.`
+      },
+      {
+        id: `ZT-06`,
+        domain: `compute`,
+        component: `Deployment Circuit Breaker & JSON Logs`,
+        stack: `DgfComputeStack`,
+        invariant: `ECS Circuit Breaker auto-rollback; structured JSON CW logging (dgf.enterprise); RUNBOOK.md`,
+        vector: `Prevents broken or degraded deployments from persisting in production and enforces structured incident forensics.`,
+        verification: `Validated across 3/3 passed live AWS Game Day resilience drills.`
+      },
+      {
+        id: `ZT-07`,
+        domain: `data`,
+        component: `Isolated Graviton RDS PostgreSQL 16`,
+        stack: `DgfDataStack / Network`,
+        invariant: `DataIsolated tier (0 internet/NAT); port 5433; rds.force_ssl=1; KMS + Multi-AZ (prod)`,
+        vector: `Blocks internet reachability to the ledger tier, prevents unencrypted DB connections, and mitigates port-5432 scans.`,
+        verification: `VPC route table verification + parameter group inspection + Security Hub FSBP RDS controls.`
+      },
+      {
+        id: `ZT-08`,
+        domain: `data`,
+        component: `Secrets Manager & Temporary STS IAM`,
+        stack: `DgfDataStack / Governance`,
+        invariant: `Exact-ARN IAM injection (no .env); zero static human IAM keys (STS only)`,
+        vector: `Eliminates leaked repository credentials, container-env secret sprawl, and standing human IAM key compromise.`,
+        verification: `IAM task role least-privilege ARN audit + STS-only operator access enforcement.`
+      }
+    ];
+
+    const assuranceReceipts = {
+      nag: {
+        badge: `STATIC IAC POLICY GATE`,
+        title: `0 cdk-nag Production Findings`,
+        metric: `0 Findings`,
+        statusLabel: `100% Synthesis Gate Pass`,
+        summary: `Every CloudFormation template synthesized from the 4-stack Python AWS CDK v2 repository (Foundation, Network, Data, Compute) passes cdk-nag production rule packs with zero findings.`,
+        evidence: [
+          `Evaluates KMS CMK usage, S3 Object Lock/SSL enforcement, VPC Flow Logs, and non-default RDS posture before deployment.`,
+          `Blocks insecure IAM wildcards and enforces exact-ARN Secrets Manager execution role bindings at build time.`,
+          `Guarantees reproducible baseline hardening across stage=dev and stage=prod builds.`
+        ]
+      },
+      fspb: {
+        badge: `CLOUD SECURITY POSTURE`,
+        title: `94% AWS Security Hub FSBP v1.0.0`,
+        metric: `94% · 0 Crit / 0 High`,
+        statusLabel: `Zero Critical or High Findings`,
+        summary: `Live evaluation against the AWS Foundational Security Best Practices (FSBP) v1.0.0 standard achieves a 94% compliance score with strictly 0 Critical and 0 High severity findings.`,
+        evidence: [
+          `All critical and high-severity controls across IAM, KMS, RDS PostgreSQL 16, S3, CloudTrail, and VPC isolation pass.`,
+          `Remaining 6% represents scoped non-Critical/non-High informational/medium controls tracked toward GA hardening.`,
+          `Continuous posture telemetry monitors drift against the baseline CDK stack.`
+        ]
+      },
+      gameday: {
+        badge: `RESILIENCE & RECOVERY`,
+        title: `3 / 3 Live AWS Game Day Drills Passed`,
+        metric: `3 / 3 Passed`,
+        statusLabel: `Resilience & Runbook Verified`,
+        summary: `Three live AWS Game Day operational resilience drills were executed against deployed infrastructure and passed in full, validating automated recovery and human incident execution.`,
+        evidence: [
+          `Verified ECS Deployment Circuit Breaker automatic rollback behavior under faulty task conditions.`,
+          `Validated /healthz readiness probing, Multi-AZ resilience architecture, and structured JSON CloudWatch forensics (dgf.enterprise).`,
+          `Confirmed operators execute documented recovery procedures cleanly using RUNBOOK.md.`
+        ]
+      },
+      sts: {
+        badge: `IDENTITY GOVERNANCE`,
+        title: `Zero Static Human IAM Keys (Temporary STS Only)`,
+        metric: `0 Static Keys`,
+        statusLabel: `100% Ephemeral STS Access`,
+        summary: `Cloud administration executes exclusively via short-lived temporary AWS Security Token Service (STS) credentials—eliminating long-lived static IAM user access keys.`,
+        evidence: [
+          `Removes standing credential risk across developer and operator workstations.`,
+          `Pairs human STS ephemeral sessions with exact-ARN IAM execution roles for ECS Fargate secret injection.`,
+          `All STS administrative API calls are recorded by multi-region CloudTrail with log-file integrity validation.`
+        ]
+      }
+    };
+
+    const scopeMatrixRows = [
+      {
+        category: `current`,
+        domain: `AWS CDK v2 Control Plane Repository`,
+        current: `Complete 4-stack Python AWS CDK v2 IaC (Foundation, Network, Data, Compute) verified with 0 cdk-nag production findings and stage=dev/prod parity in us-east-2.`,
+        ga: `Customer-dedicated BYOC enterprise production rollout of control.dgflabs.com across accredited enterprise AWS accounts.`
+      },
+      {
+        category: `current`,
+        domain: `Continuous Soak & Perimeter Telemetry`,
+        current: `Always-on Render web service and managed PostgreSQL instance executing the identical SCOUT and Conduit codebase for continuous soak and perimeter telemetry.`,
+        ga: `Scoped consolidation of enterprise telemetry into customer-isolated or dedicated AWS control plane topologies per enterprise tenancy policy.`
+      },
+      {
+        category: `current`,
+        domain: `AWS Security Hub FSBP v1.0.0 Posture`,
+        current: `94% FSBP v1.0.0 score verified with 0 Critical and 0 High findings across deployed AWS controls.`,
+        ga: `Remediation and documented disposition of remaining 6% non-Critical/non-High controls toward target GA compliance baseline.`
+      },
+      {
+        category: `ga`,
+        domain: `Resilience & Operational Runbooks`,
+        current: `3/3 live AWS Game Day resilience drills passed; RUNBOOK.md, ECS Deployment Circuit Breaker, and structured JSON logging (dgf.enterprise) operational.`,
+        ga: `Automated enterprise onboarding playbooks and scheduled recurring Game Day cadence for multi-region/BYOC customer deployments.`
+      },
+      {
+        category: `ga`,
+        domain: `Audit & Compliance Attestation Packaging`,
+        current: `KMS CMK rotation, S3 Object Lock (prod), Multi-region CloudTrail integrity validation, and STS-only human IAM governance active.`,
+        ga: `Turnkey enterprise CISO assurance artifact export and formal third-party compliance attestation packaging.`
+      }
+    ];
+
+    const readinessChecklistItems = [
+      {
+        id: `chk-sts`,
+        title: `Enforce Temporary AWS STS Administration`,
+        detail: `Confirm zero static human IAM access keys exist in target deployment account; require short-lived STS federation.`,
+        stack: `Governance`
+      },
+      {
+        id: `chk-vpc`,
+        title: `Verify 2-AZ VPC CIDR Allocation (10.40.0.0/16)`,
+        detail: `Ensure no overlapping CIDR conflicts inside the enterprise's accredited AWS VPC topology for PublicIngress, AppPrivateEgress, and DataIsolated tiers.`,
+        stack: `DgfNetworkStack`
+      },
+      {
+        id: `chk-prod`,
+        title: `Deploy with stage=prod Invariants`,
+        detail: `Confirm S3 Object Lock on audit/access-log buckets, RDS Multi-AZ replication, and RDS deletion protection are enabled.`,
+        stack: `Foundation / Data`
+      },
+      {
+        id: `chk-pqtls`,
+        title: `Validate Post-Quantum TLS & ACM Certificate`,
+        detail: `Confirm ACM certificate binding and client/edge compatibility with ELBSecurityPolicy-TLS13-1-2-PQ-2025-09 and HTTP→HTTPS 301 redirect.`,
+        stack: `DgfComputeStack`
+      },
+      {
+        id: `chk-secrets`,
+        title: `Provision CMK-Encrypted Secrets Manager ARNs`,
+        detail: `Populate DGF_CONDUIT_PRIVATE_KEY, DGF_API_KEY, DGF_OPERATOR_API_KEY, and RDS credentials via KMS CMK with exact-ARN task role binding.`,
+        stack: `DgfDataStack`
+      },
+      {
+        id: `chk-zeropii`,
+        title: `Sign Off Zero-PII Schema & Hosting Boundary`,
+        detail: `Confirm compliance sign-off on zero-PII ledger boundaries (no employee IDs, credentials, raw IPs, or browsing logs) and RUNBOOK.md escalation paths.`,
+        stack: `CISO / Legal`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    let appState = {
+      platformLayer: `dgf04`,
+      cdkStack: `all`,
+      stage: `prod`,
+      controlFilter: `all`,
+      selectedControlId: `ZT-01`,
+      selectedReceipt: `nag`,
+      scopeFilter: `all`,
+      checkedItems: []
+    };
+
+    let assuranceChartInstance = null;
+
+    /* =========================================================================
+       HOISTED HANDLERS & RENDER FUNCTIONS
+       ========================================================================= */
+    function selectPlatformLayer(layerKey) {
+      if (!platformLayers[layerKey]) return;
+      appState.platformLayer = layerKey;
+
+      const nodes = document.querySelectorAll(`.platform-node`);
+      nodes.forEach(function (btn) {
+        const isMatch = btn.dataset.layer === layerKey;
+        btn.classList.toggle(`is-active`, isMatch);
+        btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+      });
+
+      const badge = document.getElementById(`platform-boundary-badge`);
+      if (badge) badge.textContent = `Active Layer: ` + platformLayers[layerKey].code;
+
+      const panel = document.getElementById(`platform-detail-panel`);
+      const data = platformLayers[layerKey];
+      const navHtml = data.href
+        ? `<div style="margin-top: var(--space-xs);"><a class="layer-link" href="${data.href}">Open ${data.code} Technical Reference &rarr;</a></div>`
+        : ``;
+
+      if (panel) {
+        panel.innerHTML = `
+          <div style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+              <h3 class="subhead" style="margin: 0;">${data.code}: ${data.title}</h3>
+              <span class="tag">${data.custody}</span>
+            </div>
+            <p class="prose">${data.summary}</p>
+            <div class="layer">
+              <span class="mono-label">Interface &amp; Custody Boundary with Layer 4</span>
+              <p class="prose-muted" style="margin-top: var(--space-xs);">${data.boundaryToL4}</p>
+              ${navHtml}
+            </div>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function selectCdkStack(stackKey) {
+      if (!cdkStacks[stackKey]) return;
+      appState.cdkStack = stackKey;
+
+      const btns = document.querySelectorAll(`[data-stack]`);
+      btns.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.stack === stackKey);
+      });
+
+      const zones = document.querySelectorAll(`.svg-zone`);
+      zones.forEach(function (zone) {
+        const z = zone.dataset.zone;
+        if (stackKey === `all`) {
+          zone.classList.remove(`is-selected`, `is-dimmed`);
+        } else {
+          zone.classList.toggle(`is-selected`, z === stackKey);
+          zone.classList.toggle(`is-dimmed`, z !== stackKey);
+        }
+      });
+
+      renderCdkSpecPanel();
+      persistState();
+    }
+
+    function handleZoneKey(event, stackKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectCdkStack(stackKey);
+      }
+    }
+
+    function selectStage(stageKey) {
+      if (stageKey !== `prod` && stageKey !== `dev`) return;
+      appState.stage = stageKey;
+
+      const btns = document.querySelectorAll(`[data-stage]`);
+      btns.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.stage === stageKey);
+      });
+
+      const readout = document.getElementById(`svg-stage-readout`);
+      const s3Text = document.getElementById(`svg-s3-lock`);
+      const rdsText = document.getElementById(`svg-rds-ha`);
+
+      if (stageKey === `prod`) {
+        if (readout) readout.textContent = `TOPOLOGY: STAGE=PROD · OBJECT LOCK & MULTI-AZ ACTIVE`;
+        if (s3Text) {
+          s3Text.textContent = `S3 Object Lock: ENFORCED`;
+          s3Text.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (rdsText) {
+          rdsText.textContent = `Multi-AZ + DelProt: ENFORCED`;
+          rdsText.setAttribute(`fill`, `var(--tertiary)`);
+        }
+      } else {
+        if (readout) readout.textContent = `TOPOLOGY: STAGE=DEV · IDENTICAL SECURITY INVARIANTS`;
+        if (s3Text) {
+          s3Text.textContent = `S3 Object Lock: DEV RELAXED`;
+          s3Text.setAttribute(`fill`, `var(--on-surface-variant)`);
+        }
+        if (rdsText) {
+          rdsText.textContent = `Single-AZ Dev · DelProt: OFF`;
+          rdsText.setAttribute(`fill`, `var(--on-surface-variant)`);
+        }
+      }
+
+      renderCdkSpecPanel();
+      persistState();
+    }
+
+    function renderCdkSpecPanel() {
+      const panel = document.getElementById(`cdk-spec-panel`);
+      if (!panel) return;
+      const spec = cdkStacks[appState.cdkStack] || cdkStacks.all;
+      const isProd = appState.stage === `prod`;
+      const stageNote = isProd ? spec.stageProdNote : spec.stageDevNote;
+      const stageBadgeClass = isProd ? `tag tag-positive` : `tag tag-neutral`;
+      const stageBadgeText = isProd ? `stage=prod · Hardened Prod` : `stage=dev · Parity Dev`;
+
+      const listHtml = spec.invariants.map(function (item) {
+        return `<div class="detail-row"><span class="prose-muted" style="font-size: 0.875rem; color: var(--on-surface);">${item}</span></div>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+            <span class="mono-label">${spec.code}</span>
+            <span class="${stageBadgeClass}">${stageBadgeText}</span>
+          </div>
+          <h3 class="subhead" style="margin: 0;">${spec.title}</h3>
+          <div class="detail-list">
+            ${listHtml}
+          </div>
+          <div class="layer">
+            <span class="mono-label">Active Stage Behavior (${appState.stage})</span>
+            <p class="prose-muted" style="margin-top: var(--space-xs); font-size: 0.875rem;">${stageNote}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterControls(domain) {
+      appState.controlFilter = domain;
+
+      const tabs = document.querySelectorAll(`[data-filter]`);
+      tabs.forEach(function (tab) {
+        const active = tab.dataset.filter === domain;
+        tab.classList.toggle(`is-active`, active);
+        tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+
+      const filtered = getFilteredControls();
+      if (filtered.length > 0 && !filtered.some(function (c) { return c.id === appState.selectedControlId; })) {
+        appState.selectedControlId = filtered[0].id;
+      }
+
+      renderControlsTable();
+      renderControlInspector();
+      persistState();
+    }
+
+    function getFilteredControls() {
+      if (appState.controlFilter === `all`) return zeroTrustControls;
+      return zeroTrustControls.filter(function (c) {
+        return c.domain === appState.controlFilter;
+      });
+    }
+
+    function selectControlRow(controlId) {
+      appState.selectedControlId = controlId;
+      renderControlsTable();
+      renderControlInspector();
+      persistState();
+    }
+
+    function renderControlsTable() {
+      const tbody = document.getElementById(`controls-tbody`);
+      if (!tbody) return;
+      const rows = getFilteredControls();
+
+      tbody.innerHTML = rows.map(function (c) {
+        const selected = c.id === appState.selectedControlId ? `is-clickable is-selected` : `is-clickable`;
+        return `
+          <tr class="${selected}" tabindex="0" onclick="selectControlRow('${c.id}')" onkeydown="handleRowKey(event, '${c.id}')">
+            <td class="td-mono">${c.id}</td>
+            <td><strong>${c.component}</strong></td>
+            <td class="td-mono">${c.stack}</td>
+            <td>${c.invariant}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function handleRowKey(event, controlId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectControlRow(controlId);
+      }
+    }
+
+    function renderControlInspector() {
+      const panel = document.getElementById(`control-inspector`);
+      if (!panel) return;
+      const ctrl = zeroTrustControls.find(function (c) {
+        return c.id === appState.selectedControlId;
+      }) || zeroTrustControls[0];
+
+      panel.innerHTML = `
+        <div style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="mono-label">${ctrl.id} · CONTROL SPECIFICATION</span>
+            <span class="tag">${ctrl.stack}</span>
+          </div>
+          <h3 class="subhead" style="margin: 0;">${ctrl.component}</h3>
+          <div class="detail-list">
+            <div class="detail-row">
+              <span class="mono-label">Enforced CDK Invariant</span>
+              <p class="prose-muted" style="color: var(--on-surface); font-size: 0.875rem;">${ctrl.invariant}</p>
+            </div>
+            <div class="detail-row">
+              <span class="mono-label">Attack Vector Mitigated</span>
+              <p class="prose-muted" style="font-size: 0.875rem;">${ctrl.vector}</p>
+            </div>
+            <div class="detail-row">
+              <span class="mono-label">Verification Mechanism</span>
+              <p class="prose-muted" style="font-size: 0.875rem;">${ctrl.verification}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectReceipt(receiptKey) {
+      if (!assuranceReceipts[receiptKey]) return;
+      appState.selectedReceipt = receiptKey;
+
+      const tabs = document.querySelectorAll(`[data-receipt]`);
+      tabs.forEach(function (tab) {
+        const active = tab.dataset.receipt === receiptKey;
+        tab.classList.toggle(`is-active`, active);
+        tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+
+      const panel = document.getElementById(`receipt-detail-panel`);
+      const rec = assuranceReceipts[receiptKey];
+      if (panel) {
+        const itemsHtml = rec.evidence.map(function (ev) {
+          return `<div class="detail-row"><span class="prose-muted" style="color: var(--on-surface); font-size: 0.9375rem;">${ev}</span></div>`;
+        }).join(``);
+
+        panel.innerHTML = `
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="mono-label">${rec.badge}</span>
+              <span class="tag tag-positive">${rec.statusLabel}</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); border-bottom: var(--rule); padding-bottom: var(--space-sm);">
+              <h3 class="subhead" style="margin: 0;">${rec.title}</h3>
+              <span class="td-mono" style="font-size: 1.125rem; font-weight: 600; color: var(--primary);">${rec.metric}</span>
+            </div>
+            <p class="prose-muted" style="color: var(--on-surface);">${rec.summary}</p>
+            <div class="detail-list">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function filterScope(scopeKey) {
+      appState.scopeFilter = scopeKey;
+      const btns = document.querySelectorAll(`[data-scope]`);
+      btns.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.scope === scopeKey);
+      });
+      renderScopeTable();
+      persistState();
+    }
+
+    function renderScopeTable() {
+      const tbody = document.getElementById(`scope-tbody`);
+      if (!tbody) return;
+      const filtered = appState.scopeFilter === `all`
+        ? scopeMatrixRows
+        : scopeMatrixRows.filter(function (r) { return r.category === appState.scopeFilter; });
+
+      tbody.innerHTML = filtered.map(function (row) {
+        return `
+          <tr>
+            <td><strong>${row.domain}</strong></td>
+            <td>${row.current}</td>
+            <td>${row.ga}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function toggleChecklistItem(itemId) {
+      const idx = appState.checkedItems.indexOf(itemId);
+      if (idx === -1) {
+        appState.checkedItems.push(itemId);
+      } else {
+        appState.checkedItems.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      container.innerHTML = readinessChecklistItems.map(function (item) {
+        const checked = appState.checkedItems.indexOf(item.id) !== -1;
+        return `
+          <label class="check-item ${checked ? `is-checked` : ``}" for="chk-input-${item.id}">
+            <span class="check-box-wrap">
+              <input
+                type="checkbox"
+                class="check-input"
+                id="chk-input-${item.id}"
+                ${checked ? `checked` : ``}
+                onchange="toggleChecklistItem('${item.id}')"
+              >
+            </span>
+            <div>
+              <div style="font-weight: 600; color: var(--on-surface);">${item.title}</div>
+              <div class="prose-muted" style="font-size: 0.875rem; margin-top: var(--space-xs);">${item.detail}</div>
+            </div>
+            <div class="check-tag-col">
+              <span class="tag ${checked ? `tag-positive` : `tag-neutral`}">${item.stack}</span>
+            </div>
+          </label>
+        `;
+      }).join(``);
+
+      const total = readinessChecklistItems.length;
+      const done = appState.checkedItems.length;
+      const scoreEl = document.getElementById(`checklist-score`);
+      const statusEl = document.getElementById(`checklist-status-tag`);
+      const feedbackEl = document.getElementById(`checklist-feedback`);
+
+      if (scoreEl) scoreEl.textContent = `${done} / ${total}`;
+      if (statusEl) {
+        if (done === 0) {
+          statusEl.className = `tag tag-neutral`;
+          statusEl.textContent = `Pending Review`;
+        } else if (done < total) {
+          statusEl.className = `tag`;
+          statusEl.textContent = `In Progress (${Math.round((done / total) * 100)}%)`;
+        } else {
+          statusEl.className = `tag tag-positive`;
+          statusEl.textContent = `BYOC Sign-Off Complete`;
+        }
+      }
+      if (feedbackEl) {
+        feedbackEl.textContent = done === total
+          ? `All ${total} BYOC deployment prerequisites verified for stage=${appState.stage}.`
+          : `${done} of ${total} verification gates signed off (${total - done} remaining).`;
+      }
+    }
+
+    function resetChecklist(btn) {
+      if (appState.checkedItems.length === 0) {
+        const fb = document.getElementById(`checklist-feedback`);
+        if (fb) fb.textContent = `Checklist is already empty — select any gate below to begin.`;
+        return;
+      }
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirm Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Reset Checklist`;
+      }
+      appState.checkedItems = [];
+      renderChecklist();
+      persistState();
+    }
+
+    function exportAssuranceSummary() {
+      const doneCount = appState.checkedItems.length;
+      const totalCount = readinessChecklistItems.length;
+      const lines = [
+        `DGF 04: ENTERPRISE AWS CLOUD CONTROL PLANE — ASSURANCE SUMMARY`,
+        `Layer 4 of the Unified DGF Enterprise Platform (U.S. Patent Pending)`,
+        `Active Topology View: stage=${appState.stage} | us-east-2 (2 AZs) | VPC 10.40.0.0/16`,
+        ``,
+        `VERIFIED ASSURANCE RECEIPTS`,
+        `- cdk-nag Production Gate: 0 findings`,
+        `- AWS Security Hub FSBP v1.0.0: 94% score (0 Critical / 0 High)`,
+        `- Live AWS Game Day Drills: 3 / 3 passed`,
+        `- Cloud IAM Governance: Temporary AWS STS credentials only (0 static human keys)`,
+        `- Custody Posture: Stateless Fargate compute; Zero-PII PostgreSQL 16 ledger`,
+        ``,
+        `HOSTING BOUNDARY`,
+        `- Customer-deployable 4-stack AWS CDK v2 control plane: control.dgflabs.com (BYOC ready)`,
+        `- Continuous soak & perimeter telemetry: always-on Render web service & managed PostgreSQL running identical SCOUT and Conduit codebase`,
+        ``,
+        `BYOC PRE-DEPLOYMENT AUDIT (${doneCount}/${totalCount} Verified)`
+      ];
+
+      readinessChecklistItems.forEach(function (item) {
+        const mark = appState.checkedItems.indexOf(item.id) !== -1 ? `[X]` : `[ ]`;
+        lines.push(`${mark} ${item.title} (${item.stack})`);
+      });
+
+      const content = lines.join(`\n`);
+      const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `dgf04-assurance-summary.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const fb = document.getElementById(`checklist-feedback`);
+      if (fb) fb.textContent = `Exported dgf04-assurance-summary.txt (${doneCount}/${totalCount} gates verified).`;
+    }
+
+    /* =========================================================================
+       CHART.JS RENDERING (Carbon Data Viz Spec)
+       ========================================================================= */
+    function initAssuranceChart() {
+      const canvas = document.getElementById(`assuranceChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colorBlue = styles.getPropertyValue(`--data-1`).trim();
+      const colorGreen = styles.getPropertyValue(`--tertiary`).trim();
+      const colorGray = styles.getPropertyValue(`--data-context`).trim();
+      const colorGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const colorText = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const colorInk = styles.getPropertyValue(`--on-surface`).trim();
+      const colorBg = styles.getPropertyValue(`--background`).trim();
+
+      if (assuranceChartInstance) {
+        assuranceChartInstance.destroy();
+      }
+
+      assuranceChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `cdk-nag Prod Gate (0 Findings)`,
+            `Security Hub FSBP v1.0.0`,
+            `Security Hub Crit / High Clean`,
+            `AWS Game Day Drills (3/3)`,
+            `Temporary STS IAM Coverage`
+          ],
+          datasets: [
+            {
+              label: `Verified Attainment (%)`,
+              data: [100, 94, 100, 100, 100],
+              backgroundColor: [colorGreen, colorBlue, colorGreen, colorBlue, colorGreen],
+              borderRadius: 0,
+              barPercentage: 0.58
+            },
+            {
+              label: `Scoped GA Gap (Non-Crit/High)`,
+              data: [0, 6, 0, 0, 0],
+              backgroundColor: colorGray,
+              borderRadius: 0,
+              barPercentage: 0.58
+            }
+          ]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              min: 0,
+              max: 100,
+              grid: {
+                color: colorGrid
+              },
+              ticks: {
+                color: colorText,
+                font: { family: `IBM Plex Mono`, size: 11 },
+                callback: function (val) { return val + `%`; }
+              }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: {
+                color: colorInk,
+                font: { family: `IBM Plex Mono`, size: 11 }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: {
+                boxWidth: 10,
+                boxHeight: 10,
+                color: colorInk,
+                font: { family: `IBM Plex Mono`, size: 11 }
+              }
+            },
+            tooltip: {
+              backgroundColor: colorBg,
+              titleColor: colorInk,
+              bodyColor: colorInk,
+              borderColor: colorGrid,
+              borderWidth: 1,
+              cornerRadius: 0,
+              titleFont: { family: `IBM Plex Sans`, weight: `600` },
+              bodyFont: { family: `IBM Plex Mono` },
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}: ${ctx.parsed.x}%`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       STATE PERSISTENCE & INITIALIZATION
+       ========================================================================= */
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        /* Ignore storage restrictions */
+      }
+    }
+
+    function applyAllViews() {
+      selectPlatformLayer(appState.platformLayer);
+      selectStage(appState.stage);
+      selectCdkStack(appState.cdkStack);
+      filterControls(appState.controlFilter);
+      selectReceipt(appState.selectedReceipt);
+      filterScope(appState.scopeFilter);
+      renderChecklist();
+    }
+
+    function initApp() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === `object`) {
+            if (saved.platformLayer && platformLayers[saved.platformLayer]) appState.platformLayer = saved.platformLayer;
+            if (saved.cdkStack && cdkStacks[saved.cdkStack]) appState.cdkStack = saved.cdkStack;
+            if (saved.stage === `prod` || saved.stage === `dev`) appState.stage = saved.stage;
+            if (typeof saved.controlFilter === `string`) appState.controlFilter = saved.controlFilter;
+            if (typeof saved.selectedControlId === `string`) appState.selectedControlId = saved.selectedControlId;
+            if (saved.selectedReceipt && assuranceReceipts[saved.selectedReceipt]) appState.selectedReceipt = saved.selectedReceipt;
+            if (typeof saved.scopeFilter === `string`) appState.scopeFilter = saved.scopeFilter;
+            if (Array.isArray(saved.checkedItems)) appState.checkedItems = saved.checkedItems;
+          }
+        }
+      } catch (err) {
+        /* Fallback to defaults */
+      }
+
+      applyAllViews();
+      initAssuranceChart();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DGF 01: Browser-Edge Membrane — Layer 1 of the Unified DGF Enterprise Platform. Local-first Chrome MV3 0-byte declarativeNetRequest blocking, MAIN-world defuser.js continuity, OS MDM policy delivery, and SubtleCrypto verification.">
+  <title>DGF 01: Browser-Edge Membrane — DGF Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-hover: #0043ce;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic containers & states */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #7a5900;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --rule-strong: 1px solid var(--outline);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-positive: 3px solid var(--positive);
+      --indicator-error: 3px solid var(--error);
+      --indicator-warning: 3px solid var(--warning);
+      --indicator-primary: 3px solid var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Shared dgflabs.com Global Navigation Bar */
+    .dgf-global-nav {
+      background: #161616;
+      color: #f4f4f4;
+      border-bottom: 1px solid #393939;
+    }
+    .dgf-global-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+    }
+    .dgf-global-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      padding: 10px 0;
+    }
+    .dgf-global-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: #0f172a;
+      border: 1px solid #393939;
+    }
+    .dgf-global-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+    .dgf-global-links a {
+      color: #c6c6c6;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dgf-global-links a:hover {
+      color: #ffffff;
+      background: #262626;
+    }
+    .dgf-global-links a.is-current {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Carbon treatments */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .headline-display {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .headline-display strong { font-weight: 600; }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.22;
+      letter-spacing: 0;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .layer-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .layer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Flat gray layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .layer-tight {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+
+    /* Header & Masthead */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    /* Key metric strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-primary-tile {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Anchor jump bar */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+    .jump-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      text-decoration: underline;
+      color: var(--primary-hover);
+    }
+
+    /* Asymmetric grid layouts */
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-4-8 {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons (Carbon square, left-aligned label) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-md);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Horizontal Tabs (Carbon) */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: 0;
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      text-align: left;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Vertical Selector List (Carbon side-nav style) */
+    .v-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule);
+    }
+    .v-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      width: 100%;
+      padding: var(--space-md);
+      min-height: 48px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--rule);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .v-item:hover {
+      background: var(--surface-container);
+    }
+    .v-item.is-active {
+      background: var(--surface-container);
+      border-left: var(--indicator);
+    }
+    .v-item-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .v-item-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Notifications / Callout strips */
+    .notice {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--indicator-primary);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .notice.is-positive { border-left: var(--indicator-positive); }
+    .notice.is-error { border-left: var(--indicator-error); }
+    .notice.is-warning { border-left: var(--indicator-warning); }
+    .notice-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    .notice.is-positive .notice-icon { color: var(--positive); }
+    .notice.is-error .notice-icon { color: var(--error); }
+    .notice.is-warning .notice-icon { color: var(--warning); }
+
+    /* Tables (Carbon zebra) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    table.carbon-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-strong);
+      white-space: nowrap;
+    }
+    table.carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      white-space: nowrap;
+    }
+
+    /* Code / Payload readout blocks */
+    .code-panel {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      padding: var(--space-md);
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Inputs & Range controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .carbon-select, .carbon-input {
+      height: 40px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-xl) 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      border-radius: 0;
+      width: 100%;
+    }
+    .carbon-range {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 40px;
+      cursor: pointer;
+    }
+
+    /* SVG Schematic styling */
+    .schematic-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node-bg {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1;
+    }
+    .svg-node.is-active .svg-node-bg {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .svg-node-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-node-title {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-edge {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .svg-edge-active {
+      stroke: var(--primary);
+      stroke-width: 2;
+      fill: none;
+    }
+    .svg-edge-label {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      fill: var(--on-surface-variant);
+    }
+
+    /* Container query wrapper for responsive inner cards */
+    .card-wrapper { container-type: inline-size; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 520px) {
+      .spec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Bar visual for opt_lab.py */
+    .bar-track {
+      width: 100%;
+      height: 20px;
+      background: var(--surface-container-high);
+      position: relative;
+    }
+    .bar-fill-danger {
+      height: 100%;
+      background: var(--error);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-safe {
+      height: 100%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-primary {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* List with hairline dividers */
+    .ruled-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ruled-list > li {
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .ruled-list > li:last-child {
+      border-bottom: var(--rule);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+    }
+    .bullet-list li + li {
+      margin-top: var(--space-sm);
+    }
+
+    .state-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+      gap: var(--space-md);
+    }
+    .state-row:last-child {
+      border-bottom: var(--rule);
+    }
+
+    .status-text-positive { color: var(--positive); font-weight: 600; }
+    .status-text-error { color: var(--error); font-weight: 600; }
+    .status-text-primary { color: var(--primary); font-weight: 600; }
+    .status-text-warning { color: var(--warning); font-weight: 600; }
+
+    /* Shared Enterprise Footer */
+    .dgf-footer {
+      border-top: var(--rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .dgf-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .dgf-footer-links a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dgf-footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .split-5-7, .split-4-8, .split-6-6 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid, .dgf-global-nav-inner {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .page-grid {
+        gap: var(--space-xl);
+      }
+      .layer {
+        padding: var(--space-md);
+      }
+      .btn {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared dgflabs.com Global Navigation -->
+  <nav class="dgf-global-nav" aria-label="DGF Labs Primary Navigation">
+    <div class="dgf-global-nav-inner">
+      <a href="index.html" class="dgf-global-brand">
+        <span class="dgf-global-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" fill="#10b981"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="2" y="9" width="5" height="5" rx="1" fill="#3b82f6"/>
+            <rect x="9" y="9" width="5" height="5" rx="1" fill="#f8fafc"/>
+          </svg>
+        </span>
+        DGF Labs
+      </a>
+      <div class="dgf-global-links">
+        <a href="index.html">Home</a>
+        <a href="platform.html">Unified Platform</a>
+        <a href="dgf-01-browser-edge.html" class="is-current" aria-current="page">DGF 01</a>
+        <a href="dgf-02-scout-continuity.html">DGF 02</a>
+        <a href="dgf-03-bridged-spine.html">DGF 03</a>
+        <a href="dgf-04-cloud-control-plane.html">DGF 04</a>
+        <a href="telemetry.html">Telemetry &amp; Proof</a>
+        <a href="briefing.html">Briefing</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="meta-strip">
+        <span class="tag">LAYER 1 OF UNIFIED DGF PLATFORM</span>
+        <span class="tag tag-neutral">U.S. PATENT PENDING</span>
+        <p class="label">TECHNICAL REFERENCE &amp; VERIFICATION // CHROMIUM MV3 + OS MDM</p>
+      </div>
+
+      <h1 class="headline-display">DGF 01: <strong>Browser-Edge Membrane</strong></h1>
+
+      <p class="prose">
+        Static data at rest represent state; dynamic data in motion represent change. The sharpest enterprise vulnerability sits at the boundary between them. <strong>DGF 01</strong> governs dynamic data in motion directly inside standard managed Chromium browsers via existing OS MDM—enforcing local containment at machine speed without forcing a proprietary browser migration or routing decrypted employee traffic through a centralized cloud surveillance proxy.
+      </p>
+
+      <div class="kpi-grid" aria-label="Core architectural verification parameters">
+        <div class="kpi-tile is-primary-tile">
+          <p class="label">NETWORK-EDGE BLOCKING</p>
+          <p class="kpi-value">0 B</p>
+          <p class="kpi-caption">Payload downloaded on native C++ <span class="mono-inline">declarativeNetRequest</span> match</p>
+        </div>
+        <div class="kpi-tile">
+          <p class="label">IN-PAGE CONTINUITY</p>
+          <p class="kpi-value">MAIN</p>
+          <p class="kpi-caption"><span class="mono-inline">defuser.js</span> executes at <span class="mono-inline">document_start</span> with safe stubs</p>
+        </div>
+        <div class="kpi-tile">
+          <p class="label">PROVISIONAL EXPIRY</p>
+          <p class="kpi-value">48 h</p>
+          <p class="kpi-caption">Autonomous offline clock via <span class="mono-inline">DGF_PROVISIONAL_SWEEP</span></p>
+        </div>
+        <div class="kpi-tile">
+          <p class="label">SURVEILLANCE POSTURE</p>
+          <p class="kpi-value">0 PII</p>
+          <p class="kpi-caption">No DOM form text, credentials, URLs, file bytes, or raw IPs</p>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="Reference sections">
+        <a class="jump-link" href="#sec-architecture">01 Platform Layer Role</a>
+        <a class="jump-link" href="#sec-enforcement">02 DNR + defuser.js Pipeline</a>
+        <a class="jump-link" href="#sec-mdm-crypto">03 MDM, Rule Bands &amp; Crypto</a>
+        <a class="jump-link" href="#sec-opt-lab">04 opt_lab.py Proof</a>
+        <a class="jump-link" href="#sec-privacy">05 Zero-PII &amp; SRVs</a>
+        <a class="jump-link" href="#sec-boundaries">06 Scope &amp; Handoffs</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: ARCHITECTURAL ROLE & UNIFIED PLATFORM -->
+    <section id="sec-architecture" aria-labelledby="h-sec-1">
+      <div class="section-head">
+        <p class="label">SECTION 01 // ARCHITECTURAL ROLE</p>
+        <h2 class="section-title" id="h-sec-1">Layer 1 enforces <strong>browser-edge containment</strong> within one unified enterprise platform</h2>
+      </div>
+
+      <div class="split-5-7">
+        <div>
+          <p class="prose">
+            Traditional browser-security postures force an architectural compromise: either migrate employees onto a specialized enterprise browser, or backhaul TLS-decrypted session traffic through a centralized cloud inspection proxy. Both introduce operational friction, privacy liability, and inspection bottlenecks.
+          </p>
+          <p class="prose">
+            DGF 01 eliminates both compromises by deploying silently into standard managed Chrome via existing Mobile Device Management (MDM). As <strong>Layer 1 of the unified DGF Enterprise Platform</strong>, it owns local edge enforcement and cryptographic verification while delegating telemetry gating, signed containment distribution, and zero-custody governance to Layers 2–4.
+          </p>
+
+          <div class="notice">
+            <i data-lucide="shield-check" class="notice-icon" aria-hidden="true"></i>
+            <div>
+              <p class="subhead" style="margin-bottom: var(--space-xs);">Single-Platform Layer Discipline</p>
+              <p class="prose-muted" style="margin: 0;">DGF 01 is not a standalone point agent. Every upstream signal passes exclusively through DGF 02, and every provisional rule enters exclusively through DGF 03 after local Web Crypto verification.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer">
+          <p class="label" style="margin-bottom: var(--space-sm);">INTERACTIVE PLATFORM ARCHITECTURE // SELECT A LAYER TO INSPECT CONTRACT WITH DGF 01</p>
+
+          <div class="schematic-box" style="padding: var(--space-sm); background: var(--background); border: var(--rule); margin-bottom: var(--space-md);">
+            <svg class="schematic-svg" viewBox="0 0 700 230" role="img" aria-label="Unified DGF Platform Layers 1 through 4 interaction diagram">
+              <defs>
+                <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                </marker>
+                <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+              </defs>
+
+              <!-- Connections -->
+              <line x1="170" y1="68" x2="262" y2="68" class="svg-edge-active" marker-end="url(#arrow-primary)"></line>
+              <text x="216" y="57" text-anchor="middle" class="svg-edge-label">Zero-PII SRVs</text>
+
+              <line x1="266" y1="158" x2="174" y2="158" class="svg-edge-active" marker-end="url(#arrow-primary)"></line>
+              <text x="220" y="147" text-anchor="middle" class="svg-edge-label">Signed Rules</text>
+
+              <line x1="460" y1="68" x2="520" y2="92" class="svg-edge" marker-end="url(#arrow-neutral)"></line>
+              <line x1="520" y1="138" x2="460" y2="158" class="svg-edge" marker-end="url(#arrow-neutral)"></line>
+
+              <!-- DGF 01 Node -->
+              <g class="svg-node is-active" id="svg-node-1" onclick="selectPlatformLayer('dgf01')" tabindex="0" role="button" aria-label="Inspect DGF 01 Browser-Edge Membrane">
+                <rect x="12" y="25" width="158" height="175" class="svg-node-bg"></rect>
+                <text x="24" y="47" class="svg-node-label">LAYER 01</text>
+                <text x="24" y="67" class="svg-node-title">DGF 01</text>
+                <text x="24" y="85" class="svg-node-label">Browser-Edge</text>
+                <text x="24" y="99" class="svg-node-label">Membrane</text>
+                <text x="24" y="130" class="svg-node-label">MV3 DNR (0 B)</text>
+                <text x="24" y="146" class="svg-node-label">defuser.js MAIN</text>
+                <text x="24" y="162" class="svg-node-label">MDM + Web Crypto</text>
+                <text x="24" y="178" class="svg-node-label">48h Auto-Expiry</text>
+              </g>
+
+              <!-- DGF 02 Node -->
+              <g class="svg-node" id="svg-node-2" onclick="selectPlatformLayer('dgf02')" tabindex="0" role="button" aria-label="Inspect DGF 02 Three-Pass Continuity Gate">
+                <rect x="266" y="25" width="194" height="82" class="svg-node-bg"></rect>
+                <text x="278" y="46" class="svg-node-label">LAYER 02 // EGRESS</text>
+                <text x="278" y="66" class="svg-node-title">DGF 02</text>
+                <text x="278" y="85" class="svg-node-label">Three-Pass Continuity Gate</text>
+              </g>
+
+              <!-- DGF 03 Node -->
+              <g class="svg-node" id="svg-node-3" onclick="selectPlatformLayer('dgf03')" tabindex="0" role="button" aria-label="Inspect DGF 03 Bridge A">
+                <rect x="266" y="118" width="194" height="82" class="svg-node-bg"></rect>
+                <text x="278" y="139" class="svg-node-label">LAYER 03 // INGRESS</text>
+                <text x="278" y="159" class="svg-node-title">DGF 03 (Bridge A)</text>
+                <text x="278" y="178" class="svg-node-label">Signed Band 2000–2999</text>
+              </g>
+
+              <!-- DGF 04 Node -->
+              <g class="svg-node" id="svg-node-4" onclick="selectPlatformLayer('dgf04')" tabindex="0" role="button" aria-label="Inspect DGF 04 AWS Cloud Control Plane">
+                <rect x="524" y="62" width="164" height="104" class="svg-node-bg"></rect>
+                <text x="536" y="84" class="svg-node-label">LAYER 04 // ANCHOR</text>
+                <text x="536" y="104" class="svg-node-title">DGF 04</text>
+                <text x="536" y="124" class="svg-node-label">AWS Cloud</text>
+                <text x="536" y="139" class="svg-node-label">Control Plane</text>
+                <text x="536" y="154" class="svg-node-label">Zero-Custody Gov.</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-compact btn-ghost is-selected" id="layer-btn-dgf01" onclick="selectPlatformLayer('dgf01')">DGF 01 (Layer 1)</button>
+            <button type="button" class="btn btn-compact btn-ghost" id="layer-btn-dgf02" onclick="selectPlatformLayer('dgf02')">DGF 02 (Gate)</button>
+            <button type="button" class="btn btn-compact btn-ghost" id="layer-btn-dgf03" onclick="selectPlatformLayer('dgf03')">DGF 03 (Bridge A)</button>
+            <button type="button" class="btn btn-compact btn-ghost" id="layer-btn-dgf04" onclick="selectPlatformLayer('dgf04')">DGF 04 (Control)</button>
+          </div>
+
+          <div id="platform-layer-detail" class="layer" style="background: var(--background); border-left: var(--indicator);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CORE ENFORCEMENT MECHANICS -->
+    <section id="sec-enforcement" aria-labelledby="h-sec-2">
+      <div class="section-head">
+        <p class="label">SECTION 02 // CORE ENFORCEMENT MECHANICS</p>
+        <h2 class="section-title" id="h-sec-2">Zero-byte <strong>declarativeNetRequest</strong> blocking paired with <strong>defuser.js</strong> safe stubs</h2>
+      </div>
+
+      <p class="prose">
+        Blocking third-party scripts at the network edge without breaking complex enterprise SaaS applications requires dual-stage enforcement. DGF 01 pairs Chromium's native C++ <span class="mono-inline">declarativeNetRequest</span> engine with an isolated-world/main-world continuity layer so unauthorized exfiltration drops at <strong>0 bytes</strong> while host application callbacks resolve without uncaught runtime exceptions.
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="layer-tight">
+          <p class="label">STAGE A // NETWORK EDGE (C++ ENGINE)</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Modular Static MV3 Rulesets</h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            Baseline containment uses domain-anchored (<span class="mono-inline">||...^</span>), third-party-only rules organized into three dedicated rulesets:
+          </p>
+          <ul class="ruled-list">
+            <li><span class="mono-inline">dgf_core_rules</span><span class="label">TRACKERS &amp; BEACONS</span></li>
+            <li><span class="mono-inline">dgf_broker_rules</span><span class="label">DATA BROKERS</span></li>
+            <li><span class="mono-inline">dgf_script_rules</span><span class="label">THIRD-PARTY SCRIPTS</span></li>
+          </ul>
+        </div>
+
+        <div class="layer-tight">
+          <p class="label">STAGE B // IN-PAGE CONTINUITY (MAIN WORLD)</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);"><span class="mono-inline">defuser.js</span> @ <span class="mono-inline">document_start</span></h3>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            Executing in <span class="mono-inline">"world": "MAIN"</span> before page scripts run, <span class="mono-inline">defuser.js</span> intercepts matched third-party APIs and returns safe stubs:
+          </p>
+          <ul class="ruled-list">
+            <li><span class="mono-inline">window.fetch</span> / <span class="mono-inline">XMLHttpRequest</span><span class="label">SAFE STUB RESPONSE</span></li>
+            <li><span class="mono-inline">navigator.sendBeacon</span><span class="label">RETURNS TRUE</span></li>
+            <li><span class="mono-inline">Dynamic &lt;script&gt;</span><span class="label">SYNTHETIC ONLOAD</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Request & Stub Tracer -->
+      <div class="layer card-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--rule);">
+          <div>
+            <p class="label">INTERACTIVE VERIFICATION PIPELINE</p>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 0;">Inspect DNR Network-Edge Drop &amp; <span class="mono-inline">defuser.js</span> Stub Behavior</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Enforcement state toggle">
+            <button type="button" class="btn btn-compact btn-ghost is-selected" id="enf-mode-on" onclick="setEnforcementMode('on')">DGF 01 Enforced</button>
+            <button type="button" class="btn btn-compact btn-ghost" id="enf-mode-off" onclick="setEnforcementMode('off')">Baseline Chrome (No DGF)</button>
+          </div>
+        </div>
+
+        <div class="split-4-8">
+          <div class="v-list" role="tablist" aria-label="Browser execution scenarios">
+            <button type="button" class="v-item is-active" id="scen-btn-0" onclick="selectEnforcementScenario(0)">
+              <span class="v-item-title">1. Third-Party Beacon Call</span>
+              <span class="v-item-meta">navigator.sendBeacon // dgf_core_rules</span>
+            </button>
+            <button type="button" class="v-item" id="scen-btn-1" onclick="selectEnforcementScenario(1)">
+              <span class="v-item-title">2. Dynamic &lt;script&gt; Injection</span>
+              <span class="v-item-meta">DOM appendChild // dgf_script_rules</span>
+            </button>
+            <button type="button" class="v-item" id="scen-btn-2" onclick="selectEnforcementScenario(2)">
+              <span class="v-item-title">3. Data Broker Fetch Exfil</span>
+              <span class="v-item-meta">window.fetch // dgf_broker_rules</span>
+            </button>
+            <button type="button" class="v-item" id="scen-btn-3" onclick="selectEnforcementScenario(3)">
+              <span class="v-item-title">4. First-Party SaaS XHR API</span>
+              <span class="v-item-meta">Same-origin // Third-party exclusion</span>
+            </button>
+            <button type="button" class="v-item" id="scen-btn-4" onclick="selectEnforcementScenario(4)">
+              <span class="v-item-title">5. Enterprise SSO Auth Subdomain</span>
+              <span class="v-item-meta">IdP guardrail // Auth continuity</span>
+            </button>
+          </div>
+
+          <div id="enforcement-trace-output" style="background: var(--background); padding: var(--space-lg); border: var(--rule);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NON-COERCIVE MDM POLICY, RULE-BAND ISOLATION & CRYPTO -->
+    <section id="sec-mdm-crypto" aria-labelledby="h-sec-3">
+      <div class="section-head">
+        <p class="label">SECTION 03 // MDM GOVERNANCE, RULE BANDS &amp; LOCAL CRYPTO</p>
+        <h2 class="section-title" id="h-sec-3">Non-coercive <strong>OS MDM policy</strong> and pinned <strong>SubtleCrypto</strong> isolate permanent IT rules from automated containment</h2>
+      </div>
+
+      <p class="prose">
+        Enterprise policy is delivered natively through read-only <span class="mono-inline">chrome.storage.managed</span> using validated OS MDM packages across Jamf Pro, Microsoft Intune, and Chrome Enterprise Core. Machine-level registry enforcement (<span class="mono-inline">HKLM</span>) supersedes user-level (<span class="mono-inline">HKCU</span>) overrides, while strict rule-band isolation guarantees automated provisional defenses can never corrupt permanent IT policy or create allowlist overrides.
+      </p>
+
+      <!-- Rule-Band Isolation Table -->
+      <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Rule Tier / Band</th>
+              <th>Delivery Channel</th>
+              <th>Mutability &amp; Isolation Constraint</th>
+              <th>Verification &amp; Lifecycle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono-inline">Static Rulesets</span><br><span class="label">core / broker / script</span></td>
+              <td>Signed MV3 Extension Bundle (via OS MDM)</td>
+              <td>Domain-anchored (<span class="mono-inline">||...^</span>), third-party-only baseline coverage</td>
+              <td>Immutable at runtime; explicit auth-subdomain &amp; CNAME/first-party guardrails</td>
+            </tr>
+            <tr>
+              <td><span class="mono-inline">Band 1000–1999</span><br><span class="label">Permanent Enterprise IT</span></td>
+              <td>Read-only <span class="mono-inline">chrome.storage.managed</span> (Jamf, Intune <span class="mono-inline">HKLM</span>, Chrome Enterprise Core)</td>
+              <td>Cannot be modified, weakened, or overridden by automated Band 2000–2999 directives</td>
+              <td>Validated on MDM policy ingestion; <span class="mono-inline">HKLM</span> supersedes <span class="mono-inline">HKCU</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-inline">Band 2000–2999</span><br><span class="label">Provisional Containment</span></td>
+              <td>DGF 03 (Bridge A) signed payload ingress</td>
+              <td><strong>Additive-only</strong>; zero allowlist capability; isolated from Band 1000–1999</td>
+              <td>Local <span class="mono-inline">SubtleCrypto</span> (Ed25519 + CNSA 1.0 ES384); 48-hour offline auto-expiry</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CNAME / Auth-Subdomain Guardrail Note -->
+      <div class="notice is-positive" style="margin-bottom: var(--space-xl);">
+        <i data-lucide="lock" class="notice-icon" aria-hidden="true"></i>
+        <div>
+          <p class="subhead" style="margin-bottom: var(--space-xs);">CNAME &amp; Auth-Subdomain Guardrails</p>
+          <p class="prose-muted" style="margin: 0;">
+            Domain-anchored (<span class="mono-inline">||...^</span>) third-party-only evaluation is paired with explicit enterprise auth-subdomain and CNAME boundary guardrails. Federated identity providers (SAML/OIDC SSO subdomains) and first-party self-hosted endpoints remain outside third-party containment scope, preventing authentication lockouts while preserving strict blocks against third-party data exfiltration channels.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dual Interactive Panels: MDM Packaging + SubtleCrypto / 48h Sweep -->
+      <div class="split-6-6">
+        <!-- Panel A: MDM Packaging Inspector -->
+        <div class="layer">
+          <p class="label">PACKAGING INSPECTOR // CHROME.STORAGE.MANAGED</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">OS MDM Policy Delivery Targets</h3>
+
+          <div class="tab-bar" role="tablist" aria-label="MDM Packaging Targets">
+            <button type="button" class="tab-btn is-active" id="mdm-tab-jamf" onclick="selectMdmTarget('jamf')">Jamf Pro (.mobileconfig)</button>
+            <button type="button" class="tab-btn" id="mdm-tab-intune" onclick="selectMdmTarget('intune')">Intune (OMA-URI + HKLM)</button>
+            <button type="button" class="tab-btn" id="mdm-tab-cec" onclick="selectMdmTarget('cec')">Chrome Enterprise Core</button>
+          </div>
+
+          <div id="mdm-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Panel B: SubtleCrypto & 48h Sweep Verifier -->
+        <div class="layer">
+          <p class="label">FAIL-CLOSED VERIFIER // BAND 2000–2999</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Local Web Crypto &amp; 48h Autonomous Expiry</h3>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="crypto-scenario-select">Select Provisional Directive Test Vector</label>
+            <select class="carbon-select" id="crypto-scenario-select" onchange="evaluateCryptoVector(this.value)">
+              <option value="ed25519_valid">Valid Ed25519 Signed Payload (DGF 03 Bridge A)</option>
+              <option value="es384_valid">Valid CNSA 1.0 ECDSA P-384 (ES384) Payload</option>
+              <option value="tampered_domain">Tampered Directive Payload (1-Byte Domain Mutation)</option>
+              <option value="unpinned_key">Forged Signature / Unpinned Public Key</option>
+              <option value="allowlist_override">Attempted Allowlist / Band 1000–1999 Override</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="offline-hours-slider">Offline Endpoint Elapsed Time (<span id="offline-hours-readout">12</span>h / 48h Mandatory TTL)</label>
+            <input type="range" class="carbon-range" id="offline-hours-slider" min="0" max="54" step="1" value="12" oninput="updateOfflineClock(this.value)">
+          </div>
+
+          <div id="crypto-eval-result" style="background: var(--background); padding: var(--space-md); border: var(--rule);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OPT_LAB.PY VERIFICATION PROOF -->
+    <section id="sec-opt-lab" aria-labelledby="h-sec-4">
+      <div class="section-head">
+        <p class="label">SECTION 04 // EMPIRICAL VERIFICATION PROOF</p>
+        <h2 class="section-title" id="h-sec-4">Verified containment in <strong>opt_lab.py</strong> third-party script compromise simulation</h2>
+      </div>
+
+      <p class="prose">
+        To verify containment under realistic supply-chain compromise conditions, the <span class="mono-inline">opt_lab.py</span> test harness simulates a compromised third-party Optimizely script embedded within an enterprise web application attempting dynamic payload injection and outbound data exfiltration. Compare browser behavior with <strong>DGF OFF</strong> versus <strong>DGF ON (Layer 1 active)</strong>.
+      </p>
+
+      <!-- Controls -->
+      <div class="layer" style="margin-bottom: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-lg); padding-bottom: var(--space-md); border-bottom: var(--rule);">
+          <div>
+            <p class="label">SIMULATION HARNESS // OPT_LAB.PY</p>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 0;">DGF OFF vs. DGF ON Lifecycle Comparison</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Simulation comparison view">
+            <button type="button" class="btn btn-compact btn-ghost is-selected" id="opt-view-both" onclick="setOptLabView('both')">Side-by-Side Diff</button>
+            <button type="button" class="btn btn-compact btn-ghost" id="opt-view-off" onclick="setOptLabView('off')">DGF OFF (Unprotected)</button>
+            <button type="button" class="btn btn-compact btn-ghost" id="opt-view-on" onclick="setOptLabView('on')">DGF ON (Layer 1 Active)</button>
+          </div>
+        </div>
+
+        <!-- Bar Comparison Summary -->
+        <div class="split-6-6" style="margin-bottom: var(--space-lg);">
+          <div style="background: var(--background); padding: var(--space-md); border: var(--rule);">
+            <p class="label">NETWORK PAYLOAD DOWNLOADED (THIRD-PARTY COMPROMISE SCRIPT)</p>
+            <div style="margin-top: var(--space-sm);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: var(--space-xs);">
+                <span>DGF OFF</span>
+                <span class="mono-inline status-text-error">100% PAYLOAD EXECUTED</span>
+              </div>
+              <div class="bar-track" style="margin-bottom: var(--space-md);">
+                <div class="bar-fill-danger" style="width: 100%;"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: var(--space-xs);">
+                <span>DGF ON (<span class="mono-inline">dgf_script_rules</span>)</span>
+                <span class="mono-inline status-text-positive">0 BYTES (DROPPED AT EDGE)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill-safe" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--background); padding: var(--space-md); border: var(--rule);">
+            <p class="label">HOST ENTERPRISE SAAS APPLICATION STABILITY</p>
+            <div style="margin-top: var(--space-sm);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: var(--space-xs);">
+                <span>DGF OFF (Compromised Script Runs)</span>
+                <span class="mono-inline status-text-error">EXFILTRATION UNCONTAINED</span>
+              </div>
+              <div class="bar-track" style="margin-bottom: var(--space-md);">
+                <div class="bar-fill-danger" style="width: 100%;"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: var(--space-xs);">
+                <span>DGF ON (<span class="mono-inline">defuser.js</span> Safe Stubs)</span>
+                <span class="mono-inline status-text-positive">0 UNHANDLED EXCEPTIONS</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill-primary" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="table-wrap" id="opt-lab-table-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: STRUCTURAL PRIVACY & ZERO-PII HYGIENE -->
+    <section id="sec-privacy" aria-labelledby="h-sec-5">
+      <div class="section-head">
+        <p class="label">SECTION 05 // STRUCTURAL PRIVACY &amp; TELEMETRY HYGIENE</p>
+        <h2 class="section-title" id="h-sec-5">Zero-PII hygiene enforces containment <strong>without surveillance</strong></h2>
+      </div>
+
+      <p class="prose">
+        DGF 01 governs the boundaries and behavioral mechanics of data in motion without inspecting, reading, or hoarding user content. Local containment events remain on the endpoint inside a rolling audit view (<span class="mono-inline">audit.html</span>), while upstream telemetry via DGF 02 emits only normalized, rate-limited <span class="mono-inline">Class1_DataExfiltration</span> Systemic Risk Vectors (SRVs) bound to ephemeral 4-hour <span class="mono-inline">continuity_ref</span> tokens.
+      </p>
+
+      <div class="layer" style="margin-bottom: var(--space-lg);">
+        <p class="label" style="margin-bottom: var(--space-sm);">INTERACTIVE TELEMETRY INSPECTOR // SELECT CONTAINMENT EVENT TO COMPARE LOCAL AUDIT VS. UPSTREAM SRV</p>
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-compact btn-ghost is-selected" id="srv-btn-0" onclick="selectSrvEvent(0)">opt_lab.py Script Block (dgf_script_rules)</button>
+          <button type="button" class="btn btn-compact btn-ghost" id="srv-btn-1" onclick="selectSrvEvent(1)">Broker Beacon Drop (dgf_broker_rules)</button>
+          <button type="button" class="btn btn-compact btn-ghost" id="srv-btn-2" onclick="selectSrvEvent(2)">IT Policy Block (Band 1000–1999)</button>
+          <button type="button" class="btn btn-compact btn-ghost" id="srv-btn-3" onclick="selectSrvEvent(3)">Provisional Block (Band 2000–2999)</button>
+        </div>
+
+        <div class="split-6-6" id="srv-comparison-panels">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Never Inspected / Never Transmitted Boundary Strip -->
+      <div class="layer-tight">
+        <p class="label" style="margin-bottom: var(--space-sm);">HARD PRIVACY INVARIANTS // STRUCTURALLY EXCLUDED FROM INSPECTION &amp; TRANSMISSION</p>
+        <div class="card-grid">
+          <div style="background: var(--background); padding: var(--space-md); border-left: var(--indicator-error);">
+            <p class="subhead" style="margin-bottom: var(--space-xs);">Never Inspected Locally</p>
+            <ul class="bullet-list" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              <li>DOM form text and input values</li>
+              <li>Session credentials and auth tokens</li>
+              <li>Downloaded file payload bytes</li>
+            </ul>
+          </div>
+          <div style="background: var(--background); padding: var(--space-md); border-left: var(--indicator-error);">
+            <p class="subhead" style="margin-bottom: var(--space-xs);">Never Transmitted Upstream</p>
+            <ul class="bullet-list" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+              <li>Visited full URLs and query parameters</li>
+              <li>Employee browsing histories</li>
+              <li>Raw endpoint or destination IP addresses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SCOPE BOUNDARIES & PLATFORM HANDOFFS -->
+    <section id="sec-boundaries" aria-labelledby="h-sec-6">
+      <div class="section-head">
+        <p class="label">SECTION 06 // DEPLOYMENT BOUNDARIES &amp; PLATFORM HANDOFFS</p>
+        <h2 class="section-title" id="h-sec-6">Explicit <strong>in-scope ownership</strong> and deterministic handoffs to Layers 2–4</h2>
+      </div>
+
+      <div class="split-6-6" style="margin-bottom: var(--space-xl);">
+        <div class="layer" style="border-top: var(--indicator-positive);">
+          <p class="label">OWNED BY DGF 01 (IN SCOPE)</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Browser-Edge Membrane Responsibilities</h3>
+          <ul class="bullet-list">
+            <li>Managed desktop Chromium browser-edge network blocking via MV3 <span class="mono-inline">declarativeNetRequest</span> (<span class="mono-inline">0 B</span> drop).</li>
+            <li>In-page third-party script neutralization (<span class="mono-inline">defuser.js</span> in <span class="mono-inline">MAIN</span> world at <span class="mono-inline">document_start</span>).</li>
+            <li>Native OS MDM policy ingestion via read-only <span class="mono-inline">chrome.storage.managed</span> (Jamf Pro, Intune <span class="mono-inline">HKLM</span>, Chrome Enterprise Core).</li>
+            <li>Local <span class="mono-inline">SubtleCrypto</span> verification (<span class="mono-inline">Ed25519</span> + CNSA 1.0 <span class="mono-inline">ES384</span>) against pinned keys.</li>
+            <li>Offline-capable 48-hour provisional rule expiration (<span class="mono-inline">DGF_PROVISIONAL_SWEEP</span>).</li>
+          </ul>
+        </div>
+
+        <div class="layer" style="border-top: var(--indicator-error);">
+          <p class="label">EXPLICITLY OUTSIDE SCOPE</p>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Non-Goals &amp; Complementary Controls</h3>
+          <ul class="bullet-list">
+            <li><strong>Not an EDR replacement:</strong> Does not inspect endpoint disk binaries, OS kernel processes, or local file system artifacts.</li>
+            <li><strong>Not data-at-rest governance:</strong> Does not govern static data inside enterprise databases, warehouses, or object storage.</li>
+            <li><strong>Not public/unmanaged traffic:</strong> Does not cover unmanaged public visitors or first-party self-hosted scripts.</li>
+            <li><strong>Not a surveillance proxy:</strong> Never performs centralized TLS decryption or full-payload logging.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="subhead">Unified Platform Handoff Matrix (Layer 1 &rarr; Layers 2–4)</h3>
+      <div class="table-wrap">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Platform Layer</th>
+              <th>Component</th>
+              <th>Direction Relative to DGF 01</th>
+              <th>Trust &amp; Data Contract</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag">LAYER 01</span></td>
+              <td><strong>DGF 01</strong> — Browser-Edge Membrane</td>
+              <td>Local Endpoint Enforcement</td>
+              <td>Owns MV3 DNR, <span class="mono-inline">defuser.js</span>, MDM Band 1000–1999, <span class="mono-inline">SubtleCrypto</span>, and <span class="mono-inline">audit.html</span></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-neutral">LAYER 02</span></td>
+              <td><a class="layer-link" href="dgf-02-scout-continuity.html">DGF 02 — Three-Pass Continuity Gate &rarr;</a></td>
+              <td>Egress (DGF 01 &rarr; DGF 02)</td>
+              <td>Exclusive upstream path for rate-limited, zero-PII <span class="mono-inline">Class1_DataExfiltration</span> SRVs with 4h <span class="mono-inline">continuity_ref</span></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-neutral">LAYER 03</span></td>
+              <td><a class="layer-link" href="dgf-03-bridged-spine.html">DGF 03 — Bridge A Cryptographic Conduit &rarr;</a></td>
+              <td>Ingress (DGF 03 &rarr; DGF 01)</td>
+              <td>Delivers cryptographically signed (<span class="mono-inline">Ed25519</span> / <span class="mono-inline">ES384</span>) additive-only Band 2000–2999 directives; fails closed if invalid</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-neutral">LAYER 04</span></td>
+              <td><a class="layer-link" href="dgf-04-cloud-control-plane.html">DGF 04 — AWS Cloud Control Plane &rarr;</a></td>
+              <td>Platform Governance Anchor</td>
+              <td>Lean, zero-custody enterprise governance across the unified DGF platform without raw endpoint PII custody</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Shared dgflabs.com Enterprise Footer -->
+    <footer class="dgf-footer">
+      <div>
+        <strong>DGF Labs</strong> &middot; The Digital Governance Framework (DGF) &middot; U.S. Patent Pending
+      </div>
+      <div class="dgf-footer-links">
+        <a href="platform.html">Unified Platform</a>
+        <a href="telemetry.html">Live Telemetry &amp; Proof</a>
+        <a href="briefing.html">Executive Briefing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Contact</a>
+        <a href="mailto:info@dgflabs.com">info@dgflabs.com</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const PLATFORM_LAYERS = {
+      dgf01: {
+        tag: `LAYER 01 // ACTIVE FOCUS`,
+        title: `DGF 01: Browser-Edge Membrane`,
+        role: `Governs dynamic data in motion directly inside standard managed Chromium browsers at machine speed.`,
+        interfaceContract: `Ingests OS MDM policy via chrome.storage.managed (Band 1000–1999), runs MV3 declarativeNetRequest + MAIN-world defuser.js, and verifies Band 2000–2999 rules via SubtleCrypto.`,
+        boundary: `Never inspects DOM form text, credentials, or file bytes; never transmits URLs, browsing history, or raw IPs.`
+      },
+      dgf02: {
+        tag: `LAYER 02 // UPSTREAM TELEMETRY GATE`,
+        title: `DGF 02: Three-Pass Continuity Gate`,
+        role: `Sole upstream telemetry channel receiving normalized containment signals from DGF 01.`,
+        interfaceContract: `DGF 01 communicates exclusively through DGF 02 to emit rate-limited, zero-PII Class1_DataExfiltration Systemic Risk Vectors (SRVs) bound to ephemeral 4-hour continuity_ref tokens.`,
+        boundary: `Enforces strict zero-PII normalization; prevents raw endpoint logs or browsing URLs from leaving the browser boundary.`
+      },
+      dgf03: {
+        tag: `LAYER 03 // SIGNED CONTAINMENT INGRESS`,
+        title: `DGF 03: Bridge A`,
+        role: `Delivers rapid provisional containment directives into managed endpoints without touching permanent IT policy.`,
+        interfaceContract: `Pushes additive-only directives targeting Band 2000–2999. Every payload is verified locally by DGF 01 using SubtleCrypto (Ed25519 + CNSA 1.0 ES384) against build-time pinned keys.`,
+        boundary: `Cannot modify Band 1000–1999, cannot insert allowlists, fails closed on any tamper, and expires locally in 48 hours.`
+      },
+      dgf04: {
+        tag: `LAYER 04 // CLOUD GOVERNANCE ANCHOR`,
+        title: `DGF 04: AWS Cloud Control Plane`,
+        role: `Provides lean, zero-custody enterprise governance across the unified DGF platform.`,
+        interfaceContract: `Anchors fleet-level coordination above DGF 02 and DGF 03 while leaving endpoint enforcement local to standard Chrome + OS MDM.`,
+        boundary: `Zero-custody posture: does not act as an inline TLS-decrypting surveillance proxy or PII data lake.`
+      }
+    };
+
+    const ENFORCEMENT_SCENARIOS = [
+      {
+        title: `Third-Party Beacon Call (navigator.sendBeacon)`,
+        origin: `app.enterprise-saas.internal`,
+        target: `collect.thirdparty-analytics.invalid/beacon`,
+        ruleset: `dgf_core_rules (||thirdparty-analytics.invalid^, thirdParty)`,
+        dnrActionOn: `BLOCKED AT 0 BYTES (C++ declarativeNetRequest)`,
+        dnrActionOff: `ALLOWED (Payload transmitted to external collector)`,
+        defuserOn: `defuser.js intercepts navigator.sendBeacon() in MAIN world at document_start and returns boolean true.`,
+        defuserOff: `Native navigator.sendBeacon() queues and dispatches payload over network.`,
+        continuityOn: `NO UNHANDLED EXCEPTION — Host SaaS telemetry wrapper sees boolean true and continues cleanly.`,
+        continuityOff: `Host page continues, but unauthorized third-party data exfiltration succeeded.`,
+        bytesOn: `0 B`,
+        bytesOff: `Payload Transmitted`,
+        isBlocked: true
+      },
+      {
+        title: `Dynamic <script> Tag Injection`,
+        origin: `portal.enterprise-saas.internal`,
+        target: `cdn.optimizely.com/js/compromised-snippet.js`,
+        ruleset: `dgf_script_rules (||cdn.optimizely.com^, script, thirdParty)`,
+        dnrActionOn: `BLOCKED AT 0 BYTES (Network fetch dropped before download)`,
+        dnrActionOff: `ALLOWED (External JavaScript downloaded and parsed in page origin)`,
+        defuserOn: `defuser.js intercepts dynamic <script> appendChild/src assignment and invokes synthetic onload() callback.`,
+        defuserOff: `Malicious third-party script executes with full DOM and session API access.`,
+        continuityOn: `NO UNHANDLED EXCEPTION — Loader promise resolves via synthetic onload; SaaS UI renders normally.`,
+        continuityOff: `Host page renders, while third-party script compromise achieves code execution.`,
+        bytesOn: `0 B`,
+        bytesOff: `Full Script Downloaded`,
+        isBlocked: true
+      },
+      {
+        title: `Data Broker Fetch Exfiltration (window.fetch)`,
+        origin: `crm.enterprise-saas.internal`,
+        target: `ingest.data-broker-network.invalid/v2/profile`,
+        ruleset: `dgf_broker_rules (||data-broker-network.invalid^, xmlhttprequest, thirdParty)`,
+        dnrActionOn: `BLOCKED AT 0 BYTES (Dropped at Chromium network stack)`,
+        dnrActionOff: `ALLOWED (Cross-origin POST completes)`,
+        defuserOn: `defuser.js intercepts window.fetch() in MAIN world and resolves a safe stub Response (status 200).`,
+        defuserOff: `Native fetch() transmits browser session context to third-party data broker.`,
+        continuityOn: `NO UNHANDLED EXCEPTION — Caller awaits stub response cleanly without triggering error boundaries.`,
+        continuityOff: `Data broker receives unauthorized cross-site session signals.`,
+        bytesOn: `0 B`,
+        bytesOff: `Cross-Site Payload Sent`,
+        isBlocked: true
+      },
+      {
+        title: `First-Party SaaS XHR API Call`,
+        origin: `app.enterprise-saas.internal`,
+        target: `api.enterprise-saas.internal/v1/ledger`,
+        ruleset: `EXEMPT — First-party / same-site scope exclusion`,
+        dnrActionOn: `BYPASSED (Third-party-only domain anchor does not match first-party host)`,
+        dnrActionOff: `ALLOWED (Native browser XHR)`,
+        defuserOn: `Pass-through — defuser.js leaves first-party XMLHttpRequest untouched.`,
+        defuserOff: `Native XMLHttpRequest executes.`,
+        continuityOn: `NATIVE WIRE SPEED — Zero latency added to legitimate enterprise business logic.`,
+        continuityOff: `Native wire speed.`,
+        bytesOn: `Native Pass`,
+        bytesOff: `Native Pass`,
+        isBlocked: false
+      },
+      {
+        title: `Enterprise SSO Auth Subdomain Flow`,
+        origin: `app.enterprise-saas.internal`,
+        target: `sso.enterprise-corp.internal/oauth2/authorize`,
+        ruleset: `GUARDRAIL — Enterprise auth-subdomain & CNAME guardrail active`,
+        dnrActionOn: `PERMITTED (Auth-subdomain guardrail prevents IdP disruption)`,
+        dnrActionOff: `ALLOWED (Standard OIDC/SAML handshake)`,
+        defuserOn: `Pass-through — Federated authentication endpoints are never stubbed or neutralized.`,
+        defuserOff: `Standard OIDC/SAML handshake.`,
+        continuityOn: `SSO PRESERVED — Zero authentication lockouts across enterprise identity flows.`,
+        continuityOff: `SSO preserved.`,
+        bytesOn: `Native Pass`,
+        bytesOff: `Native Pass`,
+        isBlocked: false
+      }
+    ];
+
+    const MDM_TARGETS = {
+      jamf: {
+        title: `Jamf Pro (macOS .mobileconfig)`,
+        delivery: `Configuration Profile deployed via Jamf Pro targeting com.google.Chrome managed preferences`,
+        precedence: `OS-enforced MDM profile populates read-only chrome.storage.managed; non-admin users cannot alter Band 1000–1999.`,
+        snippet: `<dict>
+  <key>PayloadType</key>
+  <string>com.google.Chrome.extensions.dgf01_membrane</string>
+  <key>dgf_policy_band</key>
+  <string>1000-1999</string>
+  <key>it_blocklist_domains</key>
+  <array>
+    <string>||unauthorized-broker.invalid^</string>
+  </array>
+  <key>auth_subdomain_guardrails</key>
+  <array>
+    <string>sso.enterprise-corp.internal</string>
+  </array>
+</dict>`
+      },
+      intune: {
+        title: `Microsoft Intune (OMA-URI + HKLM PowerShell Sync)`,
+        delivery: `Windows CSP OMA-URI policy paired with machine-wide HKLM PowerShell sync script`,
+        precedence: `HKLM machine-level registry policy strictly supersedes user-level (HKCU) settings inside managed Chromium.`,
+        snippet: `# Machine-wide HKLM policy root (supersedes HKCU)
+$PolicyPath = 'HKLM:\\SOFTWARE\\Policies\\Google\\Chrome\\3rdparty\\extensions\\dgf01_membrane\\policy'
+New-Item -Path $PolicyPath -Force | Out-Null
+Set-ItemProperty -Path $PolicyPath -Name 'dgf_policy_band' -Value '1000-1999'
+Set-ItemProperty -Path $PolicyPath -Name 'read_only_managed' -Value 1`
+      },
+      cec: {
+        title: `Chrome Enterprise Core (Managed JSON)`,
+        delivery: `Cloud-managed browser extension policy JSON synced directly to enrolled Chrome profiles`,
+        precedence: `Delivered natively into read-only chrome.storage.managed; isolated from Band 2000–2999 provisional rules.`,
+        snippet: `{
+  "dgf_policy_band": { "Value": "1000-1999" },
+  "enforcement_mode": { "Value": "strict_zero_byte_dnr" },
+  "it_blocklist_domains": {
+    "Value": [
+      "||unauthorized-broker.invalid^",
+      "||untrusted-collector.invalid^"
+    ]
+  },
+  "auth_subdomain_guardrails": {
+    "Value": ["sso.enterprise-corp.internal"]
+  }
+}`
+      }
+    };
+
+    const CRYPTO_VECTORS = {
+      ed25519_valid: {
+        alg: `Ed25519 (Web Crypto SubtleCrypto)`,
+        pinnedKey: `Match: Build-time pinned DGF 03 Bridge A Ed25519 public key`,
+        integrity: `VALID — 0 bytes altered`,
+        isolation: `PASS — Additive-only Band 2000–2999`,
+        failClosed: false,
+        summary: `Signature verified locally via SubtleCrypto. Provisional containment rules applied strictly to Band 2000–2999 with 48-hour offline TTL.`
+      },
+      es384_valid: {
+        alg: `CNSA 1.0 ECDSA P-384 (ES384)`,
+        pinnedKey: `Match: Build-time pinned CNSA 1.0 P-384 public key`,
+        integrity: `VALID — 0 bytes altered`,
+        isolation: `PASS — Additive-only Band 2000–2999`,
+        failClosed: false,
+        summary: `CNSA 1.0 ES384 signature verified locally via SubtleCrypto. Provisional rules active in Band 2000–2999 under autonomous 48-hour expiry.`
+      },
+      tampered_domain: {
+        alg: `Ed25519 / ES384 Verification`,
+        pinnedKey: `Build-time pinned public key`,
+        integrity: `FAILED — 1-byte domain mutation invalidated digest`,
+        isolation: `HALTED BEFORE RULE APPLICATION`,
+        failClosed: true,
+        summary: `FAIL CLOSED: Signature verification failed. Zero rules applied to declarativeNetRequest; existing Static and Band 1000–1999 policies remain untouched.`
+      },
+      unpinned_key: {
+        alg: `Unrecognized / Unpinned Key ID`,
+        pinnedKey: `MISMATCH — Key not in build-time pinned keyset`,
+        integrity: `REJECTED — Untrusted signer`,
+        isolation: `HALTED BEFORE RULE APPLICATION`,
+        failClosed: true,
+        summary: `FAIL CLOSED: Signer key does not match build-time pinned public keys. Payload discarded with zero rules applied.`
+      },
+      allowlist_override: {
+        alg: `Signed Payload Isolation Check`,
+        pinnedKey: `Valid key, invalid target tier`,
+        integrity: `REJECTED — Band isolation violation`,
+        isolation: `BLOCKED — Attempted allowlist or Band 1000–1999 write`,
+        failClosed: true,
+        summary: `FAIL CLOSED: Band 2000–2999 is strictly additive-only. Directives attempting to create allowlist overrides or mutate Band 1000–1999 IT policy are rejected.`
+      }
+    };
+
+    const OPT_LAB_PHASES = [
+      {
+        step: `T+01 // Third-Party Script Request`,
+        desc: `Host page attempts to load external Optimizely script resource`,
+        off: `Browser downloads external script payload in full and prepares V8 compilation.`,
+        on: `dgf_script_rules (declarativeNetRequest) matches domain anchor and drops request at 0 bytes before download.`
+      },
+      {
+        step: `T+02 // Dynamic Injection & Execution`,
+        desc: `Compromised third-party snippet attempts DOM attachment and listener registration`,
+        off: `Malicious payload executes inside host page context with access to session DOM and browser APIs.`,
+        on: `defuser.js (MAIN world, document_start) intercepts dynamic <script> tag and fires synthetic onload() so loaders do not stall.`
+      },
+      {
+        step: `T+03 // Outbound Exfiltration Call`,
+        desc: `Script triggers window.fetch / navigator.sendBeacon toward unauthorized collector`,
+        off: `Exfiltration request leaves endpoint carrying captured dynamic session data.`,
+        on: `Blocked at 0 B by DNR; defuser.js returns safe stub (true / benign Response) so no unhandled rejection fires.`
+      },
+      {
+        step: `T+04 // Host Enterprise App Continuity`,
+        desc: `Core first-party enterprise SaaS workflow & UI responsiveness`,
+        off: `App functions, but endpoint suffered silent third-party data exfiltration.`,
+        on: `Core enterprise workflow executes normally with zero unhandled runtime exceptions.`
+      },
+      {
+        step: `T+05 // Auditability & Upstream Signal`,
+        desc: `Security visibility without user surveillance`,
+        off: `No local browser-edge containment record; blind spot unless external proxy inspects traffic.`,
+        on: `Logged locally in audit.html; rate-limited zero-PII Class1_DataExfiltration SRV emitted via DGF 02 with 4h continuity_ref.`
+      }
+    ];
+
+    const SRV_EVENTS = [
+      {
+        label: `opt_lab.py Script Block (dgf_script_rules)`,
+        localAudit: `{
+  "view": "audit.html (Endpoint Local Rolling Log)",
+  "ruleset": "dgf_script_rules",
+  "rule_band": "static_baseline",
+  "action": "DNR_DROP_0_BYTES",
+  "defuser_stub": "synthetic_script_onload",
+  "saas_exception_count": 0,
+  "transmitted_off_device": false
+}`,
+        upstreamSrv: `{
+  "channel": "DGF 02 (Three-Pass Continuity Gate)",
+  "vector_class": "Class1_DataExfiltration",
+  "continuity_ref": "ephemeral_4h_tok_9f4a2c",
+  "rule_tier": "static_script_rules",
+  "rate_limit_status": "compliant_window",
+  "pii_fields_present": false,
+  "stripped_fields": ["url", "form_dom", "credentials", "file_bytes", "raw_ip"]
+}`
+      },
+      {
+        label: `Broker Beacon Drop (dgf_broker_rules)`,
+        localAudit: `{
+  "view": "audit.html (Endpoint Local Rolling Log)",
+  "ruleset": "dgf_broker_rules",
+  "rule_band": "static_baseline",
+  "action": "DNR_DROP_0_BYTES",
+  "defuser_stub": "sendBeacon_return_true",
+  "saas_exception_count": 0,
+  "transmitted_off_device": false
+}`,
+        upstreamSrv: `{
+  "channel": "DGF 02 (Three-Pass Continuity Gate)",
+  "vector_class": "Class1_DataExfiltration",
+  "continuity_ref": "ephemeral_4h_tok_3b8e11",
+  "rule_tier": "static_broker_rules",
+  "rate_limit_status": "coalesced_rate_limited",
+  "pii_fields_present": false,
+  "stripped_fields": ["url", "form_dom", "credentials", "file_bytes", "raw_ip"]
+}`
+      },
+      {
+        label: `IT Policy Block (Band 1000–1999)`,
+        localAudit: `{
+  "view": "audit.html (Endpoint Local Rolling Log)",
+  "policy_source": "chrome.storage.managed (HKLM / MDM)",
+  "rule_band": "1000-1999",
+  "action": "DNR_DROP_0_BYTES",
+  "defuser_stub": "fetch_safe_stub_200",
+  "override_protection": "immutable_by_band_2000",
+  "transmitted_off_device": false
+}`,
+        upstreamSrv: `{
+  "channel": "DGF 02 (Three-Pass Continuity Gate)",
+  "vector_class": "Class1_DataExfiltration",
+  "continuity_ref": "ephemeral_4h_tok_7d12c9",
+  "rule_tier": "band_1000_1999_mdm",
+  "rate_limit_status": "compliant_window",
+  "pii_fields_present": false,
+  "stripped_fields": ["url", "form_dom", "credentials", "file_bytes", "raw_ip"]
+}`
+      },
+      {
+        label: `Provisional Block (Band 2000–2999)`,
+        localAudit: `{
+  "view": "audit.html (Endpoint Local Rolling Log)",
+  "policy_source": "DGF 03 (Bridge A) // SubtleCrypto Verified",
+  "rule_band": "2000-2999",
+  "crypto_alg": "Ed25519 + ES384",
+  "ttl_sweep": "DGF_PROVISIONAL_SWEEP (48h offline)",
+  "action": "DNR_DROP_0_BYTES",
+  "transmitted_off_device": false
+}`,
+        upstreamSrv: `{
+  "channel": "DGF 02 (Three-Pass Continuity Gate)",
+  "vector_class": "Class1_DataExfiltration",
+  "continuity_ref": "ephemeral_4h_tok_5a66e0",
+  "rule_tier": "band_2000_2999_provisional",
+  "rate_limit_status": "compliant_window",
+  "pii_fields_present": false,
+  "stripped_fields": ["url", "form_dom", "credentials", "file_bytes", "raw_ip"]
+}`
+      }
+    ];
+
+    let state = {
+      platformLayer: `dgf01`,
+      enforcementMode: `on`,
+      enforcementScenario: 0,
+      mdmTarget: `jamf`,
+      cryptoVector: `ed25519_valid`,
+      offlineHours: 12,
+      optLabView: `both`,
+      srvEventIndex: 0
+    };
+
+    function selectPlatformLayer(layerId) {
+      if (!PLATFORM_LAYERS[layerId]) return;
+      state.platformLayer = layerId;
+
+      const ids = [`dgf01`, `dgf02`, `dgf03`, `dgf04`];
+      ids.forEach(function(id, idx) {
+        const btn = document.getElementById(`layer-btn-${id}`);
+        if (btn) {
+          btn.classList.toggle(`is-selected`, id === layerId);
+        }
+        const svgNode = document.getElementById(`svg-node-${idx + 1}`);
+        if (svgNode) {
+          svgNode.classList.toggle(`is-active`, id === layerId);
+        }
+      });
+
+      const detail = document.getElementById(`platform-layer-detail`);
+      if (!detail) return;
+      const item = PLATFORM_LAYERS[layerId];
+      detail.innerHTML = `
+        <p class="label">${item.tag}</p>
+        <h3 class="subhead" style="margin-top: var(--space-xs);">${item.title}</h3>
+        <div class="state-row"><span class="label">PRIMARY ROLE</span><span>${item.role}</span></div>
+        <div class="state-row"><span class="label">DGF 01 CONTRACT</span><span>${item.interfaceContract}</span></div>
+        <div class="state-row"><span class="label">TRUST BOUNDARY</span><span>${item.boundary}</span></div>
+      `;
+    }
+
+    function setEnforcementMode(mode) {
+      state.enforcementMode = mode;
+      const btnOn = document.getElementById(`enf-mode-on`);
+      const btnOff = document.getElementById(`enf-mode-off`);
+      if (btnOn) btnOn.classList.toggle(`is-selected`, mode === `on`);
+      if (btnOff) btnOff.classList.toggle(`is-selected`, mode === `off`);
+      renderEnforcementTrace();
+    }
+
+    function selectEnforcementScenario(index) {
+      if (index < 0 || index >= ENFORCEMENT_SCENARIOS.length) return;
+      state.enforcementScenario = index;
+      ENFORCEMENT_SCENARIOS.forEach(function(_, idx) {
+        const btn = document.getElementById(`scen-btn-${idx}`);
+        if (btn) btn.classList.toggle(`is-active`, idx === index);
+      });
+      renderEnforcementTrace();
+    }
+
+    function renderEnforcementTrace() {
+      const container = document.getElementById(`enforcement-trace-output`);
+      if (!container) return;
+      const s = ENFORCEMENT_SCENARIOS[state.enforcementScenario];
+      const isOn = state.enforcementMode === `on`;
+
+      const statusTag = isOn
+        ? (s.isBlocked ? `<span class="tag tag-positive">CONTAINED AT 0 BYTES</span>` : `<span class="tag">PERMITTED BY GUARDRAIL</span>`)
+        : (s.isBlocked ? `<span class="tag tag-error">UNCONTAINED (DGF OFF)</span>` : `<span class="tag tag-neutral">NATIVE PASS</span>`);
+
+      const dnrText = isOn ? s.dnrActionOn : s.dnrActionOff;
+      const defuserText = isOn ? s.defuserOn : s.defuserOff;
+      const continuityText = isOn ? s.continuityOn : s.continuityOff;
+      const bytesText = isOn ? s.bytesOn : s.bytesOff;
+
+      container.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--rule);">
+          <div>
+            <p class="label">${isOn ? `DGF 01 ACTIVE TRACE` : `BASELINE CHROME TRACE (NO DGF)`}</p>
+            <h4 class="subhead" style="margin: var(--space-xs) 0 0;">${s.title}</h4>
+          </div>
+          ${statusTag}
+        </div>
+        <div class="spec-grid" style="margin-bottom: var(--space-md);">
+          <div class="layer-tight">
+            <p class="label">PAGE ORIGIN</p>
+            <p style="margin: var(--space-xs) 0 0;"><span class="mono-inline">${s.origin}</span></p>
+          </div>
+          <div class="layer-tight">
+            <p class="label">TARGET HOST / ENDPOINT</p>
+            <p style="margin: var(--space-xs) 0 0; word-break: break-all;"><span class="mono-inline">${s.target}</span></p>
+          </div>
+        </div>
+        <div class="state-row">
+          <span class="label">RULESET / GUARDRAIL</span>
+          <span class="mono-inline">${s.ruleset}</span>
+        </div>
+        <div class="state-row">
+          <span class="label">STAGE A (DNR EDGE)</span>
+          <span class="${isOn ? (s.isBlocked ? `status-text-positive` : `status-text-primary`) : (s.isBlocked ? `status-text-error` : ``)}">${dnrText}</span>
+        </div>
+        <div class="state-row">
+          <span class="label">WIRE PAYLOAD</span>
+          <span class="mono-inline">${bytesText}</span>
+        </div>
+        <div class="state-row">
+          <span class="label">STAGE B (DEFUSER.JS)</span>
+          <span>${defuserText}</span>
+        </div>
+        <div class="state-row">
+          <span class="label">APP CONTINUITY</span>
+          <span>${continuityText}</span>
+        </div>
+      `;
+    }
+
+    function selectMdmTarget(targetId) {
+      if (!MDM_TARGETS[targetId]) return;
+      state.mdmTarget = targetId;
+      [`jamf`, `intune`, `cec`].forEach(function(id) {
+        const tab = document.getElementById(`mdm-tab-${id}`);
+        if (tab) tab.classList.toggle(`is-active`, id === targetId);
+      });
+      const panel = document.getElementById(`mdm-detail-panel`);
+      if (!panel) return;
+      const m = MDM_TARGETS[targetId];
+      panel.innerHTML = `
+        <p class="subhead" style="margin-bottom: var(--space-xs);">${m.title}</p>
+        <p class="prose-muted" style="margin-bottom: var(--space-sm);">${m.delivery}</p>
+        <p class="prose-muted" style="margin-bottom: var(--space-md);"><strong>Precedence:</strong> ${m.precedence}</p>
+        <pre class="code-panel"><code>${escapeHtml(m.snippet)}</code></pre>
+      `;
+    }
+
+    function evaluateCryptoVector(vectorId) {
+      if (!CRYPTO_VECTORS[vectorId]) return;
+      state.cryptoVector = vectorId;
+      renderCryptoResult();
+    }
+
+    function updateOfflineClock(hoursVal) {
+      const parsed = parseInt(hoursVal, 10);
+      state.offlineHours = isNaN(parsed) ? 0 : parsed;
+      const readout = document.getElementById(`offline-hours-readout`);
+      if (readout) readout.textContent = String(state.offlineHours);
+      renderCryptoResult();
+    }
+
+    function renderCryptoResult() {
+      const container = document.getElementById(`crypto-eval-result`);
+      if (!container) return;
+      const v = CRYPTO_VECTORS[state.cryptoVector];
+      const expired = state.offlineHours >= 48;
+
+      let finalBadge = ``;
+      let sweepStatus = ``;
+      let borderStyle = ``;
+
+      if (v.failClosed) {
+        finalBadge = `<span class="tag tag-error">FAIL CLOSED // 0 RULES APPLIED</span>`;
+        sweepStatus = `No provisional rules entered Band 2000–2999.`;
+        borderStyle = `var(--indicator-error)`;
+      } else if (expired) {
+        finalBadge = `<span class="tag tag-warning">EXPIRED // DGF_PROVISIONAL_SWEEP</span>`;
+        sweepStatus = `48h offline clock reached (${state.offlineHours}h elapsed). Local sweep purged Band 2000–2999 rules without cloud connectivity.`;
+        borderStyle = `var(--indicator-warning)`;
+      } else {
+        const remaining = 48 - state.offlineHours;
+        finalBadge = `<span class="tag tag-positive">VERIFIED // BAND 2000–2999 ACTIVE</span>`;
+        sweepStatus = `Active locally (${remaining}h remaining before autonomous DGF_PROVISIONAL_SWEEP purge).`;
+        borderStyle = `var(--indicator-positive)`;
+      }
+
+      container.style.borderLeft = borderStyle;
+      container.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="label">VERIFICATION OUTCOME</span>
+          ${finalBadge}
+        </div>
+        <div class="state-row"><span class="label">CRYPTO ENGINE</span><span>${v.alg}</span></div>
+        <div class="state-row"><span class="label">PINNED KEY CHECK</span><span>${v.pinnedKey}</span></div>
+        <div class="state-row"><span class="label">BAND ISOLATION</span><span>${v.isolation}</span></div>
+        <div class="state-row"><span class="label">OFFLINE CLOCK</span><span>${sweepStatus}</span></div>
+        <p class="prose-muted" style="margin: var(--space-sm) 0 0; font-size: 0.875rem;">${v.summary}</p>
+      `;
+    }
+
+    function setOptLabView(viewMode) {
+      state.optLabView = viewMode;
+      [`both`, `off`, `on`].forEach(function(m) {
+        const btn = document.getElementById(`opt-view-${m}`);
+        if (btn) btn.classList.toggle(`is-selected`, m === viewMode);
+      });
+      renderOptLabTable();
+    }
+
+    function renderOptLabTable() {
+      const container = document.getElementById(`opt-lab-table-container`);
+      if (!container) return;
+
+      const showOff = state.optLabView === `both` || state.optLabView === `off`;
+      const showOn = state.optLabView === `both` || state.optLabView === `on`;
+
+      let headHtml = `<th>Simulation Checkpoint</th>`;
+      if (showOff) headHtml += `<th>DGF OFF (Unprotected Chromium)</th>`;
+      if (showOn) headHtml += `<th>DGF ON (Layer 1 Membrane Active)</th>`;
+
+      let rowsHtml = ``;
+      OPT_LAB_PHASES.forEach(function(p) {
+        let cols = `<td><strong>${p.step}</strong><br><span style="color: var(--on-surface-variant); font-size: 0.8125rem;">${p.desc}</span></td>`;
+        if (showOff) {
+          cols += `<td><span class="tag tag-error" style="margin-bottom: var(--space-xs);">UNCONTAINED</span><br>${p.off}</td>`;
+        }
+        if (showOn) {
+          cols += `<td><span class="tag tag-positive" style="margin-bottom: var(--space-xs);">CONTAINED</span><br>${p.on}</td>`;
+        }
+        rowsHtml += `<tr>${cols}</tr>`;
+      });
+
+      container.innerHTML = `
+        <table class="carbon-table">
+          <thead><tr>${headHtml}</tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function selectSrvEvent(idx) {
+      if (idx < 0 || idx >= SRV_EVENTS.length) return;
+      state.srvEventIndex = idx;
+      SRV_EVENTS.forEach(function(_, i) {
+        const btn = document.getElementById(`srv-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-selected`, i === idx);
+      });
+      const container = document.getElementById(`srv-comparison-panels`);
+      if (!container) return;
+      const ev = SRV_EVENTS[idx];
+      container.innerHTML = `
+        <div style="background: var(--background); padding: var(--space-md); border: var(--rule);">
+          <p class="label" style="margin-bottom: var(--space-xs);">LOCAL ENDPOINT VIEW (AUDIT.HTML)</p>
+          <p class="prose-muted" style="font-size: 0.875rem; margin-bottom: var(--space-sm);">Stays strictly on endpoint for CISO / IT auditability.</p>
+          <pre class="code-panel"><code>${escapeHtml(ev.localAudit)}</code></pre>
+        </div>
+        <div style="background: var(--background); padding: var(--space-md); border: var(--rule); border-left: var(--indicator);">
+          <p class="label" style="margin-bottom: var(--space-xs);">UPSTREAM NORMALIZED SRV (VIA DGF 02)</p>
+          <p class="prose-muted" style="font-size: 0.875rem; margin-bottom: var(--space-sm);">Rate-limited, zero-PII signal bound to 4h ephemeral token.</p>
+          <pre class="code-panel"><code>${escapeHtml(ev.upstreamSrv)}</code></pre>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function initPage() {
+      selectPlatformLayer(`dgf01`);
+      renderEnforcementTrace();
+      selectMdmTarget(`jamf`);
+      renderCryptoResult();
+      renderOptLabTable();
+      selectSrvEvent(0);
+
+      [`dgf01`, `dgf02`, `dgf03`, `dgf04`].forEach(function(id, idx) {
+        const node = document.getElementById(`svg-node-${idx + 1}`);
+        if (node) {
+          node.addEventListener(`keydown`, function(e) {
+            if (e.key === `Enter` || e.key === ` `) {
+              e.preventDefault();
+              selectPlatformLayer(id);
+            }
+          });
+        }
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initPage);
+  </script>
+</body>
+</html>
