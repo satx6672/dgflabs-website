@@ -1531,6 +1531,74 @@
     .hero-card .btn-row {
       justify-content: center;
     }
+
+    /* ==================== UNIFIED TWO-BLUE ACCENT PASS (REPLACING GREEN / RED / AMBER) ==================== */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(120, 169, 255, 0.6); }
+      70% { box-shadow: 0 0 0 7px rgba(120, 169, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(120, 169, 255, 0); }
+    }
+
+    /* Beat 1: Hero eyebrow dot -> light baby blue on primary blue pill */
+    .hero-card .eyebrow-dot {
+      background-color: #a6c8ff;
+    }
+
+    /* Beat 2: Patent-Pending DGF Mechanism card & pill -> two blues */
+    .dgf-alignment {
+      border-left: 3px solid var(--primary);
+    }
+    .dgf-alignment-tag {
+      background-color: var(--primary-container);
+      color: var(--primary);
+    }
+
+    /* Beat 3 (Left): 4 stacked alert cards alternating Primary Blue & Baby Blue */
+    .alert-card {
+      border: 1px solid rgba(15, 98, 254, 0.22);
+      border-left: 3px solid var(--primary);
+    }
+    .alert-card.is-amber {
+      border: 1px solid rgba(120, 169, 255, 0.45);
+      border-left: 3px solid #78a9ff;
+    }
+    .alert-dot.red {
+      background-color: var(--primary);
+    }
+    .alert-dot.amber {
+      background-color: #78a9ff;
+    }
+
+    /* Beat 3 (Right): Dark console live indicators, status pill & key metric -> Baby Blue */
+    .calm-live-badge {
+      color: #78a9ff;
+    }
+    .calm-dot {
+      background-color: #78a9ff;
+    }
+    .calm-status-pill {
+      background-color: rgba(120, 169, 255, 0.14);
+      border: 1px solid #78a9ff;
+      color: #a6c8ff;
+    }
+    .calm-metric-num.green {
+      color: #78a9ff;
+    }
+
+    /* Beat 5: Centered proof bars -> Baby Blue (#d0e2ff) matching Hero */
+    .proof-bar {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+      border-top: 1px solid rgba(15, 98, 254, 0.22);
+      border-right: 1px solid rgba(15, 98, 254, 0.22);
+      border-bottom: 1px solid rgba(15, 98, 254, 0.22);
+    }
+
+    /* Beat 6: Bottom ticker dots -> Baby Blue */
+    .ticker-dot {
+      background-color: #78a9ff;
+    }
   </style>
 </head>
 <body>
