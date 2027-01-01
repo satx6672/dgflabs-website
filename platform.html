@@ -1010,6 +1010,16 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Fix unbroken routes & SRV class names overflowing Scenario trace cards and summary bars */
+    code,
+    .mono,
+    .mono-code,
+    .mono-inline,
+    #sec-scenarios * {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>

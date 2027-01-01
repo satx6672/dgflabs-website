@@ -938,6 +938,22 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Stack action title over monospace route/function inside the 5 workbench buttons */
+    #sec-workbench .stack > .btn {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 14px;
+    }
+    #sec-workbench .stack > .btn .mono {
+      font-size: 0.78125rem;
+      opacity: 0.88;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>

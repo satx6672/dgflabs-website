@@ -811,6 +811,16 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Prevent flex headers from collapsing .tag pills behind their text */
+    .tag {
+      flex-shrink: 0;
+      width: auto;
+    }
+    #control-inspector > div > div:first-child {
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-sm);
+    }
   </style>
 </head>
 <body>

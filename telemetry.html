@@ -848,6 +848,13 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Prevent flex rows from shrinking pills narrower than their text */
+    .tag {
+      flex-shrink: 0;
+      width: auto;
+      max-width: 100%;
+    }
   </style>
 </head>
 <body>
