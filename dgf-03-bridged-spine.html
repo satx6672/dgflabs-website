@@ -954,6 +954,44 @@
       overflow-wrap: anywhere;
       word-break: break-word;
     }
+
+    /* All 5 workbench buttons: white at rest, #e0e0e0 gray on hover, tint fill when clicked */
+    #sec-workbench .stack > .btn.btn-primary,
+    #sec-workbench .stack > .btn.btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    #sec-workbench .stack > .btn.btn-danger {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Hover on unclicked boxes matches Reset Conduit Workbench (#e0e0e0) */
+    #sec-workbench .stack > .btn.btn-primary:not(.is-active-step):hover:not(:disabled),
+    #sec-workbench .stack > .btn.btn-secondary:not(.is-active-step):hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+    }
+    #sec-workbench .stack > .btn.btn-danger:not(.is-active-step):hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--error);
+    }
+
+    /* Clicked / Active states: baby blue (#d0e2ff) for 1, 2, 4, 5 and pinkish-crimson (#fff1f1) for 3 */
+    #sec-workbench .stack > .btn.is-active-step,
+    #sec-workbench .stack > .btn.is-active-step:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    #sec-workbench .stack > .btn.btn-danger.is-active-step,
+    #sec-workbench .stack > .btn.btn-danger.is-active-step:hover:not(:disabled) {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
   </style>
 </head>
 <body>
