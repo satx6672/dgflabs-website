@@ -1443,6 +1443,65 @@
         animation: none;
       }
     }
+    
+    /* ==================== RESTORE ORIGINAL DIALED-IN MOTION & TIMING ==================== */
+    :root {
+      --ease-out: cubic-bezier(0.76, 1, 0.9, 1);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .reveal {
+      transition: opacity 1.25s var(--ease-out), transform 1.25s var(--ease-out);
+    }
+    .reveal-delay-1 { transition-delay: 500ms; }
+    .reveal-delay-2 { transition-delay: 1000ms; }
+
+    .hero-card {
+      animation: heroEnter 0.85s var(--ease-out) both;
+    }
+    .eyebrow-dot {
+      animation: pulseRing 1.6s infinite;
+    }
+
+    .quote-tab {
+      transition: background-color 0.78s ease;
+    }
+    .quote-slide {
+      transition: opacity 1.00s var(--ease-out), transform 1.00s var(--ease-out);
+    }
+
+    .telemetry-view {
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .calm-status-pill {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .morph-phrase {
+      transition: opacity 0.68s ease, transform 0.68s ease;
+    }
+    .morph-phrase.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .track-indicator {
+      transition: transform 0.78s var(--ease-out);
+    }
+    .track-tab {
+      transition: background-color 0.48s ease;
+    }
+    .track-slides {
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .ticker-track {
+      animation: tickerScroll 94s linear infinite;
+    }
   </style>
 </head>
 <body>
