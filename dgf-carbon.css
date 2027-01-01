@@ -1,0 +1,163 @@
+/* ==========================================================================
+   DGF Labs — Shared Carbon Design System Normalization (dgf-carbon.css)
+   Single source of truth for container width, global nav, typography,
+   KPI scale, tables, pills, and section jump bars across dgflabs.com.
+   ========================================================================== */
+
+:root {
+  --display-size: clamp(2rem, 1.4rem + 2vw, 2.875rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.25rem);
+  --body-size: clamp(0.9375rem, 0.92rem + 0.15vw, 1.0625rem);
+  --label-size: 0.75rem;
+}
+
+/* 1. Uniform 1240px Container & Global Nav (Zero Horizontal Shift Across Tabs) */
+.dgf-global-nav-inner,
+.wrap,
+.page-grid,
+.page-shell {
+  max-width: 1240px;
+}
+
+.page-grid,
+.page-shell {
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+}
+
+@media (max-width: 640px) {
+  .dgf-global-nav-inner,
+  .wrap,
+  .page-grid,
+  .page-shell {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
+/* 2. Unified Body, Labels & Pills */
+html,
+body {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+}
+
+.label,
+.mono-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--on-surface-variant);
+}
+
+.tag {
+  flex-shrink: 0;
+  width: auto;
+  max-width: 100%;
+}
+
+/* 3. Unified Hero H1, Intro Copy, Section H2 & Subhead H3 */
+.doc-header {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.hero h1,
+.headline-display,
+.display-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0;
+  max-width: none;
+}
+
+.hero-lede,
+.lede {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+}
+
+.section-title,
+.section-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: 0;
+  max-width: none;
+}
+
+.subhead,
+.sub-heading {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* 4. Unified KPI Metric Numbers (Fits "60 req / 60s" on One Line) */
+.kpi-value,
+.key-value {
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Unified Section Jump Bars Across DGF 01–04 */
+.jump-nav,
+.toc-strip,
+.section-nav,
+.index-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  border-top: var(--rule);
+  border-bottom: var(--rule);
+  margin-top: var(--space-lg);
+  padding: 0;
+}
+
+.jump-nav a,
+.toc-strip a,
+.section-nav a,
+.index-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+.jump-nav a:hover,
+.toc-strip a:hover,
+.section-nav a:hover,
+.index-nav a:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  text-decoration: none;
+}
+
+/* 6. Unified Table Typography */
+table,
+table.carbon-table,
+.carbon-table {
+  font-size: 0.875rem;
+}
