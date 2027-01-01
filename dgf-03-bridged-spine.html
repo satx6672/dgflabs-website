@@ -2345,6 +2345,24 @@
     document.addEventListener(`DOMContentLoaded`, function() {
       initCryptoWorkbench();
     });
+
+    (function () {
+      const stepIds = ['btn-mint', 'btn-fetch', 'btn-tamper', 'btn-revoke', 'btn-sweep'];
+      function setActiveStep(activeId) {
+        stepIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('is-active-step', id === activeId);
+        });
+      }
+      stepIds.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', function () { setActiveStep(id); });
+      });
+      const resetBtn = document.getElementById('btn-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () { setActiveStep(null); });
+      }
+    })();
   </script>
 </body>
 </html>
