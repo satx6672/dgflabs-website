@@ -791,6 +791,40 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+
+    /* ==================== TYPE SCALE & CONTAINER NORMALIZATION (MATCH DGF 01 / PLATFORM) ==================== */
+    :root {
+      --display-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.92rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+    }
+
+    .dgf-global-nav-inner,
+    .page-grid {
+      max-width: 1240px;
+    }
+
+    .display-title {
+      max-width: none;
+      line-height: 1.15;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .key-value {
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);
+    }
+
+    table.carbon-table {
+      font-size: 0.875rem;
+    }
   </style>
 </head>
 <body>
